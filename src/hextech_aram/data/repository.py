@@ -83,8 +83,12 @@ class DataRepository:
             "champions": merged_champions,
         }
 
-        # 2. Tencent 101 hero ranks + Champions
-        self._hero_ranks_101 = self._read_json_if_exists(cache_dir / "hero_ranks_101.json") or {}
+        # 2. Tencent 101 hero ranks + Champions (cache -> bundled snapshot)
+        self._hero_ranks_101 = (
+            self._read_json_if_exists(cache_dir / "hero_ranks_101.json")
+            or self._read_json_if_exists(self._package_data_dir / "hero_ranks_101.json")
+            or {}
+        )
         champ_list = self._read_json_if_exists(cache_dir / "champions.json")
         if not isinstance(champ_list, list) or not champ_list:
             champ_list = _BUILTIN_CHAMPIONS
@@ -142,7 +146,11 @@ class DataRepository:
             str(e.get("name", "")).strip(): e for e in bundled_tiers if isinstance(e, dict) and e.get("name")
         }
 
-        augments_101 = self._read_json_if_exists(cache_dir / "augments_101.json") or []
+        augments_101 = (
+            self._read_json_if_exists(cache_dir / "augments_101.json")
+            or self._read_json_if_exists(self._package_data_dir / "augments_101.json")
+            or []
+        )
         by_name: dict[str, Augment] = {}
 
         if isinstance(augments_101, list) and augments_101:

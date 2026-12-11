@@ -213,8 +213,8 @@ def recommend_three_cards(
         elif item.conflict_note:
             item.reroll_advice = "刷"
         elif i == best_idx:
-            # Even the best of 3 should be rerolled if it's below champion baseline AND >60% chance of better
-            if item.effective_win_rate < guide.win_rate - 1.5 and item.better_prob > 0.60:
+            # Even the best of 3 should be rerolled if it's below champion baseline (or bottom tier) AND >60% chance of better
+            if (item.effective_win_rate < guide.win_rate or item.better_prob >= 0.80) and item.better_prob > 0.60:
                 item.reroll_advice = "刷"
             else:
                 item.reroll_advice = "留"

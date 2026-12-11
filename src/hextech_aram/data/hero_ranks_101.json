@@ -1,0 +1,1732 @@
+{
+  "4": {
+    "rank": 1,
+    "win_rate": 56.4,
+    "pick_rate": 11.87,
+    "top_augment_ids": [
+      "2062",
+      "3075",
+      "1004"
+    ]
+  },
+  "223": {
+    "rank": 2,
+    "win_rate": 55.14,
+    "pick_rate": 13.22,
+    "top_augment_ids": [
+      "1353",
+      "1041",
+      "1029"
+    ]
+  },
+  "157": {
+    "rank": 3,
+    "win_rate": 59.01,
+    "pick_rate": 11.63,
+    "top_augment_ids": [
+      "3078",
+      "1077",
+      "3131"
+    ]
+  },
+  "17": {
+    "rank": 4,
+    "win_rate": 53.78,
+    "pick_rate": 13.77,
+    "top_augment_ids": [
+      "1373",
+      "1068",
+      "1029"
+    ]
+  },
+  "5": {
+    "rank": 5,
+    "win_rate": 54.85,
+    "pick_rate": 9.96,
+    "top_augment_ids": [
+      "3131",
+      "1029",
+      "3078"
+    ]
+  },
+  "236": {
+    "rank": 6,
+    "win_rate": 52.43,
+    "pick_rate": 13.98,
+    "top_augment_ids": [
+      "3123",
+      "1092",
+      "1336"
+    ]
+  },
+  "11": {
+    "rank": 7,
+    "win_rate": 53.5,
+    "pick_rate": 11.05,
+    "top_augment_ids": [
+      "1058",
+      "3131",
+      "1019"
+    ]
+  },
+  "13": {
+    "rank": 8,
+    "win_rate": 54.18,
+    "pick_rate": 9.76,
+    "top_augment_ids": [
+      "1311",
+      "1056",
+      "2132"
+    ]
+  },
+  "25": {
+    "rank": 9,
+    "win_rate": 53.88,
+    "pick_rate": 9.78,
+    "top_augment_ids": [
+      "1373",
+      "1113",
+      "1045"
+    ]
+  },
+  "777": {
+    "rank": 10,
+    "win_rate": 53.69,
+    "pick_rate": 9.47,
+    "top_augment_ids": [
+      "3131",
+      "1077",
+      "3078"
+    ]
+  },
+  "21": {
+    "rank": 11,
+    "win_rate": 50.74,
+    "pick_rate": 14.07,
+    "top_augment_ids": [
+      "1113",
+      "1373",
+      "1092"
+    ]
+  },
+  "245": {
+    "rank": 12,
+    "win_rate": 53.13,
+    "pick_rate": 9.15,
+    "top_augment_ids": [
+      "1029",
+      "3078",
+      "1129"
+    ]
+  },
+  "104": {
+    "rank": 13,
+    "win_rate": 51.16,
+    "pick_rate": 11.83,
+    "top_augment_ids": [
+      "3123",
+      "1336",
+      "1134"
+    ]
+  },
+  "42": {
+    "rank": 14,
+    "win_rate": 52.35,
+    "pick_rate": 9.54,
+    "top_augment_ids": [
+      "3123",
+      "1134",
+      "1336"
+    ]
+  },
+  "875": {
+    "rank": 15,
+    "win_rate": 51.49,
+    "pick_rate": 10.53,
+    "top_augment_ids": [
+      "1353",
+      "1041",
+      "1181"
+    ]
+  },
+  "876": {
+    "rank": 16,
+    "win_rate": 53.56,
+    "pick_rate": 7.74,
+    "top_augment_ids": [
+      "2132",
+      "1045",
+      "1373"
+    ]
+  },
+  "114": {
+    "rank": 17,
+    "win_rate": 55.84,
+    "pick_rate": 6.58,
+    "top_augment_ids": [
+      "3078",
+      "1058",
+      "3131"
+    ]
+  },
+  "51": {
+    "rank": 18,
+    "win_rate": 50.1,
+    "pick_rate": 13.82,
+    "top_augment_ids": [
+      "3123",
+      "1336",
+      "3018"
+    ]
+  },
+  "136": {
+    "rank": 19,
+    "win_rate": 51.31,
+    "pick_rate": 9.98,
+    "top_augment_ids": [
+      "2132",
+      "2131",
+      "1044"
+    ]
+  },
+  "48": {
+    "rank": 20,
+    "win_rate": 50.74,
+    "pick_rate": 10.74,
+    "top_augment_ids": [
+      "2129",
+      "2077",
+      "3131"
+    ]
+  },
+  "10": {
+    "rank": 21,
+    "win_rate": 55.29,
+    "pick_rate": 6.47,
+    "top_augment_ids": [
+      "1129",
+      "1071",
+      "2009"
+    ]
+  },
+  "63": {
+    "rank": 22,
+    "win_rate": 50.16,
+    "pick_rate": 11.22,
+    "top_augment_ids": [
+      "1045",
+      "2132",
+      "1373"
+    ]
+  },
+  "119": {
+    "rank": 23,
+    "win_rate": 51.32,
+    "pick_rate": 9.49,
+    "top_augment_ids": [
+      "3123",
+      "1336",
+      "3018"
+    ]
+  },
+  "901": {
+    "rank": 24,
+    "win_rate": 50.26,
+    "pick_rate": 10.9,
+    "top_augment_ids": [
+      "1092",
+      "1048",
+      "1336"
+    ]
+  },
+  "67": {
+    "rank": 25,
+    "win_rate": 51.36,
+    "pick_rate": 9.26,
+    "top_augment_ids": [
+      "2111",
+      "1225",
+      "1071"
+    ]
+  },
+  "36": {
+    "rank": 26,
+    "win_rate": 51.45,
+    "pick_rate": 9.04,
+    "top_augment_ids": [
+      "1353",
+      "1041",
+      "1181"
+    ]
+  },
+  "141": {
+    "rank": 27,
+    "win_rate": 52.46,
+    "pick_rate": 6.93,
+    "top_augment_ids": [
+      "1214",
+      "1019",
+      "2083"
+    ]
+  },
+  "106": {
+    "rank": 28,
+    "win_rate": 51.59,
+    "pick_rate": 7.52,
+    "top_augment_ids": [
+      "1029",
+      "3131",
+      "1058"
+    ]
+  },
+  "147": {
+    "rank": 29,
+    "win_rate": 51.48,
+    "pick_rate": 7.41,
+    "top_augment_ids": [
+      "1373",
+      "1113",
+      "1030"
+    ]
+  },
+  "412": {
+    "rank": 30,
+    "win_rate": 51.61,
+    "pick_rate": 7.07,
+    "top_augment_ids": [
+      "3049",
+      "1353",
+      "3263"
+    ]
+  },
+  "887": {
+    "rank": 31,
+    "win_rate": 54.14,
+    "pick_rate": 5.11,
+    "top_augment_ids": [
+      "2132",
+      "1129",
+      "1029"
+    ]
+  },
+  "200": {
+    "rank": 32,
+    "win_rate": 55.42,
+    "pick_rate": 4.73,
+    "top_augment_ids": [
+      "3131",
+      "3116",
+      "1225"
+    ]
+  },
+  "202": {
+    "rank": 33,
+    "win_rate": 49.4,
+    "pick_rate": 11.8,
+    "top_augment_ids": [
+      "1336",
+      "3018",
+      "1007"
+    ]
+  },
+  "37": {
+    "rank": 34,
+    "win_rate": 54.03,
+    "pick_rate": 5.03,
+    "top_augment_ids": [
+      "3163",
+      "1037",
+      "2104"
+    ]
+  },
+  "103": {
+    "rank": 35,
+    "win_rate": 51.74,
+    "pick_rate": 6.46,
+    "top_augment_ids": [
+      "1030",
+      "2132",
+      "3150"
+    ]
+  },
+  "3": {
+    "rank": 36,
+    "win_rate": 52.28,
+    "pick_rate": 5.83,
+    "top_augment_ids": [
+      "1353",
+      "1041",
+      "3049"
+    ]
+  },
+  "23": {
+    "rank": 37,
+    "win_rate": 50.91,
+    "pick_rate": 7.19,
+    "top_augment_ids": [
+      "3131",
+      "1071",
+      "1336"
+    ]
+  },
+  "234": {
+    "rank": 38,
+    "win_rate": 52.62,
+    "pick_rate": 5.14,
+    "top_augment_ids": [
+      "1077",
+      "3078",
+      "3131"
+    ]
+  },
+  "50": {
+    "rank": 39,
+    "win_rate": 49.57,
+    "pick_rate": 9.88,
+    "top_augment_ids": [
+      "1353",
+      "1015",
+      "1152"
+    ]
+  },
+  "145": {
+    "rank": 40,
+    "win_rate": 48.43,
+    "pick_rate": 13.65,
+    "top_augment_ids": [
+      "1029",
+      "3086",
+      "1030"
+    ]
+  },
+  "12": {
+    "rank": 41,
+    "win_rate": 51.67,
+    "pick_rate": 5.72,
+    "top_augment_ids": [
+      "1353",
+      "3049",
+      "1152"
+    ]
+  },
+  "799": {
+    "rank": 42,
+    "win_rate": 53.79,
+    "pick_rate": 4.44,
+    "top_augment_ids": [
+      "3078",
+      "1004",
+      "2083"
+    ]
+  },
+  "122": {
+    "rank": 43,
+    "win_rate": 49.96,
+    "pick_rate": 7.65,
+    "top_augment_ids": [
+      "1353",
+      "2091",
+      "1041"
+    ]
+  },
+  "112": {
+    "rank": 44,
+    "win_rate": 52.01,
+    "pick_rate": 5.29,
+    "top_augment_ids": [
+      "1030",
+      "2132",
+      "3150"
+    ]
+  },
+  "105": {
+    "rank": 45,
+    "win_rate": 49.61,
+    "pick_rate": 8.75,
+    "top_augment_ids": [
+      "1019",
+      "3150",
+      "1030"
+    ]
+  },
+  "80": {
+    "rank": 46,
+    "win_rate": 50.61,
+    "pick_rate": 6.44,
+    "top_augment_ids": [
+      "1004",
+      "1007",
+      "2157"
+    ]
+  },
+  "45": {
+    "rank": 47,
+    "win_rate": 49.92,
+    "pick_rate": 7.3,
+    "top_augment_ids": [
+      "1030",
+      "1373",
+      "2132"
+    ]
+  },
+  "90": {
+    "rank": 48,
+    "win_rate": 50.94,
+    "pick_rate": 5.75,
+    "top_augment_ids": [
+      "1045",
+      "1373",
+      "3086"
+    ]
+  },
+  "910": {
+    "rank": 49,
+    "win_rate": 52.5,
+    "pick_rate": 4.48,
+    "top_augment_ids": [
+      "1045",
+      "1373",
+      "1030"
+    ]
+  },
+  "78": {
+    "rank": 50,
+    "win_rate": 53.79,
+    "pick_rate": 3.74,
+    "top_augment_ids": [
+      "3049",
+      "1353",
+      "1041"
+    ]
+  },
+  "517": {
+    "rank": 51,
+    "win_rate": 49.27,
+    "pick_rate": 8.92,
+    "top_augment_ids": [
+      "1129",
+      "2132",
+      "3078"
+    ]
+  },
+  "57": {
+    "rank": 52,
+    "win_rate": 49.42,
+    "pick_rate": 8.64,
+    "top_augment_ids": [
+      "1353",
+      "1068",
+      "1041"
+    ]
+  },
+  "54": {
+    "rank": 53,
+    "win_rate": 48.2,
+    "pick_rate": 10.53,
+    "top_augment_ids": [
+      "3049",
+      "1088",
+      "1353"
+    ]
+  },
+  "26": {
+    "rank": 54,
+    "win_rate": 52.1,
+    "pick_rate": 4.71,
+    "top_augment_ids": [
+      "2087",
+      "1373",
+      "1030"
+    ]
+  },
+  "55": {
+    "rank": 55,
+    "win_rate": 49.48,
+    "pick_rate": 8.02,
+    "top_augment_ids": [
+      "1029",
+      "1112",
+      "1214"
+    ]
+  },
+  "115": {
+    "rank": 56,
+    "win_rate": 49.75,
+    "pick_rate": 6.84,
+    "top_augment_ids": [
+      "1030",
+      "1373",
+      "3086"
+    ]
+  },
+  "526": {
+    "rank": 57,
+    "win_rate": 54.05,
+    "pick_rate": 3.32,
+    "top_augment_ids": [
+      "1353",
+      "3049",
+      "1152"
+    ]
+  },
+  "126": {
+    "rank": 58,
+    "win_rate": 48.35,
+    "pick_rate": 9.5,
+    "top_augment_ids": [
+      "3060",
+      "1048",
+      "2018"
+    ]
+  },
+  "41": {
+    "rank": 59,
+    "win_rate": 47.91,
+    "pick_rate": 11.05,
+    "top_augment_ids": [
+      "3123",
+      "1092",
+      "3018"
+    ]
+  },
+  "238": {
+    "rank": 60,
+    "win_rate": 48.94,
+    "pick_rate": 8.71,
+    "top_augment_ids": [
+      "2083",
+      "1007",
+      "1048"
+    ]
+  },
+  "134": {
+    "rank": 61,
+    "win_rate": 50.67,
+    "pick_rate": 5.15,
+    "top_augment_ids": [
+      "1030",
+      "3150",
+      "1048"
+    ]
+  },
+  "35": {
+    "rank": 62,
+    "win_rate": 48.02,
+    "pick_rate": 10.04,
+    "top_augment_ids": [
+      "1073",
+      "1373",
+      "1310"
+    ]
+  },
+  "107": {
+    "rank": 63,
+    "win_rate": 50.0,
+    "pick_rate": 6.0,
+    "top_augment_ids": [
+      "3078",
+      "3018",
+      "1007"
+    ]
+  },
+  "27": {
+    "rank": 64,
+    "win_rate": 49.72,
+    "pick_rate": 6.54,
+    "top_augment_ids": [
+      "1353",
+      "1045",
+      "2132"
+    ]
+  },
+  "110": {
+    "rank": 65,
+    "win_rate": 47.9,
+    "pick_rate": 10.34,
+    "top_augment_ids": [
+      "3086",
+      "1007",
+      "2083"
+    ]
+  },
+  "893": {
+    "rank": 66,
+    "win_rate": 50.74,
+    "pick_rate": 4.91,
+    "top_augment_ids": [
+      "1029",
+      "3150",
+      "2132"
+    ]
+  },
+  "111": {
+    "rank": 67,
+    "win_rate": 49.83,
+    "pick_rate": 5.81,
+    "top_augment_ids": [
+      "1353",
+      "3049",
+      "1041"
+    ]
+  },
+  "101": {
+    "rank": 68,
+    "win_rate": 49.48,
+    "pick_rate": 6.77,
+    "top_augment_ids": [
+      "1030",
+      "1048",
+      "1373"
+    ]
+  },
+  "89": {
+    "rank": 69,
+    "win_rate": 50.05,
+    "pick_rate": 5.16,
+    "top_augment_ids": [
+      "1353",
+      "3049",
+      "1041"
+    ]
+  },
+  "800": {
+    "rank": 70,
+    "win_rate": 49.59,
+    "pick_rate": 6.52,
+    "top_augment_ids": [
+      "1030",
+      "1373",
+      "1113"
+    ]
+  },
+  "68": {
+    "rank": 71,
+    "win_rate": 49.97,
+    "pick_rate": 5.48,
+    "top_augment_ids": [
+      "2132",
+      "1045",
+      "3150"
+    ]
+  },
+  "98": {
+    "rank": 72,
+    "win_rate": 51.53,
+    "pick_rate": 3.92,
+    "top_augment_ids": [
+      "1353",
+      "3049",
+      "1181"
+    ]
+  },
+  "102": {
+    "rank": 73,
+    "win_rate": 52.5,
+    "pick_rate": 3.44,
+    "top_augment_ids": [
+      "1353",
+      "1041",
+      "3078"
+    ]
+  },
+  "161": {
+    "rank": 74,
+    "win_rate": 50.32,
+    "pick_rate": 5.03,
+    "top_augment_ids": [
+      "1030",
+      "1373",
+      "1113"
+    ]
+  },
+  "350": {
+    "rank": 75,
+    "win_rate": 53.14,
+    "pick_rate": 3.22,
+    "top_augment_ids": [
+      "3163",
+      "1420",
+      "1141"
+    ]
+  },
+  "81": {
+    "rank": 76,
+    "win_rate": 46.87,
+    "pick_rate": 14.17,
+    "top_augment_ids": [
+      "1048",
+      "1373",
+      "2018"
+    ]
+  },
+  "120": {
+    "rank": 77,
+    "win_rate": 48.13,
+    "pick_rate": 8.6,
+    "top_augment_ids": [
+      "1029",
+      "1058",
+      "3078"
+    ]
+  },
+  "75": {
+    "rank": 78,
+    "win_rate": 49.77,
+    "pick_rate": 5.19,
+    "top_augment_ids": [
+      "2111",
+      "3049",
+      "1353"
+    ]
+  },
+  "904": {
+    "rank": 79,
+    "win_rate": 52.49,
+    "pick_rate": 3.07,
+    "top_augment_ids": [
+      "3131",
+      "3078",
+      "1007"
+    ]
+  },
+  "24": {
+    "rank": 80,
+    "win_rate": 49.74,
+    "pick_rate": 5.42,
+    "top_augment_ids": [
+      "3131",
+      "2111",
+      "3078"
+    ]
+  },
+  "16": {
+    "rank": 81,
+    "win_rate": 50.94,
+    "pick_rate": 3.68,
+    "top_augment_ids": [
+      "3163",
+      "1037",
+      "1067"
+    ]
+  },
+  "143": {
+    "rank": 82,
+    "win_rate": 50.05,
+    "pick_rate": 4.7,
+    "top_augment_ids": [
+      "1104",
+      "1045",
+      "1373"
+    ]
+  },
+  "99": {
+    "rank": 83,
+    "win_rate": 49.17,
+    "pick_rate": 6.23,
+    "top_augment_ids": [
+      "1030",
+      "1373",
+      "1068"
+    ]
+  },
+  "40": {
+    "rank": 84,
+    "win_rate": 52.75,
+    "pick_rate": 2.36,
+    "top_augment_ids": [
+      "3163",
+      "1373",
+      "2104"
+    ]
+  },
+  "56": {
+    "rank": 85,
+    "win_rate": 50.05,
+    "pick_rate": 4.21,
+    "top_augment_ids": [
+      "3131",
+      "1007",
+      "1310"
+    ]
+  },
+  "30": {
+    "rank": 86,
+    "win_rate": 45.99,
+    "pick_rate": 12.77,
+    "top_augment_ids": [
+      "3118",
+      "1030",
+      "1068"
+    ]
+  },
+  "14": {
+    "rank": 87,
+    "win_rate": 49.76,
+    "pick_rate": 4.86,
+    "top_augment_ids": [
+      "1353",
+      "1041",
+      "1152"
+    ]
+  },
+  "8": {
+    "rank": 88,
+    "win_rate": 47.93,
+    "pick_rate": 7.52,
+    "top_augment_ids": [
+      "1353",
+      "1030",
+      "2132"
+    ]
+  },
+  "62": {
+    "rank": 89,
+    "win_rate": 49.2,
+    "pick_rate": 5.58,
+    "top_augment_ids": [
+      "2111",
+      "3078",
+      "1007"
+    ]
+  },
+  "22": {
+    "rank": 90,
+    "win_rate": 44.29,
+    "pick_rate": 14.55,
+    "top_augment_ids": [
+      "1373",
+      "1068",
+      "3055"
+    ]
+  },
+  "31": {
+    "rank": 91,
+    "win_rate": 47.73,
+    "pick_rate": 8.22,
+    "top_augment_ids": [
+      "1353",
+      "1041",
+      "1152"
+    ]
+  },
+  "121": {
+    "rank": 92,
+    "win_rate": 48.63,
+    "pick_rate": 6.02,
+    "top_augment_ids": [
+      "2083",
+      "3081",
+      "1007"
+    ]
+  },
+  "29": {
+    "rank": 93,
+    "win_rate": 47.47,
+    "pick_rate": 8.65,
+    "top_augment_ids": [
+      "1336",
+      "1225",
+      "2096"
+    ]
+  },
+  "222": {
+    "rank": 94,
+    "win_rate": 47.22,
+    "pick_rate": 8.77,
+    "top_augment_ids": [
+      "1336",
+      "1071",
+      "1225"
+    ]
+  },
+  "804": {
+    "rank": 95,
+    "win_rate": 49.32,
+    "pick_rate": 5.07,
+    "top_augment_ids": [
+      "1336",
+      "1077",
+      "3131"
+    ]
+  },
+  "39": {
+    "rank": 96,
+    "win_rate": 50.09,
+    "pick_rate": 3.52,
+    "top_augment_ids": [
+      "3078",
+      "3131",
+      "1058"
+    ]
+  },
+  "235": {
+    "rank": 97,
+    "win_rate": 47.48,
+    "pick_rate": 8.09,
+    "top_augment_ids": [
+      "1071",
+      "1225",
+      "3081"
+    ]
+  },
+  "74": {
+    "rank": 98,
+    "win_rate": 50.5,
+    "pick_rate": 3.25,
+    "top_augment_ids": [
+      "1104",
+      "1045",
+      "1030"
+    ]
+  },
+  "15": {
+    "rank": 99,
+    "win_rate": 48.09,
+    "pick_rate": 5.67,
+    "top_augment_ids": [
+      "1336",
+      "1077",
+      "1225"
+    ]
+  },
+  "76": {
+    "rank": 100,
+    "win_rate": 47.39,
+    "pick_rate": 7.4,
+    "top_augment_ids": [
+      "3150",
+      "3086",
+      "1373"
+    ]
+  },
+  "91": {
+    "rank": 101,
+    "win_rate": 48.91,
+    "pick_rate": 5.01,
+    "top_augment_ids": [
+      "3123",
+      "1007",
+      "1048"
+    ]
+  },
+  "427": {
+    "rank": 102,
+    "win_rate": 53.39,
+    "pick_rate": 0.84,
+    "top_augment_ids": [
+      "3163",
+      "1373",
+      "1037"
+    ]
+  },
+  "38": {
+    "rank": 103,
+    "win_rate": 50.03,
+    "pick_rate": 3.21,
+    "top_augment_ids": [
+      "2132",
+      "1056",
+      "1344"
+    ]
+  },
+  "79": {
+    "rank": 104,
+    "win_rate": 48.76,
+    "pick_rate": 4.92,
+    "top_augment_ids": [
+      "2078",
+      "3150",
+      "1030"
+    ]
+  },
+  "44": {
+    "rank": 105,
+    "win_rate": 52.28,
+    "pick_rate": 1.1,
+    "top_augment_ids": [
+      "1353",
+      "3049",
+      "3163"
+    ]
+  },
+  "53": {
+    "rank": 106,
+    "win_rate": 46.79,
+    "pick_rate": 7.36,
+    "top_augment_ids": [
+      "1068",
+      "1353",
+      "2072"
+    ]
+  },
+  "18": {
+    "rank": 107,
+    "win_rate": 47.21,
+    "pick_rate": 6.83,
+    "top_augment_ids": [
+      "2096",
+      "1336",
+      "1225"
+    ]
+  },
+  "266": {
+    "rank": 108,
+    "win_rate": 47.61,
+    "pick_rate": 6.38,
+    "top_augment_ids": [
+      "2077",
+      "1007",
+      "3081"
+    ]
+  },
+  "895": {
+    "rank": 109,
+    "win_rate": 52.13,
+    "pick_rate": 0.86,
+    "top_augment_ids": [
+      "1077",
+      "3131",
+      "1336"
+    ]
+  },
+  "59": {
+    "rank": 110,
+    "win_rate": 45.83,
+    "pick_rate": 8.57,
+    "top_augment_ids": [
+      "1007",
+      "1310",
+      "1048"
+    ]
+  },
+  "163": {
+    "rank": 111,
+    "win_rate": 49.78,
+    "pick_rate": 3.01,
+    "top_augment_ids": [
+      "1004",
+      "1030",
+      "2132"
+    ]
+  },
+  "888": {
+    "rank": 112,
+    "win_rate": 50.41,
+    "pick_rate": 2.12,
+    "top_augment_ids": [
+      "3163",
+      "1373",
+      "1068"
+    ]
+  },
+  "64": {
+    "rank": 113,
+    "win_rate": 46.17,
+    "pick_rate": 7.35,
+    "top_augment_ids": [
+      "1007",
+      "1048",
+      "2157"
+    ]
+  },
+  "77": {
+    "rank": 114,
+    "win_rate": 48.16,
+    "pick_rate": 4.53,
+    "top_augment_ids": [
+      "3150",
+      "1029",
+      "1211"
+    ]
+  },
+  "43": {
+    "rank": 115,
+    "win_rate": 49.32,
+    "pick_rate": 3.46,
+    "top_augment_ids": [
+      "3163",
+      "1373",
+      "1068"
+    ]
+  },
+  "523": {
+    "rank": 116,
+    "win_rate": 48.9,
+    "pick_rate": 3.7,
+    "top_augment_ids": [
+      "1336",
+      "1077",
+      "3131"
+    ]
+  },
+  "61": {
+    "rank": 117,
+    "win_rate": 49.24,
+    "pick_rate": 3.35,
+    "top_augment_ids": [
+      "3150",
+      "1030",
+      "1068"
+    ]
+  },
+  "96": {
+    "rank": 118,
+    "win_rate": 48.0,
+    "pick_rate": 4.18,
+    "top_augment_ids": [
+      "2096",
+      "3086",
+      "3081"
+    ]
+  },
+  "86": {
+    "rank": 119,
+    "win_rate": 45.86,
+    "pick_rate": 6.55,
+    "top_augment_ids": [
+      "1214",
+      "1092",
+      "2111"
+    ]
+  },
+  "82": {
+    "rank": 120,
+    "win_rate": 46.21,
+    "pick_rate": 6.12,
+    "top_augment_ids": [
+      "1353",
+      "2132",
+      "1029"
+    ]
+  },
+  "32": {
+    "rank": 121,
+    "win_rate": 48.07,
+    "pick_rate": 3.78,
+    "top_augment_ids": [
+      "1353",
+      "3049",
+      "3263"
+    ]
+  },
+  "1": {
+    "rank": 122,
+    "win_rate": 49.74,
+    "pick_rate": 2.16,
+    "top_augment_ids": [
+      "1104",
+      "3150",
+      "3055"
+    ]
+  },
+  "555": {
+    "rank": 123,
+    "win_rate": 47.44,
+    "pick_rate": 5.08,
+    "top_augment_ids": [
+      "1373",
+      "3081",
+      "1073"
+    ]
+  },
+  "360": {
+    "rank": 124,
+    "win_rate": 47.81,
+    "pick_rate": 4.36,
+    "top_augment_ids": [
+      "1077",
+      "1336",
+      "1134"
+    ]
+  },
+  "92": {
+    "rank": 125,
+    "win_rate": 48.1,
+    "pick_rate": 3.53,
+    "top_augment_ids": [
+      "3078",
+      "1019",
+      "1068"
+    ]
+  },
+  "498": {
+    "rank": 126,
+    "win_rate": 47.86,
+    "pick_rate": 3.96,
+    "top_augment_ids": [
+      "1336",
+      "2096",
+      "1077"
+    ]
+  },
+  "267": {
+    "rank": 127,
+    "win_rate": 49.74,
+    "pick_rate": 2.06,
+    "top_augment_ids": [
+      "3163",
+      "1037",
+      "1373"
+    ]
+  },
+  "902": {
+    "rank": 128,
+    "win_rate": 49.58,
+    "pick_rate": 2.12,
+    "top_augment_ids": [
+      "3163",
+      "1373",
+      "2104"
+    ]
+  },
+  "516": {
+    "rank": 129,
+    "win_rate": 47.58,
+    "pick_rate": 4.33,
+    "top_augment_ids": [
+      "1353",
+      "1041",
+      "3049"
+    ]
+  },
+  "711": {
+    "rank": 130,
+    "win_rate": 49.68,
+    "pick_rate": 1.87,
+    "top_augment_ids": [
+      "1030",
+      "3150",
+      "3086"
+    ]
+  },
+  "233": {
+    "rank": 131,
+    "win_rate": 49.01,
+    "pick_rate": 2.3,
+    "top_augment_ids": [
+      "3131",
+      "1058",
+      "3078"
+    ]
+  },
+  "429": {
+    "rank": 132,
+    "win_rate": 49.15,
+    "pick_rate": 2.19,
+    "top_augment_ids": [
+      "3131",
+      "1225",
+      "1071"
+    ]
+  },
+  "113": {
+    "rank": 133,
+    "win_rate": 48.3,
+    "pick_rate": 2.92,
+    "top_augment_ids": [
+      "1353",
+      "3049",
+      "1041"
+    ]
+  },
+  "19": {
+    "rank": 134,
+    "win_rate": 48.38,
+    "pick_rate": 2.73,
+    "top_augment_ids": [
+      "3131",
+      "3078",
+      "1015"
+    ]
+  },
+  "246": {
+    "rank": 135,
+    "win_rate": 48.08,
+    "pick_rate": 2.98,
+    "top_augment_ids": [
+      "3060",
+      "2123",
+      "2083"
+    ]
+  },
+  "240": {
+    "rank": 136,
+    "win_rate": 49.68,
+    "pick_rate": 1.1,
+    "top_augment_ids": [
+      "3131",
+      "1353",
+      "1181"
+    ]
+  },
+  "127": {
+    "rank": 137,
+    "win_rate": 47.74,
+    "pick_rate": 3.31,
+    "top_augment_ids": [
+      "3150",
+      "1068",
+      "1030"
+    ]
+  },
+  "164": {
+    "rank": 138,
+    "win_rate": 48.06,
+    "pick_rate": 2.66,
+    "top_augment_ids": [
+      "3078",
+      "1996",
+      "3131"
+    ]
+  },
+  "420": {
+    "rank": 139,
+    "win_rate": 47.76,
+    "pick_rate": 3.15,
+    "top_augment_ids": [
+      "1353",
+      "1041",
+      "1152"
+    ]
+  },
+  "117": {
+    "rank": 140,
+    "win_rate": 49.11,
+    "pick_rate": 1.54,
+    "top_augment_ids": [
+      "3163",
+      "1037",
+      "1420"
+    ]
+  },
+  "254": {
+    "rank": 141,
+    "win_rate": 47.21,
+    "pick_rate": 3.53,
+    "top_augment_ids": [
+      "3078",
+      "1007",
+      "3131"
+    ]
+  },
+  "9": {
+    "rank": 142,
+    "win_rate": 47.21,
+    "pick_rate": 3.48,
+    "top_augment_ids": [
+      "2132",
+      "1211",
+      "3150"
+    ]
+  },
+  "142": {
+    "rank": 143,
+    "win_rate": 47.97,
+    "pick_rate": 2.22,
+    "top_augment_ids": [
+      "3150",
+      "1329",
+      "3060"
+    ]
+  },
+  "150": {
+    "rank": 144,
+    "win_rate": 46.41,
+    "pick_rate": 3.59,
+    "top_augment_ids": [
+      "1353",
+      "1041",
+      "1181"
+    ]
+  },
+  "72": {
+    "rank": 145,
+    "win_rate": 47.79,
+    "pick_rate": 2.54,
+    "top_augment_ids": [
+      "1353",
+      "3049",
+      "1041"
+    ]
+  },
+  "421": {
+    "rank": 146,
+    "win_rate": 48.96,
+    "pick_rate": 0.93,
+    "top_augment_ids": [
+      "1353",
+      "1152",
+      "1181"
+    ]
+  },
+  "58": {
+    "rank": 147,
+    "win_rate": 45.69,
+    "pick_rate": 4.08,
+    "top_augment_ids": [
+      "3088",
+      "1214",
+      "1029"
+    ]
+  },
+  "805": {
+    "rank": 148,
+    "win_rate": 46.0,
+    "pick_rate": 3.72,
+    "top_augment_ids": [
+      "3150",
+      "2132",
+      "3078"
+    ]
+  },
+  "268": {
+    "rank": 149,
+    "win_rate": 47.69,
+    "pick_rate": 2.94,
+    "top_augment_ids": [
+      "1129",
+      "1104",
+      "2009"
+    ]
+  },
+  "203": {
+    "rank": 150,
+    "win_rate": 46.64,
+    "pick_rate": 3.42,
+    "top_augment_ids": [
+      "1071",
+      "3131",
+      "1077"
+    ]
+  },
+  "166": {
+    "rank": 151,
+    "win_rate": 45.45,
+    "pick_rate": 3.81,
+    "top_augment_ids": [
+      "3123",
+      "1336",
+      "3018"
+    ]
+  },
+  "201": {
+    "rank": 152,
+    "win_rate": 47.78,
+    "pick_rate": 2.08,
+    "top_augment_ids": [
+      "1353",
+      "3049",
+      "3263"
+    ]
+  },
+  "131": {
+    "rank": 153,
+    "win_rate": 47.12,
+    "pick_rate": 2.95,
+    "top_augment_ids": [
+      "2132",
+      "1129",
+      "1029"
+    ]
+  },
+  "950": {
+    "rank": 154,
+    "win_rate": 45.19,
+    "pick_rate": 3.48,
+    "top_augment_ids": [
+      "1104",
+      "1007",
+      "1048"
+    ]
+  },
+  "432": {
+    "rank": 155,
+    "win_rate": 47.84,
+    "pick_rate": 1.11,
+    "top_augment_ids": [
+      "1129",
+      "2009",
+      "3078"
+    ]
+  },
+  "2": {
+    "rank": 156,
+    "win_rate": 47.6,
+    "pick_rate": 1.85,
+    "top_augment_ids": [
+      "3131",
+      "2096",
+      "2157"
+    ]
+  },
+  "60": {
+    "rank": 157,
+    "win_rate": 47.7,
+    "pick_rate": 1.11,
+    "top_augment_ids": [
+      "3150",
+      "2132",
+      "1048"
+    ]
+  },
+  "6": {
+    "rank": 158,
+    "win_rate": 45.92,
+    "pick_rate": 2.86,
+    "top_augment_ids": [
+      "1353",
+      "1181",
+      "1152"
+    ]
+  },
+  "497": {
+    "rank": 159,
+    "win_rate": 47.7,
+    "pick_rate": 0.97,
+    "top_augment_ids": [
+      "1353",
+      "3049",
+      "2077"
+    ]
+  },
+  "518": {
+    "rank": 160,
+    "win_rate": 46.42,
+    "pick_rate": 2.14,
+    "top_augment_ids": [
+      "3150",
+      "1068",
+      "3086"
+    ]
+  },
+  "133": {
+    "rank": 161,
+    "win_rate": 46.92,
+    "pick_rate": 1.97,
+    "top_augment_ids": [
+      "1336",
+      "1077",
+      "1225"
+    ]
+  },
+  "7": {
+    "rank": 162,
+    "win_rate": 44.01,
+    "pick_rate": 3.05,
+    "top_augment_ids": [
+      "3150",
+      "2132",
+      "1048"
+    ]
+  },
+  "84": {
+    "rank": 163,
+    "win_rate": 44.03,
+    "pick_rate": 3.03,
+    "top_augment_ids": [
+      "3150",
+      "2132",
+      "3078"
+    ]
+  },
+  "20": {
+    "rank": 164,
+    "win_rate": 45.47,
+    "pick_rate": 2.5,
+    "top_augment_ids": [
+      "3150",
+      "1353",
+      "1238"
+    ]
+  },
+  "221": {
+    "rank": 165,
+    "win_rate": 46.9,
+    "pick_rate": 1.74,
+    "top_augment_ids": [
+      "1336",
+      "1077",
+      "3131"
+    ]
+  },
+  "28": {
+    "rank": 166,
+    "win_rate": 47.35,
+    "pick_rate": 0.89,
+    "top_augment_ids": [
+      "3150",
+      "2132",
+      "2083"
+    ]
+  },
+  "69": {
+    "rank": 167,
+    "win_rate": 46.09,
+    "pick_rate": 1.88,
+    "top_augment_ids": [
+      "2132",
+      "2054",
+      "1133"
+    ]
+  },
+  "34": {
+    "rank": 168,
+    "win_rate": 45.1,
+    "pick_rate": 2.19,
+    "top_augment_ids": [
+      "2129",
+      "1044",
+      "1194"
+    ]
+  },
+  "154": {
+    "rank": 169,
+    "win_rate": 46.03,
+    "pick_rate": 1.75,
+    "top_augment_ids": [
+      "1353",
+      "1015",
+      "1041"
+    ]
+  },
+  "85": {
+    "rank": 170,
+    "win_rate": 45.44,
+    "pick_rate": 2.03,
+    "top_augment_ids": [
+      "3150",
+      "3118",
+      "1211"
+    ]
+  },
+  "33": {
+    "rank": 171,
+    "win_rate": 45.96,
+    "pick_rate": 1.67,
+    "top_augment_ids": [
+      "3049",
+      "1353",
+      "3263"
+    ]
+  },
+  "897": {
+    "rank": 172,
+    "win_rate": 44.85,
+    "pick_rate": 1.93,
+    "top_augment_ids": [
+      "3049",
+      "3263",
+      "1353"
+    ]
+  },
+  "83": {
+    "rank": 173,
+    "win_rate": 45.5,
+    "pick_rate": 0.73,
+    "top_augment_ids": [
+      "1104",
+      "1353",
+      "1041"
+    ]
+  }
+}

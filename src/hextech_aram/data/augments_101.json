@@ -1,0 +1,4302 @@
+[
+  {
+    "id": "1001",
+    "name": "泰坦的坚决",
+    "rarity": "prismatic",
+    "description": "在承受或造成伤害时获得层数。每层，获得适应之力、护甲、魔法抗性、体型和韧性。",
+    "win_rate": 49.91,
+    "pick_rate": 21.03,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "223",
+      "50",
+      "36",
+      "412",
+      "5",
+      "875"
+    ]
+  },
+  {
+    "id": "1002",
+    "name": "尖端发明家",
+    "rarity": "gold",
+    "description": "获得装备急速(相当于装备冷却缩减)。",
+    "win_rate": 49.01,
+    "pick_rate": 10.0,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "223",
+      "36",
+      "50",
+      "875",
+      "22",
+      "31"
+    ]
+  },
+  {
+    "id": "1004",
+    "name": "回归基本功",
+    "rarity": "prismatic",
+    "description": "你的终极技能已被封印。获得技能伤害、治疗效果、护盾，和技能急速。",
+    "win_rate": 59.25,
+    "pick_rate": 31.98,
+    "tier": "S+",
+    "sample_games": 20000,
+    "best_heroes": [
+      "13",
+      "4",
+      "145",
+      "223",
+      "41",
+      "80"
+    ]
+  },
+  {
+    "id": "1005",
+    "name": "喂呜喂呜",
+    "rarity": "gold",
+    "description": "在朝着低生命值的友军移动时，获得移动速度。你的治疗和护盾获得提升，基于你目标的低生命值程度。",
+    "win_rate": 54.87,
+    "pick_rate": 2.54,
+    "tier": "S",
+    "sample_games": 20000,
+    "best_heroes": [
+      "37",
+      "16",
+      "350",
+      "40",
+      "267",
+      "235"
+    ]
+  },
+  {
+    "id": "1006",
+    "name": "利刃华尔兹",
+    "rarity": "prismatic",
+    "description": "让你进入不可被选取状态，在此期间对敌人进行突进并造成物理伤害次(造成50%附带伤害)。",
+    "win_rate": 50.47,
+    "pick_rate": 11.31,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "86",
+      "11",
+      "114",
+      "238",
+      "59",
+      "157"
+    ]
+  },
+  {
+    "id": "1007",
+    "name": "大力",
+    "rarity": "silver",
+    "description": "获得 攻击力。",
+    "win_rate": 59.48,
+    "pick_rate": 48.32,
+    "tier": "S+",
+    "sample_games": 20000,
+    "best_heroes": [
+      "51",
+      "202",
+      "104",
+      "236",
+      "126",
+      "238"
+    ]
+  },
+  {
+    "id": "1011",
+    "name": "你摸不到",
+    "rarity": "prismatic",
+    "description": "施放你的终极技能会使你进入持续秒的的免疫伤害状态(秒冷却时间)。",
+    "win_rate": 49.17,
+    "pick_rate": 12.54,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "55",
+      "126",
+      "360",
+      "234",
+      "38",
+      "29"
+    ]
+  },
+  {
+    "id": "1013",
+    "name": "星界躯体",
+    "rarity": "gold",
+    "description": "获得生命值，但你造成的伤害降低。",
+    "win_rate": 53.56,
+    "pick_rate": 18.66,
+    "tier": "S",
+    "sample_games": 20000,
+    "best_heroes": [
+      "223",
+      "36",
+      "875",
+      "31",
+      "50",
+      "412"
+    ]
+  },
+  {
+    "id": "1015",
+    "name": "死亡之环",
+    "rarity": "prismatic",
+    "description": "你造成的治疗效果和生命回复效果会对相距最近的那个敌方英雄造成该治疗数额的魔法伤害。",
+    "win_rate": 54.1,
+    "pick_rate": 9.83,
+    "tier": "S",
+    "sample_games": 20000,
+    "best_heroes": [
+      "36",
+      "50",
+      "8",
+      "48",
+      "16",
+      "350"
+    ]
+  },
+  {
+    "id": "1018",
+    "name": "巨像的勇气",
+    "rarity": "prismatic",
+    "description": "定身或缚地一个敌方英雄后获得护盾值。",
+    "win_rate": 51.13,
+    "pick_rate": 9.51,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "89",
+      "412",
+      "111",
+      "57",
+      "12",
+      "3"
+    ]
+  },
+  {
+    "id": "1019",
+    "name": "全凭身法",
+    "rarity": "prismatic",
+    "description": "你的冲刺、跳跃、闪烁或传送类技能获得技能急速。",
+    "win_rate": 50.69,
+    "pick_rate": 16.31,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "105",
+      "11",
+      "141",
+      "517",
+      "114",
+      "35"
+    ]
+  },
+  {
+    "id": "1020",
+    "name": "黎明使者的坚决",
+    "rarity": "gold",
+    "description": "在跌到生命值以下时，在3秒里持续回复共最大生命值。",
+    "win_rate": 52.32,
+    "pick_rate": 10.95,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "36",
+      "50",
+      "223",
+      "31",
+      "875",
+      "111"
+    ]
+  },
+  {
+    "id": "1022",
+    "name": "灵巧",
+    "rarity": "silver",
+    "description": "获得攻击速度。",
+    "win_rate": 54.73,
+    "pick_rate": 27.02,
+    "tier": "S",
+    "sample_games": 20000,
+    "best_heroes": [
+      "67",
+      "222",
+      "51",
+      "777",
+      "29",
+      "157"
+    ]
+  },
+  {
+    "id": "1025",
+    "name": "俯冲轰炸",
+    "rarity": "silver",
+    "description": "在你阵亡时爆炸，对附近的敌人们造成目标最大生命值的真实伤害。",
+    "win_rate": 51.03,
+    "pick_rate": 19.79,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "30",
+      "54",
+      "14",
+      "59",
+      "35",
+      "53"
+    ]
+  },
+  {
+    "id": "1026",
+    "name": "唯快不破",
+    "rarity": "silver",
+    "description": "你每比目标多10移动速度，则对其多造成额外伤害。",
+    "win_rate": 52.32,
+    "pick_rate": 6.55,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "876",
+      "202",
+      "21",
+      "11",
+      "120",
+      "22"
+    ]
+  },
+  {
+    "id": "1027",
+    "name": "大地苏醒",
+    "rarity": "prismatic",
+    "description": "你的冲刺、闪烁或传送类技能会留下一条在秒后爆炸的轨迹。",
+    "win_rate": 49.95,
+    "pick_rate": 2.94,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "157",
+      "799",
+      "555",
+      "64",
+      "105",
+      "114"
+    ]
+  },
+  {
+    "id": "1028",
+    "name": "侵蚀",
+    "rarity": "silver",
+    "description": "对敌人造成伤害时会施加一层持续秒的护甲和魔法抗性击碎效果，至多在层时击碎。",
+    "win_rate": 53.16,
+    "pick_rate": 18.82,
+    "tier": "S",
+    "sample_games": 20000,
+    "best_heroes": [
+      "63",
+      "17",
+      "25",
+      "21",
+      "90",
+      "22"
+    ]
+  },
+  {
+    "id": "1029",
+    "name": "虚幻武器",
+    "rarity": "gold",
+    "description": "你的技能可施加。每个目标有1秒冷却时间。",
+    "win_rate": 57.69,
+    "pick_rate": 39.52,
+    "tier": "S+",
+    "sample_games": 20000,
+    "best_heroes": [
+      "145",
+      "17",
+      "245",
+      "223",
+      "120",
+      "55"
+    ]
+  },
+  {
+    "id": "1030",
+    "name": "尤里卡",
+    "rarity": "prismatic",
+    "description": "获得相当于法术强度的技能急速。",
+    "win_rate": 58.77,
+    "pick_rate": 45.28,
+    "tier": "S+",
+    "sample_games": 20000,
+    "best_heroes": [
+      "30",
+      "17",
+      "145",
+      "4",
+      "136",
+      "63"
+    ]
+  },
+  {
+    "id": "1034",
+    "name": "防护面纱",
+    "rarity": "silver",
+    "description": "获得一层法术护盾来格挡下一个敌方技能。秒冷却时间。",
+    "win_rate": 50.32,
+    "pick_rate": 7.43,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "145",
+      "35",
+      "236",
+      "238",
+      "126",
+      "104"
+    ]
+  },
+  {
+    "id": "1036",
+    "name": "火上浇油",
+    "rarity": "gold",
+    "description": "你的攻击还会灼烧敌人，在秒的持续时间里每秒持续造成最大生命值的魔法伤害。灼烧可无限叠加。",
+    "win_rate": 49.08,
+    "pick_rate": 9.62,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "17",
+      "22",
+      "55",
+      "29",
+      "10",
+      "222"
+    ]
+  },
+  {
+    "id": "1037",
+    "name": "急救用具",
+    "rarity": "silver",
+    "description": "获得治疗和护盾强度。",
+    "win_rate": 53.13,
+    "pick_rate": 5.22,
+    "tier": "S",
+    "sample_games": 20000,
+    "best_heroes": [
+      "37",
+      "16",
+      "350",
+      "267",
+      "235",
+      "40"
+    ]
+  },
+  {
+    "id": "1038",
+    "name": "有始有终",
+    "rarity": "gold",
+    "description": "获得先攻和黑暗收割基石符文。先攻：当你率先进入英雄战斗后，在秒内可以造成额外伤害，并且基于造成的伤害获得金币。黑暗收割：伤害一名低生命值的英雄时会造成自适应伤害并从该猎物身上收割灵魂。",
+    "win_rate": 55.7,
+    "pick_rate": 26.96,
+    "tier": "S+",
+    "sample_games": 20000,
+    "best_heroes": [
+      "126",
+      "238",
+      "30",
+      "104",
+      "202",
+      "35"
+    ]
+  },
+  {
+    "id": "1041",
+    "name": "歌利亚巨人",
+    "rarity": "prismatic",
+    "description": "体型变大，获得生命值和适应之力。",
+    "win_rate": 58.44,
+    "pick_rate": 36.68,
+    "tier": "S+",
+    "sample_games": 20000,
+    "best_heroes": [
+      "223",
+      "36",
+      "875",
+      "50",
+      "31",
+      "412"
+    ]
+  },
+  {
+    "id": "1044",
+    "name": "冰寒",
+    "rarity": "silver",
+    "description": "你的减速效果可使移动速度降低额外的100。",
+    "win_rate": 51.52,
+    "pick_rate": 19.38,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "136",
+      "63",
+      "25",
+      "90",
+      "143",
+      "27"
+    ]
+  },
+  {
+    "id": "1045",
+    "name": "炼狱导管",
+    "rarity": "prismatic",
+    "description": "你的技能会施加一层可无限叠加的灼烧，在秒的持续时间里每秒造成魔法伤害。",
+    "win_rate": 55.26,
+    "pick_rate": 21.42,
+    "tier": "S",
+    "sample_games": 20000,
+    "best_heroes": [
+      "63",
+      "136",
+      "876",
+      "25",
+      "17",
+      "90"
+    ]
+  },
+  {
+    "id": "1046",
+    "name": "炼狱龙魂",
+    "rarity": "silver",
+    "description": "你获得炼狱龙魂，使用技能或攻击命中敌人时造成额外伤害。",
+    "win_rate": 50.02,
+    "pick_rate": 13.11,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "145",
+      "81",
+      "22",
+      "76",
+      "4",
+      "30"
+    ]
+  },
+  {
+    "id": "1047",
+    "name": "关键暴击",
+    "rarity": "gold",
+    "description": "获得暴击几率。",
+    "win_rate": 50.25,
+    "pick_rate": 12.61,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "202",
+      "104",
+      "51",
+      "157",
+      "236",
+      "777"
+    ]
+  },
+  {
+    "id": "1048",
+    "name": "珠光护手",
+    "rarity": "prismatic",
+    "description": "你的技能可以造成暴击，造成总伤害。获得暴击几率。获得额外暴击几率。",
+    "win_rate": 58.83,
+    "pick_rate": 59.69,
+    "tier": "S+",
+    "sample_games": 20000,
+    "best_heroes": [
+      "236",
+      "126",
+      "81",
+      "41",
+      "51",
+      "901"
+    ]
+  },
+  {
+    "id": "1051",
+    "name": "点亮他们！",
+    "rarity": "silver",
+    "description": "每第4次攻击发射4个飞弹以造成魔法伤害。",
+    "win_rate": 49.36,
+    "pick_rate": 6.59,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "22",
+      "10",
+      "67",
+      "222",
+      "29",
+      "804"
+    ]
+  },
+  {
+    "id": "1053",
+    "name": "科学狂人",
+    "rarity": "prismatic",
+    "description": "在回合开始时，你的体型要么变大(获得适应之力和生命值)要么变小(获得技能急速和移动速度)。",
+    "win_rate": 57.97,
+    "pick_rate": 37.45,
+    "tier": "S+",
+    "sample_games": 20000,
+    "best_heroes": [
+      "223",
+      "22",
+      "875",
+      "36",
+      "17",
+      "126"
+    ]
+  },
+  {
+    "id": "1054",
+    "name": "物法皆修",
+    "rarity": "prismatic",
+    "description": "你的每次攻击为你提供可叠加的法术强度，并且你的每次技能为你提供可叠加的攻击力，",
+    "win_rate": 51.11,
+    "pick_rate": 11.65,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "5",
+      "10",
+      "55",
+      "106",
+      "145",
+      "110"
+    ]
+  },
+  {
+    "id": "1056",
+    "name": "由心及物",
+    "rarity": "silver",
+    "description": "使你的最大生命值提升，数额相当于你一半的法力值。",
+    "win_rate": 54.12,
+    "pick_rate": 15.74,
+    "tier": "S",
+    "sample_games": 20000,
+    "best_heroes": [
+      "13",
+      "38",
+      "81",
+      "50",
+      "45",
+      "136"
+    ]
+  },
+  {
+    "id": "1057",
+    "name": "山脉龙魂",
+    "rarity": "silver",
+    "description": "你获得山脉龙魂，在脱离战斗之后获得一个持续一小段时间的护盾。",
+    "win_rate": 48.84,
+    "pick_rate": 3.05,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "223",
+      "22",
+      "412",
+      "36",
+      "31",
+      "54"
+    ]
+  },
+  {
+    "id": "1058",
+    "name": "秘术冲拳",
+    "rarity": "prismatic",
+    "description": "使你的各个基础技能的冷却时间缩减其剩余冷却时间。",
+    "win_rate": 56.67,
+    "pick_rate": 32.23,
+    "tier": "S+",
+    "sample_games": 20000,
+    "best_heroes": [
+      "157",
+      "11",
+      "777",
+      "120",
+      "114",
+      "5"
+    ]
+  },
+  {
+    "id": "1060",
+    "name": "海洋龙魂",
+    "rarity": "silver",
+    "description": "获得【海洋龙魂】，在对敌方英雄造成伤害后提供高额的生命和法力回复。",
+    "win_rate": 52.94,
+    "pick_rate": 14.31,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "25",
+      "4",
+      "50",
+      "223",
+      "63",
+      "101"
+    ]
+  },
+  {
+    "id": "1061",
+    "name": "回力OK镖",
+    "rarity": "gold",
+    "description": "每秒朝着一个附近的敌人自动施放投掷一个回力镖，对命中的敌人们造成自适应伤害。",
+    "win_rate": 50.04,
+    "pick_rate": 2.36,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "22",
+      "15",
+      "4",
+      "76",
+      "21",
+      "25"
+    ]
+  },
+  {
+    "id": "1062",
+    "name": "全能龙魂",
+    "rarity": "prismatic",
+    "description": "获得3个随机龙魂。",
+    "win_rate": 52.5,
+    "pick_rate": 8.91,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "223",
+      "145",
+      "136",
+      "21",
+      "22",
+      "17"
+    ]
+  },
+  {
+    "id": "1063",
+    "name": "狂徒豪气",
+    "rarity": "gold",
+    "description": "你的冲刺、跳跃、闪烁或传送类技能会为你提供护甲和魔法抗性，这个效果至多可叠加至层(至多提供双抗)。每秒重置。",
+    "win_rate": 53.41,
+    "pick_rate": 7.17,
+    "tier": "S",
+    "sample_games": 20000,
+    "best_heroes": [
+      "157",
+      "799",
+      "114",
+      "92",
+      "517",
+      "141"
+    ]
+  },
+  {
+    "id": "1067",
+    "name": "活力焕发",
+    "rarity": "gold",
+    "description": "使用技能时回复生命值。",
+    "win_rate": 49.45,
+    "pick_rate": 2.48,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "16",
+      "223",
+      "64",
+      "82",
+      "143",
+      "68"
+    ]
+  },
+  {
+    "id": "1068",
+    "name": "循环往复",
+    "rarity": "gold",
+    "description": "任务：用【技能】命中敌方英雄次奖励：【技能】获得技能急速，基于任务等级，至多至。",
+    "win_rate": 58.72,
+    "pick_rate": 53.5,
+    "tier": "S+",
+    "sample_games": 20000,
+    "best_heroes": [
+      "17",
+      "30",
+      "22",
+      "21",
+      "63",
+      "81"
+    ]
+  },
+  {
+    "id": "1071",
+    "name": "更万用的瞄准镜",
+    "rarity": "gold",
+    "description": "获得攻击距离。",
+    "win_rate": 53.81,
+    "pick_rate": 26.51,
+    "tier": "S",
+    "sample_games": 20000,
+    "best_heroes": [
+      "51",
+      "202",
+      "67",
+      "10",
+      "222",
+      "235"
+    ]
+  },
+  {
+    "id": "1072",
+    "name": "炽烈黎明",
+    "rarity": "gold",
+    "description": "你的技能会标记敌人，使其在被你的友军的下一个攻击或技能命中时会受到额外魔法伤害。",
+    "win_rate": 49.2,
+    "pick_rate": 3.01,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "22",
+      "25",
+      "136",
+      "147",
+      "4",
+      "27"
+    ]
+  },
+  {
+    "id": "1073",
+    "name": "暗影疾奔",
+    "rarity": "silver",
+    "description": "在使用一个冲刺、跳跃、闪烁或传送类技能或离开潜行状态之后，获得持续秒的移动速度。",
+    "win_rate": 55.85,
+    "pick_rate": 22.09,
+    "tier": "S+",
+    "sample_games": 20000,
+    "best_heroes": [
+      "35",
+      "105",
+      "67",
+      "157",
+      "245",
+      "555"
+    ]
+  },
+  {
+    "id": "1074",
+    "name": "缩小射线",
+    "rarity": "gold",
+    "description": "你的攻击会对敌人造成持续3秒的伤害削减效果。",
+    "win_rate": 47.04,
+    "pick_rate": 8.37,
+    "tier": "C",
+    "sample_games": 20000,
+    "best_heroes": [
+      "22",
+      "51",
+      "235",
+      "222",
+      "29",
+      "17"
+    ]
+  },
+  {
+    "id": "1076",
+    "name": "天音爆",
+    "rarity": "silver",
+    "description": "在为你的友军提供增益效果、治疗效果或护盾效果时，会对其附近的敌人们造成真实伤害和持续2秒的减速。(秒冷却时间)",
+    "win_rate": 52.61,
+    "pick_rate": 4.27,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "37",
+      "16",
+      "350",
+      "147",
+      "267",
+      "235"
+    ]
+  },
+  {
+    "id": "1077",
+    "name": "灵魂虹吸",
+    "rarity": "gold",
+    "description": "获得暴击几率和作用于暴击的生命偷取。",
+    "win_rate": 56.07,
+    "pick_rate": 29.6,
+    "tier": "S+",
+    "sample_games": 20000,
+    "best_heroes": [
+      "157",
+      "104",
+      "777",
+      "51",
+      "202",
+      "236"
+    ]
+  },
+  {
+    "id": "1079",
+    "name": "战争交响乐",
+    "rarity": "prismatic",
+    "description": "获得致命节奏和征服者基石符文。致命节奏：攻击一个敌方英雄会为你提供攻击速度，至多至层。在满层时，获得50额外攻击距离，并且将攻速上限提升至。征服者：攻击敌方英雄时提供适应之力层数。在达到层后，将你的一部分伤害转化为等额的治疗效果。",
+    "win_rate": 51.24,
+    "pick_rate": 12.65,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "157",
+      "777",
+      "222",
+      "67",
+      "29",
+      "5"
+    ]
+  },
+  {
+    "id": "1080",
+    "name": "会心防御",
+    "rarity": "silver",
+    "description": "你可以使用你的暴击几率(最大几率)来进行会心防御，使你有一定几率来使所受伤害降低。获得暴击几率。",
+    "win_rate": 54.92,
+    "pick_rate": 18.07,
+    "tier": "S",
+    "sample_games": 20000,
+    "best_heroes": [
+      "777",
+      "157",
+      "104",
+      "236",
+      "51",
+      "202"
+    ]
+  },
+  {
+    "id": "1081",
+    "name": "踢踏舞",
+    "rarity": "prismatic",
+    "description": "你的攻击会为你提供移动速度。获得攻击速度。",
+    "win_rate": 50.79,
+    "pick_rate": 11.11,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "222",
+      "67",
+      "202",
+      "51",
+      "235",
+      "22"
+    ]
+  },
+  {
+    "id": "1084",
+    "name": "穿针引线",
+    "rarity": "gold",
+    "description": "获得护甲穿透和法术穿透。",
+    "win_rate": 50.5,
+    "pick_rate": 22.97,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "126",
+      "30",
+      "51",
+      "104",
+      "236",
+      "238"
+    ]
+  },
+  {
+    "id": "1087",
+    "name": "台风",
+    "rarity": "silver",
+    "description": "你的攻击会对一个额外目标发射一个飞弹，从而造成削减过的伤害并施加。",
+    "win_rate": 50.48,
+    "pick_rate": 14.09,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "67",
+      "222",
+      "29",
+      "235",
+      "51",
+      "5"
+    ]
+  },
+  {
+    "id": "1088",
+    "name": "终极刷新",
+    "rarity": "prismatic",
+    "description": "在施放终极技能后刷新你的终极技能。(秒冷却时间或阵亡时重置)",
+    "win_rate": 48.96,
+    "pick_rate": 20.91,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "30",
+      "54",
+      "22",
+      "236",
+      "41",
+      "31"
+    ]
+  },
+  {
+    "id": "1092",
+    "name": "易损",
+    "rarity": "gold",
+    "description": "你的装备效果和持续伤害效果可以暴击来造成额外伤害。获得暴击几率。",
+    "win_rate": 54.08,
+    "pick_rate": 25.61,
+    "tier": "S",
+    "sample_games": 20000,
+    "best_heroes": [
+      "236",
+      "41",
+      "21",
+      "901",
+      "42",
+      "29"
+    ]
+  },
+  {
+    "id": "1095",
+    "name": "风语者的祝福",
+    "rarity": "prismatic",
+    "description": "你的治疗效果和 护盾效果还会提升目标的 护甲和 魔法抗性，这些加成 持续3秒。",
+    "win_rate": 58.86,
+    "pick_rate": 2.23,
+    "tier": "S+",
+    "sample_games": 20000,
+    "best_heroes": [
+      "37",
+      "16",
+      "350",
+      "40",
+      "147",
+      "267"
+    ]
+  },
+  {
+    "id": "1097",
+    "name": "巫师式思考",
+    "rarity": "silver",
+    "description": "获得法术强度。",
+    "win_rate": 53.21,
+    "pick_rate": 27.44,
+    "tier": "S",
+    "sample_games": 20000,
+    "best_heroes": [
+      "30",
+      "145",
+      "4",
+      "76",
+      "17",
+      "101"
+    ]
+  },
+  {
+    "id": "1098",
+    "name": "急急小子",
+    "rarity": "gold",
+    "description": "获得移动速度，相当于你的技能急速。",
+    "win_rate": 52.33,
+    "pick_rate": 15.19,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "876",
+      "17",
+      "120",
+      "21",
+      "22",
+      "25"
+    ]
+  },
+  {
+    "id": "1103",
+    "name": "面包和黄油",
+    "rarity": "gold",
+    "description": "你的Q获得技能急速。",
+    "win_rate": 51.99,
+    "pick_rate": 24.56,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "11",
+      "4",
+      "120",
+      "126",
+      "141",
+      "223"
+    ]
+  },
+  {
+    "id": "1104",
+    "name": "仆从大师",
+    "rarity": "gold",
+    "description": "你的召唤物获得体型提升、生命值和伤害。",
+    "win_rate": 50.24,
+    "pick_rate": 5.65,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "143",
+      "74",
+      "90",
+      "35",
+      "57",
+      "950"
+    ]
+  },
+  {
+    "id": "1105",
+    "name": "家园卫士",
+    "rarity": "silver",
+    "description": "获得移动速度，在受到伤害后失效秒。",
+    "win_rate": 55.62,
+    "pick_rate": 25.22,
+    "tier": "S+",
+    "sample_games": 20000,
+    "best_heroes": [
+      "4",
+      "21",
+      "202",
+      "25",
+      "22",
+      "101"
+    ]
+  },
+  {
+    "id": "1112",
+    "name": "终极不可阻挡",
+    "rarity": "silver",
+    "description": "在你使用你的终极技能后，你获得持续秒的控制免疫。 (秒冷却时间)。",
+    "win_rate": 48.71,
+    "pick_rate": 16.85,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "55",
+      "360",
+      "236",
+      "11",
+      "21",
+      "9"
+    ]
+  },
+  {
+    "id": "1113",
+    "name": "老练狙神",
+    "rarity": "gold",
+    "description": "用一个非终极技能狙击一个敌人时，返还该技能冷却时间(周期性技能返还)。",
+    "win_rate": 52.36,
+    "pick_rate": 22.8,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "21",
+      "126",
+      "25",
+      "4",
+      "110",
+      "145"
+    ]
+  },
+  {
+    "id": "1115",
+    "name": "最万用的瞄准镜",
+    "rarity": "prismatic",
+    "description": "获得攻击距离，如果你是远程英雄则降低至攻击距离。",
+    "win_rate": 52.26,
+    "pick_rate": 19.91,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "202",
+      "51",
+      "67",
+      "222",
+      "10",
+      "235"
+    ]
+  },
+  {
+    "id": "1116",
+    "name": "闪现向前",
+    "rarity": "gold",
+    "description": "你的闪现有层充能，并且冷却时间为秒。层数拥有秒充能时间。",
+    "win_rate": 50.62,
+    "pick_rate": 12.1,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "875",
+      "64",
+      "122",
+      "35",
+      "54",
+      "236"
+    ]
+  },
+  {
+    "id": "1118",
+    "name": "会心治疗",
+    "rarity": "gold",
+    "description": "你的治疗和护盾可以暴击，获得额外数额的效果。获得暴击几率。",
+    "win_rate": 50.55,
+    "pick_rate": 3.02,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "37",
+      "235",
+      "350",
+      "16",
+      "43",
+      "267"
+    ]
+  },
+  {
+    "id": "1129",
+    "name": "神射法师",
+    "rarity": "gold",
+    "description": "你的攻击造成相当于你100%法术强度的额外物理伤害。",
+    "win_rate": 52.55,
+    "pick_rate": 17.69,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "517",
+      "10",
+      "245",
+      "105",
+      "145",
+      "887"
+    ]
+  },
+  {
+    "id": "1133",
+    "name": "魔法飞弹",
+    "rarity": "gold",
+    "description": "造成技能伤害会对其发射个飞弹，每个造成基于飞行距离的百分比最大生命值的真实伤害。",
+    "win_rate": 52.78,
+    "pick_rate": 21.42,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "63",
+      "21",
+      "17",
+      "25",
+      "115",
+      "30"
+    ]
+  },
+  {
+    "id": "1134",
+    "name": "亮出你的剑",
+    "rarity": "prismatic",
+    "description": "变为近战状态，并且获得攻击力、生命值、攻击速度、生命偷取和移动速度 (每个属性都基于舍弃的攻击距离而进一步提升)。",
+    "win_rate": 60.97,
+    "pick_rate": 16.41,
+    "tier": "S+",
+    "sample_games": 20000,
+    "best_heroes": [
+      "104",
+      "51",
+      "42",
+      "81",
+      "236",
+      "119"
+    ]
+  },
+  {
+    "id": "1136",
+    "name": "扇巴掌",
+    "rarity": "silver",
+    "description": "每当你定身或缚地一个敌人时，获得一层可叠加的适应之力。阵亡时损失层数。",
+    "win_rate": 52.55,
+    "pick_rate": 12.73,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "25",
+      "57",
+      "412",
+      "266",
+      "50",
+      "12"
+    ]
+  },
+  {
+    "id": "1138",
+    "name": "渴血",
+    "rarity": "silver",
+    "description": "获得全能吸血。",
+    "win_rate": 55.56,
+    "pick_rate": 34.05,
+    "tier": "S+",
+    "sample_games": 20000,
+    "best_heroes": [
+      "104",
+      "236",
+      "50",
+      "517",
+      "13",
+      "141"
+    ]
+  },
+  {
+    "id": "1141",
+    "name": "全心为你",
+    "rarity": "gold",
+    "description": "你的治疗和护盾在用在一个友军身上时会变强。",
+    "win_rate": 51.28,
+    "pick_rate": 3.19,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "350",
+      "37",
+      "16",
+      "40",
+      "267",
+      "43"
+    ]
+  },
+  {
+    "id": "1149",
+    "name": "不动如山",
+    "rarity": "gold",
+    "description": "获得余震和冰川增幅基石符文。余震：在你定身一个敌方英雄后提供防御属性，稍后会在你的周围造成爆发性的魔法伤害。冰川增幅：定身一名敌方英雄时会引发道冰川射线来减速附近的敌人们并降低他们对你的队友们的伤害。",
+    "win_rate": 49.0,
+    "pick_rate": 3.99,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "412",
+      "111",
+      "31",
+      "12",
+      "89",
+      "57"
+    ]
+  },
+  {
+    "id": "1150",
+    "name": "面包和果酱",
+    "rarity": "gold",
+    "description": "你的技能获得技能急速。",
+    "win_rate": 49.31,
+    "pick_rate": 14.93,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "145",
+      "25",
+      "875",
+      "121",
+      "8",
+      "35"
+    ]
+  },
+  {
+    "id": "1151",
+    "name": "面包和奶酪",
+    "rarity": "gold",
+    "description": "你的技能获得技能急速。",
+    "win_rate": 50.83,
+    "pick_rate": 17.98,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "136",
+      "21",
+      "105",
+      "876",
+      "13",
+      "41"
+    ]
+  },
+  {
+    "id": "1152",
+    "name": "钢化你心",
+    "rarity": "gold",
+    "description": "任务：持有【心之钢】且层数在层或以上。",
+    "win_rate": 58.07,
+    "pick_rate": 25.2,
+    "tier": "S+",
+    "sample_games": 20000,
+    "best_heroes": [
+      "223",
+      "36",
+      "875",
+      "50",
+      "412",
+      "31"
+    ]
+  },
+  {
+    "id": "1154",
+    "name": "海牛阿福的勇士",
+    "rarity": "prismatic",
+    "description": "任务：参与击杀次。",
+    "win_rate": 52.77,
+    "pick_rate": 14.99,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "202",
+      "145",
+      "81",
+      "157",
+      "110",
+      "126"
+    ]
+  },
+  {
+    "id": "1156",
+    "name": "沃格勒特的巫师帽",
+    "rarity": "prismatic",
+    "description": "立刻获得一个无用大棒。",
+    "win_rate": 55.46,
+    "pick_rate": 19.45,
+    "tier": "S",
+    "sample_games": 20000,
+    "best_heroes": [
+      "145",
+      "30",
+      "4",
+      "13",
+      "136",
+      "101"
+    ]
+  },
+  {
+    "id": "1170",
+    "name": "万用瞄准镜",
+    "rarity": "silver",
+    "description": "获得攻击距离。",
+    "win_rate": 50.9,
+    "pick_rate": 19.3,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "51",
+      "202",
+      "222",
+      "901",
+      "235",
+      "67"
+    ]
+  },
+  {
+    "id": "1180",
+    "name": "超强大脑",
+    "rarity": "gold",
+    "description": "获得护盾值。阵亡时重置。",
+    "win_rate": 52.08,
+    "pick_rate": 8.38,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "45",
+      "13",
+      "136",
+      "63",
+      "25",
+      "54"
+    ]
+  },
+  {
+    "id": "1181",
+    "name": "重量级打击手",
+    "rarity": "silver",
+    "description": "你的攻击造成相当于你最大生命值的额外物理伤害。",
+    "win_rate": 56.81,
+    "pick_rate": 25.41,
+    "tier": "S+",
+    "sample_games": 20000,
+    "best_heroes": [
+      "223",
+      "36",
+      "875",
+      "412",
+      "31",
+      "89"
+    ]
+  },
+  {
+    "id": "1187",
+    "name": "闪光弹",
+    "rarity": "silver",
+    "description": "闪现时引发爆炸，造成伤害和减速。每次阵亡时重置闪现。",
+    "win_rate": 47.43,
+    "pick_rate": 0.4,
+    "tier": "C",
+    "sample_games": 20000,
+    "best_heroes": [
+      "875",
+      "64",
+      "555",
+      "122",
+      "53",
+      "80"
+    ]
+  },
+  {
+    "id": "1194",
+    "name": "精怪魔法",
+    "rarity": "prismatic",
+    "description": "你的终极技能的伤害会对敌人造成持续若干秒的变形效果。",
+    "win_rate": 48.54,
+    "pick_rate": 11.85,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "55",
+      "53",
+      "9",
+      "360",
+      "22",
+      "516"
+    ]
+  },
+  {
+    "id": "1195",
+    "name": "巨人杀手",
+    "rarity": "prismatic",
+    "description": "体型变小，获得移动速度，并基于敌方英雄体型大于你的程度造成到额外伤害。",
+    "win_rate": 55.71,
+    "pick_rate": 28.17,
+    "tier": "S+",
+    "sample_games": 20000,
+    "best_heroes": [
+      "202",
+      "51",
+      "21",
+      "236",
+      "119",
+      "42"
+    ]
+  },
+  {
+    "id": "1204",
+    "name": "叠角龙",
+    "rarity": "silver",
+    "description": "在你获得一个技能、强化符文或装备的永久层数时，多获得！",
+    "win_rate": 55.18,
+    "pick_rate": 6.29,
+    "tier": "S",
+    "sample_games": 20000,
+    "best_heroes": [
+      "136",
+      "901",
+      "45",
+      "235",
+      "31",
+      "50"
+    ]
+  },
+  {
+    "id": "1205",
+    "name": "物理转魔法",
+    "rarity": "silver",
+    "description": "将额外攻击力转化为法术强度，并获得法术强度。",
+    "win_rate": 54.97,
+    "pick_rate": 38.04,
+    "tier": "S",
+    "sample_games": 20000,
+    "best_heroes": [
+      "30",
+      "4",
+      "145",
+      "8",
+      "245",
+      "17"
+    ]
+  },
+  {
+    "id": "1206",
+    "name": "魔法转物理",
+    "rarity": "silver",
+    "description": "将法术强度转化为额外攻击力，并获得攻击力。",
+    "win_rate": 54.55,
+    "pick_rate": 21.7,
+    "tier": "S",
+    "sample_games": 20000,
+    "best_heroes": [
+      "104",
+      "202",
+      "51",
+      "126",
+      "236",
+      "42"
+    ]
+  },
+  {
+    "id": "1211",
+    "name": "杀戮时间到了",
+    "rarity": "gold",
+    "description": "在施放你的终极技能后，将所有敌人打上死亡标记。这个标记会将对其造成的伤害储存起来，然后在秒后引爆，造成已储存的伤害(秒冷却时间)。",
+    "win_rate": 49.16,
+    "pick_rate": 17.98,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "30",
+      "55",
+      "17",
+      "22",
+      "54",
+      "77"
+    ]
+  },
+  {
+    "id": "1214",
+    "name": "旋转至胜",
+    "rarity": "silver",
+    "description": "你的旋转类技能获得技能急速并且多造成伤害！",
+    "win_rate": 53.47,
+    "pick_rate": 15.8,
+    "tier": "S",
+    "sample_games": 20000,
+    "best_heroes": [
+      "119",
+      "55",
+      "120",
+      "141",
+      "876",
+      "86"
+    ]
+  },
+  {
+    "id": "1225",
+    "name": "双刀流",
+    "rarity": "prismatic",
+    "description": "在攻击时，发射一根次级弩箭，造成效能削减的附带。获得总攻击速度。",
+    "win_rate": 55.73,
+    "pick_rate": 25.52,
+    "tier": "S+",
+    "sample_games": 20000,
+    "best_heroes": [
+      "67",
+      "29",
+      "222",
+      "51",
+      "18",
+      "11"
+    ]
+  },
+  {
+    "id": "1237",
+    "name": "质变：黄金阶",
+    "rarity": "silver",
+    "description": "获得1个随机黄金阶强化符文。",
+    "win_rate": 56.34,
+    "pick_rate": 42.57,
+    "tier": "S+",
+    "sample_games": 20000,
+    "best_heroes": [
+      "22",
+      "145",
+      "223",
+      "81",
+      "51",
+      "236"
+    ]
+  },
+  {
+    "id": "1238",
+    "name": "质变：棱彩阶",
+    "rarity": "gold",
+    "description": "获得1个随机棱彩阶强化符文。",
+    "win_rate": 62.21,
+    "pick_rate": 57.32,
+    "tier": "S+",
+    "sample_games": 20000,
+    "best_heroes": [
+      "22",
+      "30",
+      "17",
+      "136",
+      "51",
+      "202"
+    ]
+  },
+  {
+    "id": "1243",
+    "name": "质变：混沌",
+    "rarity": "prismatic",
+    "description": "获得2个随机的强化符文。",
+    "win_rate": 54.09,
+    "pick_rate": 29.77,
+    "tier": "S",
+    "sample_games": 20000,
+    "best_heroes": [
+      "223",
+      "22",
+      "145",
+      "30",
+      "17",
+      "126"
+    ]
+  },
+  {
+    "id": "1301",
+    "name": "神圣干预",
+    "rarity": "gold",
+    "description": "在战斗开始秒后，召唤一颗护体星星缓慢地降落在你身上。在它着陆时，你和附近的友军们进入持续若干秒的免疫伤害状态。随后每秒自动施放这个效果。",
+    "win_rate": 48.63,
+    "pick_rate": 7.35,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "350",
+      "412",
+      "25",
+      "136",
+      "223",
+      "22"
+    ]
+  },
+  {
+    "id": "1305",
+    "name": "练腿日",
+    "rarity": "silver",
+    "description": "获得移动速度和减速抗性。",
+    "win_rate": 53.27,
+    "pick_rate": 21.52,
+    "tier": "S",
+    "sample_games": 20000,
+    "best_heroes": [
+      "202",
+      "27",
+      "122",
+      "876",
+      "875",
+      "223"
+    ]
+  },
+  {
+    "id": "1308",
+    "name": "火狐",
+    "rarity": "silver",
+    "description": "自动施放：每秒，获得移动速度并召唤3道烈焰环绕于你，瞄准距离内相距最近的那个可见英雄并造成自适应伤害。后续命中造成伤害。",
+    "win_rate": 50.48,
+    "pick_rate": 8.36,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "103",
+      "4",
+      "21",
+      "22",
+      "245",
+      "54"
+    ]
+  },
+  {
+    "id": "1310",
+    "name": "小丑学院",
+    "rarity": "prismatic",
+    "description": "背刺：你从背后袭击敌人时，会造成额外物理伤害。",
+    "win_rate": 55.41,
+    "pick_rate": 27.37,
+    "tier": "S",
+    "sample_games": 20000,
+    "best_heroes": [
+      "35",
+      "238",
+      "91",
+      "59",
+      "107",
+      "121"
+    ]
+  },
+  {
+    "id": "1311",
+    "name": "溢流",
+    "rarity": "gold",
+    "description": "你的法力值消耗翻倍。你的技能的治疗效果、护盾效果和伤害获得提升，提升幅度基于你的最大法力值。",
+    "win_rate": 52.06,
+    "pick_rate": 9.54,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "13",
+      "81",
+      "30",
+      "41",
+      "126",
+      "38"
+    ]
+  },
+  {
+    "id": "1314",
+    "name": "强力护盾",
+    "rarity": "silver",
+    "description": "当你获得护盾时，获得适应之力，持续秒。(秒冷却时间)",
+    "win_rate": 50.31,
+    "pick_rate": 2.81,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "157",
+      "777",
+      "111",
+      "82",
+      "68",
+      "43"
+    ]
+  },
+  {
+    "id": "1315",
+    "name": "快中求稳",
+    "rarity": "silver",
+    "description": "在冲刺或闪烁后，获得持续秒的护盾值。 (秒冷却时间)",
+    "win_rate": 54.11,
+    "pick_rate": 10.98,
+    "tier": "S",
+    "sample_games": 20000,
+    "best_heroes": [
+      "157",
+      "105",
+      "517",
+      "114",
+      "799",
+      "64"
+    ]
+  },
+  {
+    "id": "1318",
+    "name": "升级：中娅",
+    "rarity": "silver",
+    "description": "【中娅沙漏】的冷却时间降低至秒。你现在可以在【中娅沙漏】、【探索者的护臂】或【沃格勒特的巫师帽】主动效果持续期间移动。",
+    "win_rate": 52.43,
+    "pick_rate": 19.02,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "25",
+      "105",
+      "63",
+      "4",
+      "68",
+      "245"
+    ]
+  },
+  {
+    "id": "1319",
+    "name": "升级：献祭",
+    "rarity": "silver",
+    "description": "【璀璨回响】和【日炎圣盾】每当有目标受到【献祭】效果影响时，提供 金币 。获得250金币。",
+    "win_rate": 55.27,
+    "pick_rate": 12.95,
+    "tier": "S",
+    "sample_games": 20000,
+    "best_heroes": [
+      "223",
+      "36",
+      "89",
+      "412",
+      "516",
+      "57"
+    ]
+  },
+  {
+    "id": "1320",
+    "name": "升级：收集者",
+    "rarity": "silver",
+    "description": "使用【收集者】的被动处决敌人时的处决阈值提升，并且提供额外金币。",
+    "win_rate": 53.27,
+    "pick_rate": 29.36,
+    "tier": "S",
+    "sample_games": 20000,
+    "best_heroes": [
+      "51",
+      "202",
+      "104",
+      "236",
+      "41",
+      "119"
+    ]
+  },
+  {
+    "id": "1322",
+    "name": "罪恶快感",
+    "rarity": "gold",
+    "description": "参与击杀后，获得持续秒的移动速度和攻击速度。",
+    "win_rate": 50.95,
+    "pick_rate": 14.18,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "222",
+      "202",
+      "11",
+      "51",
+      "67",
+      "29"
+    ]
+  },
+  {
+    "id": "1323",
+    "name": "残忍",
+    "rarity": "prismatic",
+    "description": "定身或缚地一个敌方英雄时，召唤一颗彗星至敌人上方。彗星会在秒后着陆，在区域内造成魔法伤害。这个效果对每次技能施放和每个目标都有秒冷却时间。",
+    "win_rate": 50.73,
+    "pick_rate": 9.25,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "12",
+      "57",
+      "111",
+      "89",
+      "526",
+      "412"
+    ]
+  },
+  {
+    "id": "1324",
+    "name": "蛋白粉奶昔",
+    "rarity": "prismatic",
+    "description": "获得治疗和护盾强度，基于额外护甲和魔法抗性。",
+    "win_rate": 52.35,
+    "pick_rate": 3.47,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "37",
+      "16",
+      "350",
+      "235",
+      "43",
+      "40"
+    ]
+  },
+  {
+    "id": "1325",
+    "name": "玻璃大炮",
+    "rarity": "prismatic",
+    "description": "减少最大生命值。造成额外真实伤害。",
+    "win_rate": 44.97,
+    "pick_rate": 4.62,
+    "tier": "C",
+    "sample_games": 20000,
+    "best_heroes": [
+      "30",
+      "145",
+      "22",
+      "21",
+      "17",
+      "126"
+    ]
+  },
+  {
+    "id": "1326",
+    "name": "夜狩",
+    "rarity": "gold",
+    "description": "在对敌人造成伤害的秒内参与击杀该敌人会使你进入秒的隐身状态。",
+    "win_rate": 48.73,
+    "pick_rate": 13.13,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "35",
+      "121",
+      "555",
+      "238",
+      "107",
+      "11"
+    ]
+  },
+  {
+    "id": "1328",
+    "name": "暴击律动",
+    "rarity": "gold",
+    "description": "获得暴击几率。你的普攻在暴击时获得可叠加的攻击速度。(至多至层)",
+    "win_rate": 51.82,
+    "pick_rate": 18.92,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "51",
+      "222",
+      "157",
+      "29",
+      "777",
+      "18"
+    ]
+  },
+  {
+    "id": "1329",
+    "name": "史上最大雪球",
+    "rarity": "prismatic",
+    "description": "你的雪球获得技能急速。",
+    "win_rate": 52.76,
+    "pick_rate": 26.31,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "223",
+      "157",
+      "875",
+      "54",
+      "64",
+      "412"
+    ]
+  },
+  {
+    "id": "1331",
+    "name": "至高天诺言",
+    "rarity": "prismatic",
+    "description": "警惕传送至你的友军并在着陆时提供持续秒的护盾值。",
+    "win_rate": 51.66,
+    "pick_rate": 1.53,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "37",
+      "16",
+      "350",
+      "40",
+      "267",
+      "147"
+    ]
+  },
+  {
+    "id": "1332",
+    "name": "不祥契约",
+    "rarity": "prismatic",
+    "description": "基于已损失生命值，获得法术强度，移动速度和全能吸血。施放技能会消耗你的当前生命值。",
+    "win_rate": 50.11,
+    "pick_rate": 8.79,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "8",
+      "27",
+      "887",
+      "50",
+      "13",
+      "876"
+    ]
+  },
+  {
+    "id": "1333",
+    "name": "逃跑计划",
+    "rarity": "silver",
+    "description": "在降至生命值时，获得巨量持续衰减的护盾、持续衰减的移动速度和持续衰减的缩小效果。(秒冷却时间)",
+    "win_rate": 56.82,
+    "pick_rate": 31.13,
+    "tier": "S+",
+    "sample_games": 20000,
+    "best_heroes": [
+      "223",
+      "36",
+      "875",
+      "11",
+      "777",
+      "245"
+    ]
+  },
+  {
+    "id": "1335",
+    "name": "夺金",
+    "rarity": "prismatic",
+    "description": "用攻击或技能对一个英雄造成伤害时会造成额外魔法伤害，并为你提供金币和持续秒的移动速度(每个英雄有秒冷却时间)。",
+    "win_rate": 51.46,
+    "pick_rate": 7.3,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "21",
+      "136",
+      "63",
+      "4",
+      "30",
+      "800"
+    ]
+  },
+  {
+    "id": "1336",
+    "name": "升级：无尽之刃",
+    "rarity": "gold",
+    "description": "获得 暴击几率和500金币。装备【无尽之刃】后，你的暴击会随机造成额外暴击伤害，最高可至你暴击几率的。",
+    "win_rate": 54.8,
+    "pick_rate": 32.16,
+    "tier": "S",
+    "sample_games": 20000,
+    "best_heroes": [
+      "202",
+      "51",
+      "104",
+      "236",
+      "119",
+      "157"
+    ]
+  },
+  {
+    "id": "1337",
+    "name": "尊我为王",
+    "rarity": "prismatic",
+    "description": "当你第一次携带一件传说级装备并乘坐敌人的传送门时，你会加冕为王，升级你的装备并获得一个随机棱彩阶强化符文。",
+    "win_rate": 33.14,
+    "pick_rate": 3.86,
+    "tier": "C",
+    "sample_games": 20000,
+    "best_heroes": [
+      "22",
+      "223",
+      "145",
+      "41",
+      "30",
+      "236"
+    ]
+  },
+  {
+    "id": "1344",
+    "name": "最终形态",
+    "rarity": "prismatic",
+    "description": "在施放你的终极技能时，获得持续秒的最大生命值护盾、全能吸血和额外移动速度。(秒冷却时间)",
+    "win_rate": 52.9,
+    "pick_rate": 21.64,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "55",
+      "50",
+      "234",
+      "266",
+      "238",
+      "42"
+    ]
+  },
+  {
+    "id": "1347",
+    "name": "吵闹鬼",
+    "rarity": "silver",
+    "description": "获得【吵闹鬼】召唤师技能。",
+    "win_rate": 47.49,
+    "pick_rate": 2.52,
+    "tier": "C",
+    "sample_games": 20000,
+    "best_heroes": [
+      "22",
+      "21",
+      "202",
+      "51",
+      "236",
+      "122"
+    ]
+  },
+  {
+    "id": "1348",
+    "name": "闪闪现现",
+    "rarity": "silver",
+    "description": "获得第二个【闪现】召唤师技能和召唤师技能急速。",
+    "win_rate": 46.49,
+    "pick_rate": 0.38,
+    "tier": "C",
+    "sample_games": 20000,
+    "best_heroes": [
+      "875",
+      "53",
+      "64",
+      "555",
+      "122",
+      "54"
+    ]
+  },
+  {
+    "id": "1349",
+    "name": "终极唤醒",
+    "rarity": "prismatic",
+    "description": "在施放你的终极技能后，重置你所有基础技能的冷却时间。(秒冷却时间)",
+    "win_rate": 50.89,
+    "pick_rate": 22.6,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "120",
+      "22",
+      "17",
+      "11",
+      "30",
+      "48"
+    ]
+  },
+  {
+    "id": "1353",
+    "name": "坦克引擎",
+    "rarity": "gold",
+    "description": "参与击杀时，获得一个层数，使你的体型增大并提升最大生命值。阵亡时损失层数。",
+    "win_rate": 59.8,
+    "pick_rate": 34.54,
+    "tier": "S+",
+    "sample_games": 20000,
+    "best_heroes": [
+      "223",
+      "36",
+      "50",
+      "875",
+      "31",
+      "412"
+    ]
+  },
+  {
+    "id": "1358",
+    "name": "弹球",
+    "rarity": "gold",
+    "description": "你的雪球获得技能急速并且造成额外的 真实伤害。它可以从墙体上反弹，从而提升它的体型和伤害，并缩短它的冷却时间。",
+    "win_rate": 47.8,
+    "pick_rate": 8.37,
+    "tier": "C",
+    "sample_games": 20000,
+    "best_heroes": [
+      "142",
+      "54",
+      "223",
+      "53",
+      "875",
+      "48"
+    ]
+  },
+  {
+    "id": "1373",
+    "name": "缩小引擎",
+    "rarity": "gold",
+    "description": "参与击杀后会让你变小并且获得技能急速和移动速度。",
+    "win_rate": 59.22,
+    "pick_rate": 49.82,
+    "tier": "S+",
+    "sample_games": 20000,
+    "best_heroes": [
+      "17",
+      "22",
+      "30",
+      "21",
+      "25",
+      "81"
+    ]
+  },
+  {
+    "id": "1375",
+    "name": "吞噬灵魂",
+    "rarity": "gold",
+    "description": "定身一个敌方英雄时会提供最大生命值。",
+    "win_rate": 53.8,
+    "pick_rate": 7.79,
+    "tier": "S",
+    "sample_games": 20000,
+    "best_heroes": [
+      "412",
+      "111",
+      "50",
+      "89",
+      "31",
+      "57"
+    ]
+  },
+  {
+    "id": "1379",
+    "name": "升级：花晓之剑",
+    "rarity": "prismatic",
+    "description": "你的攻击造成更少伤害但你获得大幅攻击速度。使来自【花晓之剑】的治疗效果提升。",
+    "win_rate": 49.45,
+    "pick_rate": 1.39,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "235",
+      "37",
+      "16",
+      "117",
+      "147",
+      "888"
+    ]
+  },
+  {
+    "id": "1384",
+    "name": "捐赠",
+    "rarity": "gold",
+    "description": "获得金币。无需多问。",
+    "win_rate": 54.44,
+    "pick_rate": 21.39,
+    "tier": "S",
+    "sample_games": 20000,
+    "best_heroes": [
+      "119",
+      "22",
+      "11",
+      "30",
+      "136",
+      "17"
+    ]
+  },
+  {
+    "id": "1386",
+    "name": "转得我眩晕了",
+    "rarity": "silver",
+    "description": "将一个召唤师技能替换为骄行荡寇。",
+    "win_rate": 45.22,
+    "pick_rate": 2.16,
+    "tier": "C",
+    "sample_games": 20000,
+    "best_heroes": [
+      "223",
+      "106",
+      "48",
+      "22",
+      "53",
+      "412"
+    ]
+  },
+  {
+    "id": "1388",
+    "name": "无限循环往复",
+    "rarity": "prismatic",
+    "description": "获得技能急速，外加每次参与击杀技能急速。",
+    "win_rate": 60.19,
+    "pick_rate": 36.0,
+    "tier": "S+",
+    "sample_games": 20000,
+    "best_heroes": [
+      "30",
+      "17",
+      "21",
+      "136",
+      "126",
+      "41"
+    ]
+  },
+  {
+    "id": "1389",
+    "name": "男爵之手",
+    "rarity": "prismatic",
+    "description": "获得适应之力。附近友方小兵都获得极大增强。",
+    "win_rate": 54.15,
+    "pick_rate": 4.9,
+    "tier": "S",
+    "sample_games": 20000,
+    "best_heroes": [
+      "136",
+      "4",
+      "126",
+      "13",
+      "202",
+      "21"
+    ]
+  },
+  {
+    "id": "1390",
+    "name": "超凡邪恶",
+    "rarity": "gold",
+    "description": "在你用技能命中敌人时永久获得法术强度。",
+    "win_rate": 55.31,
+    "pick_rate": 26.15,
+    "tier": "S",
+    "sample_games": 20000,
+    "best_heroes": [
+      "136",
+      "30",
+      "63",
+      "13",
+      "25",
+      "17"
+    ]
+  },
+  {
+    "id": "1392",
+    "name": "神圣雪球",
+    "rarity": "prismatic",
+    "description": "雪球获得技能急速。",
+    "win_rate": 47.15,
+    "pick_rate": 7.37,
+    "tier": "C",
+    "sample_games": 20000,
+    "best_heroes": [
+      "223",
+      "157",
+      "875",
+      "777",
+      "77",
+      "104"
+    ]
+  },
+  {
+    "id": "1401",
+    "name": "生机迸发",
+    "rarity": "gold",
+    "description": "获得【生机迸发】召唤师技能。【生机迸发】会猛然提升你的体型，击飞附近的敌人们并提供最大生命值。",
+    "win_rate": 52.1,
+    "pick_rate": 11.61,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "223",
+      "36",
+      "50",
+      "31",
+      "54",
+      "111"
+    ]
+  },
+  {
+    "id": "1402",
+    "name": "属性叠属性叠属性！",
+    "rarity": "prismatic",
+    "description": "获得4个【属性锻造器】！",
+    "win_rate": 51.01,
+    "pick_rate": 7.41,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "22",
+      "223",
+      "145",
+      "17",
+      "30",
+      "41"
+    ]
+  },
+  {
+    "id": "1403",
+    "name": "属性叠属性！",
+    "rarity": "gold",
+    "description": "获得3个【属性锻造器】！",
+    "win_rate": 52.25,
+    "pick_rate": 12.87,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "22",
+      "30",
+      "17",
+      "136",
+      "126",
+      "51"
+    ]
+  },
+  {
+    "id": "1404",
+    "name": "属性！",
+    "rarity": "silver",
+    "description": "获得2个【属性锻造器】！",
+    "win_rate": 49.7,
+    "pick_rate": 7.45,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "22",
+      "30",
+      "17",
+      "81",
+      "145",
+      "41"
+    ]
+  },
+  {
+    "id": "1413",
+    "name": "和我一起困在这里",
+    "rarity": "prismatic",
+    "description": "使用你的终极技能时会嘲讽附近的敌人们并提供给你持续若干秒的伤害减免。",
+    "win_rate": 48.43,
+    "pick_rate": 5.53,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "54",
+      "50",
+      "36",
+      "59",
+      "875",
+      "53"
+    ]
+  },
+  {
+    "id": "1415",
+    "name": "双生火焰",
+    "rarity": "silver",
+    "description": "造成技能伤害时，发射1+个飞弹，每个造成魔法伤害。",
+    "win_rate": 53.77,
+    "pick_rate": 31.28,
+    "tier": "S",
+    "sample_games": 20000,
+    "best_heroes": [
+      "21",
+      "81",
+      "901",
+      "63",
+      "4",
+      "145"
+    ]
+  },
+  {
+    "id": "1416",
+    "name": "海克斯科技龙魂",
+    "rarity": "silver",
+    "description": "周期性地使你的下一个伤害型技能或攻击触发一道闪电爆裂，连锁穿过敌人以造成伤害和减速。",
+    "win_rate": 50.65,
+    "pick_rate": 14.81,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "145",
+      "21",
+      "4",
+      "22",
+      "76",
+      "17"
+    ]
+  },
+  {
+    "id": "1420",
+    "name": "咏叹奏鸣",
+    "rarity": "gold",
+    "description": "以一个不断交替的旋律来自动施放【坚毅咏叹调】和【迅捷奏鸣曲】。",
+    "win_rate": 54.74,
+    "pick_rate": 3.63,
+    "tier": "S",
+    "sample_games": 20000,
+    "best_heroes": [
+      "37",
+      "350",
+      "16",
+      "147",
+      "40",
+      "267"
+    ]
+  },
+  {
+    "id": "1421",
+    "name": "舞会女王",
+    "rarity": "prismatic",
+    "description": "周期性地自动施放一道聚光灯降临在你身上。当它着陆时，获得洛的终极技能，魅惑你碰到的敌人们。",
+    "win_rate": 48.12,
+    "pick_rate": 2.54,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "223",
+      "27",
+      "412",
+      "14",
+      "111",
+      "36"
+    ]
+  },
+  {
+    "id": "1996",
+    "name": "升级：耀光",
+    "rarity": "gold",
+    "description": "你的【咒刃】效果造成额外目标最大生命值物理伤害并治疗你自身。此外，获得250金币。",
+    "win_rate": 50.37,
+    "pick_rate": 11.75,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "81",
+      "901",
+      "5",
+      "245",
+      "41",
+      "42"
+    ]
+  },
+  {
+    "id": "2004",
+    "name": "信念者的强化",
+    "rarity": "prismatic",
+    "description": "为友军提供治疗或护盾会积攒【虔诚】。在攒满【虔诚】时，释放一道冲击波来处决低生命值的敌人们。",
+    "win_rate": 49.81,
+    "pick_rate": 3.3,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "37",
+      "16",
+      "350",
+      "147",
+      "40",
+      "235"
+    ]
+  },
+  {
+    "id": "2005",
+    "name": "扳机炼狱",
+    "rarity": "prismatic",
+    "description": "获得悍勇本色。在你达到S评价等级时，自动使用炼狱扳机。 悍勇本色 - 使用与前一个不同的技能或攻击对敌人造成伤害时，会获得评价等级 (从F到S)。从每评价等级中获得移动速度。 炼狱扳机 - 倾泻出大量的子弹，对附近的敌人们造成物理伤害。",
+    "win_rate": 49.52,
+    "pick_rate": 15.2,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "120",
+      "799",
+      "64",
+      "517",
+      "55",
+      "80"
+    ]
+  },
+  {
+    "id": "2009",
+    "name": "狂热者",
+    "rarity": "silver",
+    "description": "你的攻击会对一个额外目标发射一个飞弹，从而造成削减过的伤害并施加。",
+    "win_rate": 55.23,
+    "pick_rate": 29.83,
+    "tier": "S",
+    "sample_games": 20000,
+    "best_heroes": [
+      "145",
+      "10",
+      "22",
+      "5",
+      "21",
+      "777"
+    ]
+  },
+  {
+    "id": "2010",
+    "name": "双发快射",
+    "rarity": "prismatic",
+    "description": "你的暴击施加一次额外的攻击特效。获得暴击几率。",
+    "win_rate": 49.13,
+    "pick_rate": 12.77,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "67",
+      "51",
+      "222",
+      "29",
+      "18",
+      "157"
+    ]
+  },
+  {
+    "id": "2016",
+    "name": "注魔",
+    "rarity": "silver",
+    "description": "攻击特效消耗法力值以造成魔法伤害，这个伤害可以暴击。",
+    "win_rate": 49.8,
+    "pick_rate": 12.43,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "81",
+      "145",
+      "22",
+      "17",
+      "13",
+      "110"
+    ]
+  },
+  {
+    "id": "2018",
+    "name": "纯粹主义者 - 术师",
+    "rarity": "silver",
+    "description": "获得百分比冷却缩减并将你的所有攻击速度转化为技能急速。",
+    "win_rate": 54.67,
+    "pick_rate": 40.95,
+    "tier": "S",
+    "sample_games": 20000,
+    "best_heroes": [
+      "17",
+      "30",
+      "126",
+      "21",
+      "81",
+      "22"
+    ]
+  },
+  {
+    "id": "2026",
+    "name": "杀意翻涌",
+    "rarity": "silver",
+    "description": "在朝着低生命值的敌人时，获得额外移动速度。",
+    "win_rate": 49.96,
+    "pick_rate": 8.05,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "122",
+      "555",
+      "11",
+      "202",
+      "27",
+      "875"
+    ]
+  },
+  {
+    "id": "2032",
+    "name": "鲨鱼诱饵",
+    "rarity": "gold",
+    "description": "在阵亡之后的若干秒，一头鲨鱼会啃噬所有附近的敌人们。你可以在阵亡后进行移动，以给鲨鱼攻击进行定位。",
+    "win_rate": 47.66,
+    "pick_rate": 4.08,
+    "tier": "C",
+    "sample_games": 20000,
+    "best_heroes": [
+      "54",
+      "77",
+      "53",
+      "59",
+      "27",
+      "35"
+    ]
+  },
+  {
+    "id": "2034",
+    "name": "鲨鱼暴风",
+    "rarity": "gold",
+    "description": "鲨鱼们环绕着你的【雪球】，对附近的敌人们造成伤害和减速。当你的【雪球】命中一个英雄时，其会陷入一阵鲨鱼风暴之中！",
+    "win_rate": 50.0,
+    "pick_rate": 0.0,
+    "tier": "B",
+    "sample_games": 300,
+    "best_heroes": []
+  },
+  {
+    "id": "2043",
+    "name": "自然即是治愈",
+    "rarity": "gold",
+    "description": "站在草丛中时，每秒回复最大生命值。",
+    "win_rate": 48.13,
+    "pick_rate": 5.01,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "36",
+      "223",
+      "27",
+      "31",
+      "57",
+      "53"
+    ]
+  },
+  {
+    "id": "2054",
+    "name": "三重射击",
+    "rarity": "prismatic",
+    "description": "你的技能会瞄准你前方2个额外的敌人。",
+    "win_rate": 50.49,
+    "pick_rate": 5.93,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "63",
+      "202",
+      "13",
+      "17",
+      "45",
+      "35"
+    ]
+  },
+  {
+    "id": "2055",
+    "name": "多重射击",
+    "rarity": "prismatic",
+    "description": "任务：用【】技能命中敌方英雄次。",
+    "win_rate": 46.19,
+    "pick_rate": 6.9,
+    "tier": "C",
+    "sample_games": 20000,
+    "best_heroes": [
+      "22",
+      "245",
+      "901",
+      "161",
+      "81",
+      "76"
+    ]
+  },
+  {
+    "id": "2062",
+    "name": "回响施放",
+    "rarity": "prismatic",
+    "description": "施放你的技能时会朝你的鼠标位置派出一个复制体并再次施放该技能。",
+    "win_rate": 51.92,
+    "pick_rate": 8.42,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "4",
+      "120",
+      "99",
+      "875",
+      "53",
+      "122"
+    ]
+  },
+  {
+    "id": "2064",
+    "name": "快步",
+    "rarity": "gold",
+    "description": "当你使用【技能】时，朝你的鼠标指针进行冲刺。",
+    "win_rate": 47.32,
+    "pick_rate": 6.29,
+    "tier": "C",
+    "sample_games": 20000,
+    "best_heroes": [
+      "875",
+      "122",
+      "120",
+      "86",
+      "876",
+      "48"
+    ]
+  },
+  {
+    "id": "2065",
+    "name": "惊惧",
+    "rarity": "gold",
+    "description": "每当你施放【技能】时，恐惧你周围的敌人们.",
+    "win_rate": 47.18,
+    "pick_rate": 1.67,
+    "tier": "C",
+    "sample_games": 20000,
+    "best_heroes": [
+      "266",
+      "36",
+      "23",
+      "11",
+      "58",
+      "5"
+    ]
+  },
+  {
+    "id": "2072",
+    "name": "咒语裂变",
+    "rarity": "prismatic",
+    "description": "在命中时、最大距离时或再次施放时，你的技能飞弹会分裂为两部分。",
+    "win_rate": 50.36,
+    "pick_rate": 9.3,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "22",
+      "76",
+      "25",
+      "53",
+      "81",
+      "245"
+    ]
+  },
+  {
+    "id": "2073",
+    "name": "虹吸",
+    "rarity": "silver",
+    "description": "用技能伤害敌方英雄时会治疗你。",
+    "win_rate": 51.46,
+    "pick_rate": 14.4,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "901",
+      "157",
+      "136",
+      "13",
+      "48",
+      "64"
+    ]
+  },
+  {
+    "id": "2076",
+    "name": "保持坚定",
+    "rarity": "silver",
+    "description": "当【技能】对敌方英雄造成伤害时，获得护甲和魔法抗性。",
+    "win_rate": 52.67,
+    "pick_rate": 7.7,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "120",
+      "122",
+      "89",
+      "12",
+      "86",
+      "8"
+    ]
+  },
+  {
+    "id": "2077",
+    "name": "贪欲束缚",
+    "rarity": "gold",
+    "description": "用你的【技能】定身或缚地敌方英雄时造成额外伤害并对你进行治疗。",
+    "win_rate": 52.63,
+    "pick_rate": 17.12,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "48",
+      "50",
+      "266",
+      "31",
+      "57",
+      "412"
+    ]
+  },
+  {
+    "id": "2078",
+    "name": "连锁反应",
+    "rarity": "prismatic",
+    "description": "如果一个被【技能】击退的目标命中了另一个英雄，则二者都会被击飞并受到伤害。在与地形产生碰撞时，该击飞时长会延长并且他们会受到额外伤害。",
+    "win_rate": 47.28,
+    "pick_rate": 5.91,
+    "tier": "C",
+    "sample_games": 20000,
+    "best_heroes": [
+      "79",
+      "64",
+      "134",
+      "12",
+      "412",
+      "57"
+    ]
+  },
+  {
+    "id": "2080",
+    "name": "冰雪爆裂",
+    "rarity": "gold",
+    "description": "再次施放雪球会造成提升伤害、击飞该目标、并击退附近的敌人们。",
+    "win_rate": 50.0,
+    "pick_rate": 0.0,
+    "tier": "B",
+    "sample_games": 300,
+    "best_heroes": []
+  },
+  {
+    "id": "2083",
+    "name": "牙仙子",
+    "rarity": "gold",
+    "description": "爆裂敌人会掉落牙齿。拾取牙齿会提供给你永久的穿甲和法术穿透。",
+    "win_rate": 58.54,
+    "pick_rate": 41.13,
+    "tier": "S+",
+    "sample_games": 20000,
+    "best_heroes": [
+      "30",
+      "104",
+      "238",
+      "126",
+      "236",
+      "119"
+    ]
+  },
+  {
+    "id": "2087",
+    "name": "大法师",
+    "rarity": "prismatic",
+    "description": "施放一个技能会返还另一个随机技能的花费，数额相当于原技能冷却时间。",
+    "win_rate": 53.3,
+    "pick_rate": 39.66,
+    "tier": "S",
+    "sample_games": 20000,
+    "best_heroes": [
+      "17",
+      "21",
+      "22",
+      "81",
+      "26",
+      "126"
+    ]
+  },
+  {
+    "id": "2088",
+    "name": "下雪天",
+    "rarity": "silver",
+    "description": "你的【雪球】获得100技能急速。在命中一名敌人时造成额外魔法伤害。如果你没有【雪球】，则获得一个【雪球】。",
+    "win_rate": 48.23,
+    "pick_rate": 8.85,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "142",
+      "223",
+      "54",
+      "875",
+      "53",
+      "48"
+    ]
+  },
+  {
+    "id": "2091",
+    "name": "无尽大杀四方",
+    "rarity": "gold",
+    "description": "在战斗状态下，自动施放一次环形斧头挥舞从而造成物理伤害。被斧刃命中的敌人们受到额外伤害并治疗你。",
+    "win_rate": 51.08,
+    "pick_rate": 16.5,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "122",
+      "36",
+      "875",
+      "223",
+      "50",
+      "14"
+    ]
+  },
+  {
+    "id": "2096",
+    "name": "小小的额外帮助",
+    "rarity": "gold",
+    "description": "在你的技能持续期间获得攻击距离和攻击速度。",
+    "win_rate": 50.58,
+    "pick_rate": 11.79,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "18",
+      "29",
+      "67",
+      "11",
+      "22",
+      "804"
+    ]
+  },
+  {
+    "id": "2098",
+    "name": "吃过路兵",
+    "rarity": "prismatic",
+    "description": "周期性地识别出敌方英雄身上的破绽。 用攻击或技能命中它们时，会造成最大生命值真实伤害、回复生命值并提供移动速度。这些效果可以叠加。",
+    "win_rate": 51.03,
+    "pick_rate": 6.77,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "157",
+      "114",
+      "27",
+      "120",
+      "48",
+      "777"
+    ]
+  },
+  {
+    "id": "2099",
+    "name": "飞升仪式",
+    "rarity": "prismatic",
+    "description": "参与击杀敌方英雄后会留下其精华。攻击该精华会提供移动速度并重置基础技能冷却时间。",
+    "win_rate": 47.72,
+    "pick_rate": 13.46,
+    "tier": "C",
+    "sample_games": 20000,
+    "best_heroes": [
+      "238",
+      "35",
+      "64",
+      "59",
+      "105",
+      "121"
+    ]
+  },
+  {
+    "id": "2100",
+    "name": "急速之追求",
+    "rarity": "gold",
+    "description": "用技能命中敌方英雄以获得技能急速。",
+    "win_rate": 50.97,
+    "pick_rate": 21.29,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "11",
+      "21",
+      "110",
+      "114",
+      "25",
+      "53"
+    ]
+  },
+  {
+    "id": "2102",
+    "name": "高压锅",
+    "rarity": "gold",
+    "description": "每一秒，对附近的敌方英雄们施加一层可无限叠加的灼烧，在秒的持续时间里每秒造成魔法伤害。",
+    "win_rate": 50.89,
+    "pick_rate": 12.18,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "36",
+      "223",
+      "50",
+      "31",
+      "111",
+      "89"
+    ]
+  },
+  {
+    "id": "2103",
+    "name": "狙神飞星",
+    "rarity": "gold",
+    "description": "任务：用技能狙击个敌方英雄",
+    "win_rate": 52.62,
+    "pick_rate": 13.54,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "21",
+      "30",
+      "4",
+      "147",
+      "25",
+      "22"
+    ]
+  },
+  {
+    "id": "2104",
+    "name": "灵魄炸弹",
+    "rarity": "prismatic",
+    "description": "为友方英雄提供治疗和护盾时会为你积攒一颗【灵魄炸弹】。在满层时，投掷该炸弹至生命值最低的那个友军，从而对其和附近友军们提供治疗和护盾。",
+    "win_rate": 54.42,
+    "pick_rate": 4.51,
+    "tier": "S",
+    "sample_games": 20000,
+    "best_heroes": [
+      "37",
+      "16",
+      "350",
+      "147",
+      "40",
+      "43"
+    ]
+  },
+  {
+    "id": "2107",
+    "name": "濒死悟道",
+    "rarity": "prismatic",
+    "description": "用攻击或技能伤害敌方英雄时会提供层数。在满层时，你在阵亡时会进行强化复活。",
+    "win_rate": 50.08,
+    "pick_rate": 5.36,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "157",
+      "777",
+      "266",
+      "223",
+      "5",
+      "50"
+    ]
+  },
+  {
+    "id": "2111",
+    "name": "邦！",
+    "rarity": "gold",
+    "description": "被【技能】强化的攻击或技能会对目标和附近的敌人们造成额外伤害。",
+    "win_rate": 51.88,
+    "pick_rate": 7.84,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "67",
+      "48",
+      "62",
+      "75",
+      "24",
+      "122"
+    ]
+  },
+  {
+    "id": "2115",
+    "name": "软弹啪叽抓",
+    "rarity": "prismatic",
+    "description": "偶尔对所有附近的敌方英雄放出软弹啪叽的手，然后用灵链系住。你的下次攻击将拉拽所有被系住的敌人。",
+    "win_rate": 49.19,
+    "pick_rate": 4.4,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "223",
+      "412",
+      "111",
+      "14",
+      "36",
+      "89"
+    ]
+  },
+  {
+    "id": "2116",
+    "name": "威能之追求",
+    "rarity": "gold",
+    "description": "任务：用【技能】命中敌人次。",
+    "win_rate": 49.99,
+    "pick_rate": 19.62,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "110",
+      "81",
+      "136",
+      "76",
+      "145",
+      "64"
+    ]
+  },
+  {
+    "id": "2123",
+    "name": "超负荷",
+    "rarity": "prismatic",
+    "description": "使用另一个技能会重置技能的冷却时间。",
+    "win_rate": 50.06,
+    "pick_rate": 15.16,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "13",
+      "246",
+      "4",
+      "901",
+      "25",
+      "63"
+    ]
+  },
+  {
+    "id": "2125",
+    "name": "前进时间到",
+    "rarity": "silver",
+    "description": "激活【技能】会在其持续期间为你提供移动速度。",
+    "win_rate": 49.36,
+    "pick_rate": 6.59,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "875",
+      "18",
+      "266",
+      "22",
+      "11",
+      "36"
+    ]
+  },
+  {
+    "id": "2127",
+    "name": "大师铸就",
+    "rarity": "silver",
+    "description": "使你的装备和强化符文伤害提升。",
+    "win_rate": 54.75,
+    "pick_rate": 30.08,
+    "tier": "S",
+    "sample_games": 20000,
+    "best_heroes": [
+      "63",
+      "17",
+      "81",
+      "30",
+      "145",
+      "21"
+    ]
+  },
+  {
+    "id": "2129",
+    "name": "地形专家",
+    "rarity": "gold",
+    "description": "你的技能会在它周围的一个区域内造成伤害。",
+    "win_rate": 51.52,
+    "pick_rate": 3.95,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "48",
+      "59",
+      "34",
+      "516",
+      "268",
+      "163"
+    ]
+  },
+  {
+    "id": "2131",
+    "name": "别停止引导",
+    "rarity": "silver",
+    "description": "你每引导一秒都会获得护盾值。",
+    "win_rate": 51.15,
+    "pick_rate": 5.81,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "136",
+      "110",
+      "55",
+      "8",
+      "9",
+      "20"
+    ]
+  },
+  {
+    "id": "2132",
+    "name": "术士果汁盒",
+    "rarity": "gold",
+    "description": "获得全能吸血。",
+    "win_rate": 57.38,
+    "pick_rate": 35.79,
+    "tier": "S+",
+    "sample_games": 20000,
+    "best_heroes": [
+      "136",
+      "13",
+      "63",
+      "876",
+      "517",
+      "245"
+    ]
+  },
+  {
+    "id": "2133",
+    "name": "仁慈打击",
+    "rarity": "gold",
+    "description": "在使用【技能】之后，你的下一次普攻获得攻击距离、攻击速度并造成额外最大生命值魔法伤害。",
+    "win_rate": 51.42,
+    "pick_rate": 2.2,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "37",
+      "235",
+      "267",
+      "16",
+      "40",
+      "888"
+    ]
+  },
+  {
+    "id": "2134",
+    "name": "电涌力场",
+    "rarity": "prismatic",
+    "description": "在施放终极技能时，在你周围生成一个地带来提供技能急速和移动速度。在其中时，它会发射飞弹，飞弹造成相当于你造成的伤害。",
+    "win_rate": 44.46,
+    "pick_rate": 5.31,
+    "tier": "C",
+    "sample_games": 20000,
+    "best_heroes": [
+      "21",
+      "126",
+      "22",
+      "17",
+      "30",
+      "145"
+    ]
+  },
+  {
+    "id": "2135",
+    "name": "针插垫",
+    "rarity": "prismatic",
+    "description": "在【技能】期间进行攻击会施加标记，其会在该持续时长结束时爆炸，从而造成伤害并提供移动速度。",
+    "win_rate": 46.02,
+    "pick_rate": 4.89,
+    "tier": "C",
+    "sample_games": 20000,
+    "best_heroes": [
+      "29",
+      "22",
+      "18",
+      "804",
+      "67",
+      "15"
+    ]
+  },
+  {
+    "id": "2136",
+    "name": "可靠武器",
+    "rarity": "silver",
+    "description": "用【技能】打击敌方英雄时会铸造一条友谊纽带。",
+    "win_rate": 48.84,
+    "pick_rate": 6.8,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "4",
+      "81",
+      "115",
+      "120",
+      "13",
+      "45"
+    ]
+  },
+  {
+    "id": "2137",
+    "name": "轻拍背部",
+    "rarity": "gold",
+    "description": "友军会在你走过时鼓励你，为你提供护盾和移动速度。",
+    "win_rate": 50.0,
+    "pick_rate": 0.0,
+    "tier": "B",
+    "sample_games": 300,
+    "best_heroes": []
+  },
+  {
+    "id": "2138",
+    "name": "自适应防护",
+    "rarity": "silver",
+    "description": "用【技能】打击一个敌方英雄时，为你提供持续秒的护甲或魔法抗性，基于该技能的伤害类型。这个效果可以叠加。",
+    "win_rate": 48.27,
+    "pick_rate": 3.98,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "120",
+      "157",
+      "266",
+      "876",
+      "36",
+      "420"
+    ]
+  },
+  {
+    "id": "2139",
+    "name": "豪猪",
+    "rarity": "gold",
+    "description": "承受来自英雄的伤害会积攒一次尖针迸发，这些尖针会从你身上飞出，对附近的敌人们造成伤害和减速。",
+    "win_rate": 48.76,
+    "pick_rate": 5.79,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "36",
+      "14",
+      "223",
+      "89",
+      "111",
+      "412"
+    ]
+  },
+  {
+    "id": "2140",
+    "name": "升级：贪欲九头蛇",
+    "rarity": "gold",
+    "description": "",
+    "win_rate": 49.93,
+    "pick_rate": 6.83,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "114",
+      "64",
+      "120",
+      "238",
+      "266",
+      "48"
+    ]
+  },
+  {
+    "id": "2141",
+    "name": "终极九头蛇",
+    "rarity": "prismatic",
+    "description": "完成一个【九头蛇】装备时获得【提亚马特】；集齐巨型/贪欲/亵渎九头蛇后获得【终极九头蛇】",
+    "win_rate": 55.07,
+    "pick_rate": 16.85,
+    "tier": "S",
+    "sample_games": 20000,
+    "best_heroes": [
+      "64",
+      "59",
+      "875",
+      "48",
+      "238",
+      "107"
+    ]
+  },
+  {
+    "id": "2143",
+    "name": "升级：焚天",
+    "rarity": "gold",
+    "description": "",
+    "win_rate": 47.0,
+    "pick_rate": 4.99,
+    "tier": "C",
+    "sample_games": 20000,
+    "best_heroes": [
+      "266",
+      "64",
+      "62",
+      "114",
+      "59",
+      "122"
+    ]
+  },
+  {
+    "id": "2144",
+    "name": "加固护盾",
+    "rarity": "silver",
+    "description": "来自【技能】的护盾变得更强并且受益于目标的已损失生命值。",
+    "win_rate": 49.6,
+    "pick_rate": 6.44,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "875",
+      "223",
+      "350",
+      "82",
+      "111",
+      "147"
+    ]
+  },
+  {
+    "id": "2157",
+    "name": "升级：死亡之舞",
+    "rarity": "silver",
+    "description": "获得250金币，所受伤害延迟结算，击杀时按额外攻击力治疗",
+    "win_rate": 54.25,
+    "pick_rate": 23.59,
+    "tier": "S",
+    "sample_games": 20000,
+    "best_heroes": [
+      "777",
+      "157",
+      "64",
+      "266",
+      "5",
+      "141"
+    ]
+  },
+  {
+    "id": "3004",
+    "name": "罪恶快感！",
+    "rarity": "gold",
+    "description": "将一个召唤师技能替换为罪恶快感！罪恶快感！驾驭一枚飞弹，它会在命中敌方英雄、建筑物或墙体后爆炸。爆炸半径内的敌人会受到物理伤害。",
+    "win_rate": 50.82,
+    "pick_rate": 16.34,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "875",
+      "59",
+      "141",
+      "54",
+      "80",
+      "120"
+    ]
+  },
+  {
+    "id": "3016",
+    "name": "伤不过三",
+    "rarity": "prismatic",
+    "description": "对一个敌方英雄的每第三次连续的攻击造成真实伤害并永久提升由这个技能造成的伤害。",
+    "win_rate": 49.58,
+    "pick_rate": 7.93,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "67",
+      "55",
+      "200",
+      "11",
+      "157",
+      "5"
+    ]
+  },
+  {
+    "id": "3018",
+    "name": "大腕",
+    "rarity": "prismatic",
+    "description": "获得暴击伤害和额外攻击力。你的攻击速度转化为暴击伤害。",
+    "win_rate": 53.14,
+    "pick_rate": 26.66,
+    "tier": "S",
+    "sample_games": 20000,
+    "best_heroes": [
+      "51",
+      "202",
+      "236",
+      "41",
+      "119",
+      "104"
+    ]
+  },
+  {
+    "id": "3025",
+    "name": "音之屏障",
+    "rarity": "silver",
+    "description": "为一名友军提供护盾时，会在秒内提供持续衰减的移动速度和幽灵状态。",
+    "win_rate": 52.59,
+    "pick_rate": 2.2,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "37",
+      "350",
+      "147",
+      "43",
+      "40",
+      "117"
+    ]
+  },
+  {
+    "id": "3036",
+    "name": "翻倍时间",
+    "rarity": "gold",
+    "description": "在短时间内用2种不同技能对一名敌方英雄造成伤害时，会造成魔法伤害并提供最大法力值。",
+    "win_rate": 50.78,
+    "pick_rate": 8.52,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "13",
+      "63",
+      "876",
+      "81",
+      "38",
+      "120"
+    ]
+  },
+  {
+    "id": "3039",
+    "name": "拯救",
+    "rarity": "gold",
+    "description": "受到伤害导致你的生命值低于时，会释放一道冲击波，对附近敌人造成伤害并将其击退，同时为你周围大范围区域内的所有友方英雄回复生命值。",
+    "win_rate": 54.16,
+    "pick_rate": 13.28,
+    "tier": "S",
+    "sample_games": 20000,
+    "best_heroes": [
+      "136",
+      "37",
+      "157",
+      "412",
+      "27",
+      "25"
+    ]
+  },
+  {
+    "id": "3048",
+    "name": "弹跳蜜蜂",
+    "rarity": "prismatic",
+    "description": "施放技能后，你的下一次普攻会弹跳至相距最近的那个敌人。任务：将普攻弹跳至敌方英雄。奖励：每任务等级获得+攻击力和额外一次弹跳",
+    "win_rate": 57.25,
+    "pick_rate": 12.71,
+    "tier": "S+",
+    "sample_games": 20000,
+    "best_heroes": [
+      "157",
+      "81",
+      "202",
+      "119",
+      "777",
+      "901"
+    ]
+  },
+  {
+    "id": "3049",
+    "name": "装甲冲击",
+    "rarity": "gold",
+    "description": "施放技能后，你的下一次普通攻击会对附近敌人造成额外物理伤害。",
+    "win_rate": 56.85,
+    "pick_rate": 18.74,
+    "tier": "S+",
+    "sample_games": 20000,
+    "best_heroes": [
+      "412",
+      "54",
+      "36",
+      "89",
+      "111",
+      "223"
+    ]
+  },
+  {
+    "id": "3051",
+    "name": "蓝色屏障",
+    "rarity": "silver",
+    "description": "获得持续秒的护盾，数额相当于你花费的法力值。",
+    "win_rate": 55.97,
+    "pick_rate": 11.46,
+    "tier": "S+",
+    "sample_games": 20000,
+    "best_heroes": [
+      "13",
+      "37",
+      "38",
+      "81",
+      "136",
+      "517"
+    ]
+  },
+  {
+    "id": "3052",
+    "name": "远射天资",
+    "rarity": "silver",
+    "description": "在接近最大攻击距离处打出的攻击会附带额外物理伤害攻击特效。",
+    "win_rate": 46.88,
+    "pick_rate": 7.92,
+    "tier": "C",
+    "sample_games": 20000,
+    "best_heroes": [
+      "51",
+      "202",
+      "81",
+      "235",
+      "222",
+      "22"
+    ]
+  },
+  {
+    "id": "3053",
+    "name": "热舞怪兽",
+    "rarity": "prismatic",
+    "description": "施放【技能】会获得额外生命值，并在技能持续期间减速附近敌人。每次参与击杀都会永久提升该效果。",
+    "win_rate": 48.99,
+    "pick_rate": 2.44,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "36",
+      "266",
+      "27",
+      "9",
+      "106",
+      "75"
+    ]
+  },
+  {
+    "id": "3055",
+    "name": "终极循环往复",
+    "rarity": "silver",
+    "description": "获得终极技能急速。",
+    "win_rate": 52.8,
+    "pick_rate": 42.77,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "30",
+      "17",
+      "22",
+      "54",
+      "81",
+      "236"
+    ]
+  },
+  {
+    "id": "3058",
+    "name": "嗡嗡怪兽",
+    "rarity": "gold",
+    "description": "攻击力转化为攻击速度。普攻附带额外魔法伤害攻击特效。",
+    "win_rate": 47.27,
+    "pick_rate": 8.18,
+    "tier": "C",
+    "sample_games": 20000,
+    "best_heroes": [
+      "67",
+      "10",
+      "5",
+      "22",
+      "200",
+      "96"
+    ]
+  },
+  {
+    "id": "3059",
+    "name": "没法力，没问题",
+    "rarity": "silver",
+    "description": "来自你的装备的法力值转化为法术强度。使你的总法术强度提升。",
+    "win_rate": 52.03,
+    "pick_rate": 17.31,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "30",
+      "13",
+      "145",
+      "4",
+      "45",
+      "54"
+    ]
+  },
+  {
+    "id": "3060",
+    "name": "单曲红人",
+    "rarity": "gold",
+    "description": "每拥有技能急速，【技能】技能的伤害就会提升，但它不再受益于技能急速。",
+    "win_rate": 52.37,
+    "pick_rate": 25.42,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "126",
+      "145",
+      "110",
+      "81",
+      "4",
+      "238"
+    ]
+  },
+  {
+    "id": "3063",
+    "name": "溺水之赠礼",
+    "rarity": "silver",
+    "description": "额外生命值转化为穿甲。获得穿甲。",
+    "win_rate": 48.17,
+    "pick_rate": 9.66,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "126",
+      "238",
+      "104",
+      "59",
+      "51",
+      "41"
+    ]
+  },
+  {
+    "id": "3071",
+    "name": "黄铜爆音",
+    "rarity": "gold",
+    "description": "将一个召唤师技能替换为黄铜爆音。黄铜爆音：蓄力吹响大喇叭，击退并对敌人造成魔法伤害。",
+    "win_rate": 47.03,
+    "pick_rate": 7.44,
+    "tier": "C",
+    "sample_games": 20000,
+    "best_heroes": [
+      "22",
+      "25",
+      "4",
+      "136",
+      "147",
+      "17"
+    ]
+  },
+  {
+    "id": "3075",
+    "name": "反冲",
+    "rarity": "gold",
+    "description": "你的【技能】造成额外伤害并且你因反冲力而后退。",
+    "win_rate": 51.38,
+    "pick_rate": 9.47,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "4",
+      "145",
+      "45",
+      "101",
+      "115",
+      "875"
+    ]
+  },
+  {
+    "id": "3078",
+    "name": "鼓声暴起 低音轰鸣",
+    "rarity": "gold",
+    "description": "施放技能后，你的下一次攻击变得更快，造成额外魔法伤害并为你提供持续衰减的移动速度。",
+    "win_rate": 62.06,
+    "pick_rate": 46.35,
+    "tier": "S+",
+    "sample_games": 20000,
+    "best_heroes": [
+      "157",
+      "777",
+      "120",
+      "245",
+      "81",
+      "114"
+    ]
+  },
+  {
+    "id": "3079",
+    "name": "死之舞",
+    "rarity": "prismatic",
+    "description": "将一个召唤师技能替换为与死亡共舞一曲。与死亡共舞一曲：向前闪烁并进入不可被击杀状态。在秒内参与击杀一个英雄，否则你会直接阵亡。",
+    "win_rate": 48.47,
+    "pick_rate": 5.15,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "777",
+      "238",
+      "157",
+      "11",
+      "59",
+      "104"
+    ]
+  },
+  {
+    "id": "3081",
+    "name": "命运之武器",
+    "rarity": "gold",
+    "description": "你的第一件传说级装备成为命运之武器，属性基于参与击杀英雄数提升。",
+    "win_rate": 64.3,
+    "pick_rate": 52.31,
+    "tier": "S+",
+    "sample_games": 20000,
+    "best_heroes": [
+      "30",
+      "136",
+      "22",
+      "67",
+      "119",
+      "901"
+    ]
+  },
+  {
+    "id": "3085",
+    "name": "灵魂乐流",
+    "rarity": "silver",
+    "description": "施放【技能】会为你提供持续一段时间的攻击速度。",
+    "win_rate": 53.86,
+    "pick_rate": 14.4,
+    "tier": "S",
+    "sample_games": 20000,
+    "best_heroes": [
+      "67",
+      "5",
+      "48",
+      "10",
+      "15",
+      "23"
+    ]
+  },
+  {
+    "id": "3086",
+    "name": "小蜜蜂！！！",
+    "rarity": "gold",
+    "description": "每过一段时间，你的下一个命中敌方英雄的技能会发射一个会爆炸的小蜜蜂巢穴，在一段短时间里造成魔法伤害和减速。小蜜蜂附带攻击特效。",
+    "win_rate": 63.3,
+    "pick_rate": 54.95,
+    "tier": "S+",
+    "sample_games": 20000,
+    "best_heroes": [
+      "17",
+      "145",
+      "22",
+      "63",
+      "21",
+      "4"
+    ]
+  },
+  {
+    "id": "3088",
+    "name": "深红钴蓝闪光",
+    "rarity": "gold",
+    "description": "被【技能】伤害过的敌方英雄会被标记。攻击带标记的敌人会造成额外魔法伤害并缩减【技能】的冷却时间。",
+    "win_rate": 51.44,
+    "pick_rate": 21.86,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "13",
+      "223",
+      "21",
+      "110",
+      "4",
+      "145"
+    ]
+  },
+  {
+    "id": "3094",
+    "name": "巫妖大脑",
+    "rarity": "silver",
+    "description": "获得法术强度。",
+    "win_rate": 54.06,
+    "pick_rate": 20.42,
+    "tier": "S",
+    "sample_games": 20000,
+    "best_heroes": [
+      "223",
+      "13",
+      "8",
+      "50",
+      "31",
+      "82"
+    ]
+  },
+  {
+    "id": "3116",
+    "name": "将他们放倒倒倒",
+    "rarity": "gold",
+    "description": "普攻和技能在命中时造成额外魔法伤害并对敌方英雄施加层数。在满层时，消耗所有层数，基于已损失生命值造成魔法伤害，并基于造成的伤害回复生命值。",
+    "win_rate": 58.36,
+    "pick_rate": 33.86,
+    "tier": "S+",
+    "sample_games": 20000,
+    "best_heroes": [
+      "157",
+      "120",
+      "5",
+      "55",
+      "777",
+      "13"
+    ]
+  },
+  {
+    "id": "3118",
+    "name": "奥术公理",
+    "rarity": "gold",
+    "description": "在你对一名敌方英雄造成伤害后，如果该英雄在秒内阵亡，则会返还你终极技能的部分总冷却时间。",
+    "win_rate": 51.27,
+    "pick_rate": 30.4,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "30",
+      "22",
+      "236",
+      "17",
+      "54",
+      "238"
+    ]
+  },
+  {
+    "id": "3121",
+    "name": "水果化",
+    "rarity": "silver",
+    "description": "参与击杀会引发水果爆炸。水果可回复生命值和法力值。",
+    "win_rate": 52.55,
+    "pick_rate": 7.04,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "223",
+      "16",
+      "412",
+      "36",
+      "37",
+      "53"
+    ]
+  },
+  {
+    "id": "3123",
+    "name": "珠光手镯",
+    "rarity": "gold",
+    "description": "【技能】可以暴击。获得暴击几率。",
+    "win_rate": 55.21,
+    "pick_rate": 30.63,
+    "tier": "S",
+    "sample_games": 20000,
+    "best_heroes": [
+      "236",
+      "51",
+      "81",
+      "119",
+      "104",
+      "41"
+    ]
+  },
+  {
+    "id": "3129",
+    "name": "吸元秘术",
+    "rarity": "gold",
+    "description": "每秒，你的下次攻击造成额外物理伤害，并为你回复生命值。施放技能会缩减该效果的冷却时间。",
+    "win_rate": 54.31,
+    "pick_rate": 15.59,
+    "tier": "S",
+    "sample_games": 20000,
+    "best_heroes": [
+      "223",
+      "266",
+      "36",
+      "5",
+      "875",
+      "114"
+    ]
+  },
+  {
+    "id": "3131",
+    "name": "屹立不倒",
+    "rarity": "gold",
+    "description": "基于你的已损失生命值获得攻击速度和生命偷取。",
+    "win_rate": 59.21,
+    "pick_rate": 37.35,
+    "tier": "S+",
+    "sample_games": 20000,
+    "best_heroes": [
+      "157",
+      "777",
+      "5",
+      "11",
+      "67",
+      "104"
+    ]
+  },
+  {
+    "id": "3132",
+    "name": "王冠之重",
+    "rarity": "gold",
+    "description": "获得攻击力、法术强度和攻击速度，但移动速度降低。每次参与击杀都会获得一层【背负】以提升该效果。阵亡时失去一半层数",
+    "win_rate": 51.93,
+    "pick_rate": 15.21,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "30",
+      "22",
+      "81",
+      "41",
+      "145",
+      "55"
+    ]
+  },
+  {
+    "id": "3134",
+    "name": "孤勇者",
+    "rarity": "silver",
+    "description": "附近每有一个敌方英雄，你就会获得攻击速度、护甲和魔法抗性。",
+    "win_rate": 51.97,
+    "pick_rate": 16.93,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "5",
+      "223",
+      "36",
+      "777",
+      "412",
+      "157"
+    ]
+  },
+  {
+    "id": "3149",
+    "name": "一起抱抱",
+    "rarity": "prismatic",
+    "description": "用【技能】为友方英雄提供治疗或护盾时，会对名其他附近友方英雄再次施放该技能。",
+    "win_rate": 52.8,
+    "pick_rate": 1.72,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "25",
+      "350",
+      "43",
+      "40",
+      "117",
+      "427"
+    ]
+  },
+  {
+    "id": "3150",
+    "name": "升级：风暴狂涌",
+    "rarity": "gold",
+    "description": "风暴狂涌 - 风啸现在总会在一个区域内引爆，基于最大生命值造成魔法伤害。被初段引爆命中的敌方英雄会被风啸标记。获得金币。",
+    "win_rate": 54.65,
+    "pick_rate": 30.39,
+    "tier": "S",
+    "sample_games": 20000,
+    "best_heroes": [
+      "30",
+      "4",
+      "76",
+      "105",
+      "145",
+      "54"
+    ]
+  },
+  {
+    "id": "3159",
+    "name": "登峰造极境",
+    "rarity": "prismatic",
+    "description": "如果你使用【技能】技能击杀了一个敌方英雄，则可以再次施放一次该技能。每次再次施放都会造成额外的后续伤害。",
+    "win_rate": 45.21,
+    "pick_rate": 10.89,
+    "tier": "C",
+    "sample_games": 20000,
+    "best_heroes": [
+      "81",
+      "31",
+      "51",
+      "119",
+      "104",
+      "875"
+    ]
+  },
+  {
+    "id": "3163",
+    "name": "迷人蝴蝶",
+    "rarity": "gold",
+    "description": "为友方英雄提供治疗或护盾时，会聚集蝴蝶。在收集只蝴蝶之后，对一个敌方英雄造成伤害时会将它们发射出去以造成魔法伤害。",
+    "win_rate": 56.24,
+    "pick_rate": 7.37,
+    "tier": "S+",
+    "sample_games": 20000,
+    "best_heroes": [
+      "37",
+      "350",
+      "16",
+      "147",
+      "235",
+      "40"
+    ]
+  },
+  {
+    "id": "3170",
+    "name": "重型",
+    "rarity": "gold",
+    "description": "强化版技能获得20技能急速、10%额外伤害、以及10%治疗和护盾效果。",
+    "win_rate": 50.0,
+    "pick_rate": 0.0,
+    "tier": "B",
+    "sample_games": 300,
+    "best_heroes": []
+  },
+  {
+    "id": "3171",
+    "name": "力量",
+    "rarity": "gold",
+    "description": "强化版技能获得20技能急速、10%额外伤害、以及10%治疗和护盾效果。",
+    "win_rate": 50.0,
+    "pick_rate": 0.0,
+    "tier": "B",
+    "sample_games": 300,
+    "best_heroes": []
+  },
+  {
+    "id": "3172",
+    "name": "鞭挞",
+    "rarity": "gold",
+    "description": "强化版技能获得20技能急速、10%额外伤害、以及10%治疗和护盾效果。",
+    "win_rate": 50.0,
+    "pick_rate": 0.0,
+    "tier": "B",
+    "sample_games": 300,
+    "best_heroes": []
+  },
+  {
+    "id": "3173",
+    "name": "厄运",
+    "rarity": "gold",
+    "description": "强化版技能获得20技能急速、10%额外伤害、以及10%治疗和护盾效果。",
+    "win_rate": 50.0,
+    "pick_rate": 0.0,
+    "tier": "B",
+    "sample_games": 300,
+    "best_heroes": []
+  },
+  {
+    "id": "3176",
+    "name": "GoH_PentakillAug_Generic_BlankName",
+    "rarity": "gold",
+    "description": "强化版技能获得20技能急速、10%额外伤害、以及10%治疗和护盾效果。",
+    "win_rate": 50.0,
+    "pick_rate": 0.0,
+    "tier": "B",
+    "sample_games": 300,
+    "best_heroes": []
+  },
+  {
+    "id": "12317",
+    "name": "潘朵拉的盒子",
+    "rarity": "prismatic",
+    "description": "将你的所有强化符文变为随机的棱彩阶强化符文。",
+    "win_rate": 48.86,
+    "pick_rate": 20.02,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "22",
+      "17",
+      "30",
+      "223",
+      "157",
+      "126"
+    ]
+  },
+  {
+    "id": "3262",
+    "name": "史莱姆时间",
+    "rarity": "silver",
+    "description": "每几秒，自动施放来自你身体的一团粘液，对附近的敌人们造成魔法伤害。如果你命中了一个英雄，则会分泌出一个液团，在你走上去时治疗你。",
+    "win_rate": 55.01,
+    "pick_rate": 9.65,
+    "tier": "S",
+    "sample_games": 20000,
+    "best_heroes": [
+      "223",
+      "36",
+      "50",
+      "412",
+      "57",
+      "31"
+    ]
+  },
+  {
+    "id": "3263",
+    "name": "超坚定风采",
+    "rarity": "gold",
+    "description": "获得额外护甲、魔法抗性和韧性。当你低于40%最大生命值时，该加成会提升。",
+    "win_rate": 52.48,
+    "pick_rate": 23.39,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "36",
+      "50",
+      "223",
+      "412",
+      "31",
+      "111"
+    ]
+  },
+  {
+    "id": "3264",
+    "name": "秘术卫士",
+    "rarity": "silver",
+    "description": "获得20魔法抗性，然后额外魔法抗性提高25%。",
+    "win_rate": 50.01,
+    "pick_rate": 12.84,
+    "tier": "B",
+    "sample_games": 20000,
+    "best_heroes": [
+      "223",
+      "36",
+      "412",
+      "50",
+      "3",
+      "89"
+    ]
+  },
+  {
+    "id": "3265",
+    "name": "坚不可破",
+    "rarity": "silver",
+    "description": "获得20护甲，然后额外护甲提高25%。",
+    "win_rate": 52.24,
+    "pick_rate": 16.72,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "36",
+      "412",
+      "223",
+      "89",
+      "516",
+      "54"
+    ]
+  },
+  {
+    "id": "2119",
+    "name": "过量延伸者",
+    "rarity": "gold",
+    "description": "回城并进入到你的加农炮发射器。它的距离、飞行速度和伤害已经得到显著提升。",
+    "win_rate": 51.04,
+    "pick_rate": 2.42,
+    "tier": "A",
+    "sample_games": 20000,
+    "best_heroes": [
+      "30",
+      "27",
+      "875",
+      "54",
+      "223",
+      "59"
+    ]
+  }
+]

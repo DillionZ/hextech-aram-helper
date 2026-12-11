@@ -1,12 +1,15 @@
 from __future__ import annotations
 
 import json
+import logging
 import re
 from pathlib import Path
 from typing import Any
 
 from hextech_aram.config import default_data_dir
 from hextech_aram.data.tencent_101 import sync_tencent_101_global
+
+logger = logging.getLogger(__name__)
 
 DDRAGON_VERSIONS_URL = "https://ddragon.leagueoflegends.com/api/versions.json"
 DDRAGON_CHAMPION_URL = "https://ddragon.leagueoflegends.com/cdn/{version}/data/zh_CN/champion.json"
@@ -38,7 +41,8 @@ def sync_official_data(
     meta: dict[str, Any] | None = None
     try:
         meta = sync_tencent_101_global(target_dir, timeout=timeout)
-    except Exception:
+    except Exception as exc:
+        logger.warning("Tencent 101 sync failed, falling back to Data Dragon: %s", exc)
         meta = None
 
     if meta is None:

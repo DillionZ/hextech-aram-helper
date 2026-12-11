@@ -1,8 +1,11 @@
 from __future__ import annotations
 
 import json
+import tempfile
 import unittest
+from pathlib import Path
 
+from hextech_aram.data.repository import DataRepository
 from hextech_aram.data.tencent_101 import (
     parse_hero_detail_payload,
     parse_hero_rank_payload,
@@ -12,6 +15,7 @@ from hextech_aram.data.tencent_101 import (
 from hextech_aram.engine.build_advisor import infer_playstyle
 from hextech_aram.engine.recommender import score_single_augment
 from hextech_aram.models import Augment, BuildPath, ChampionGuide
+from hextech_aram.ocr.matcher import match_three_cards
 
 
 class TestTencent101(unittest.TestCase):
@@ -107,6 +111,19 @@ class TestTencent101(unittest.TestCase):
         s_score, _, _, _, _ = score_single_augment(aug_s, guide, decision, [], 1, {})
         d_score, _, _, _, _ = score_single_augment(aug_d, guide, decision, [], 1, {})
         self.assertGreater(s_score, d_score + 40.0)
+
+    def test_cold_start_loads_all_242_bundled_augments(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = DataRepository(user_data_dir=Path(tmp))
+            self.assertGreaterEqual(len(repo.augments), 240)
+            matches = match_three_cards(
+                ["尖端发明家", "鼓声暴起低音轰鸣", "奥术公理"],
+                repo.augments,
+            )
+            self.assertEqual(
+                [m.augment.name if m.augment else None for m in matches],
+                ["尖端发明家", "鼓声暴起 低音轰鸣", "奥术公理"],
+            )
 
 
 if __name__ == "__main__":

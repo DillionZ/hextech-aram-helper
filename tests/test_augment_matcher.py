@@ -36,9 +36,9 @@ class TestAugmentMatcher(unittest.TestCase):
         self.assertIsNone(res.augment)
 
     def test_uncollected_title_preserves_raw_text(self) -> None:
-        res = match_augment_name(["缩小引擎"], self.repo.augments)
+        res = match_augment_name(["不存在的测试强化"], self.repo.augments)
         self.assertIsNone(res.augment)
-        self.assertEqual(res.raw_text, "缩小引擎")
+        self.assertEqual(res.raw_text, "不存在的测试强化")
 
 
 if __name__ == "__main__":

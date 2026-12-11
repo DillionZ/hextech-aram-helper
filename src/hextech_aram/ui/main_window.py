@@ -817,6 +817,11 @@ class OverlayWindow(QWidget):
         )
         self._current_guide = self.repo.get_guide(self._current_guide.champion_id)
         self._refresh_playstyle_combo()
+        if self._last_raw_matches:
+            self._last_raw_matches = match_three_cards(
+                [m.raw_text for m in self._last_raw_matches],
+                self.repo.augments,
+            )
         self._trigger_hero_101_fetch(self._current_guide.champion_key)
         self._recompute_and_render()
 

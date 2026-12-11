@@ -60,8 +60,8 @@ class TestRecommender(unittest.TestCase):
         guide = self.repo.get_guide("Shaco")
         ap_decision = infer_playstyle(guide, ["黯炎火炬"], [])
 
-        # 夜狩 is low-tier/off-role -> better_prob in gold pool should be > 0.60 -> 刷
-        matches_bad = match_three_cards(["夜狩", "夜狩", "夜狩"], self.repo.augments)
+        # 惊惧 is C-tier (~47.2% WR) -> better_prob in gold pool should be > 0.60 -> 刷
+        matches_bad = match_three_cards(["惊惧", "惊惧", "惊惧"], self.repo.augments)
         ranked_bad = recommend_three_cards(
             matches_bad,
             guide=guide,
