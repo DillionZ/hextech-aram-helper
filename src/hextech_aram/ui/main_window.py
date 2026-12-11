@@ -28,6 +28,7 @@ from hextech_aram import __version__
 from hextech_aram.config import AppConfig, default_data_dir
 from hextech_aram.data.repository import DataRepository
 from hextech_aram.data.sync import sync_official_data
+from hextech_aram.data.tencent_101 import fetch_and_cache_hero_detail
 from hextech_aram.engine.build_advisor import (
     count_completed_legendaries,
     infer_playstyle,
@@ -56,6 +57,32 @@ class _SyncWorker(QThread):
             self.finished_ok.emit(meta)
         except Exception as exc:
             self.failed.emit(str(exc))
+
+
+class _Hero101Worker(QThread):
+    finished_hero = Signal(str)
+
+    def __init__(
+        self,
+        champion_key: str,
+        repo: DataRepository,
+    ) -> None:
+        super().__init__()
+        self._champion_key = champion_key
+        self._repo = repo
+
+    def run(self) -> None:
+        try:
+            detail = fetch_and_cache_hero_detail(
+                champion_key=self._champion_key,
+                cache_dir=self._repo.cache_dir,
+                items_by_id=self._repo.items_name_map(),
+                augments_by_id=self._repo.augments_name_map(),
+            )
+            if detail:
+                self.finished_hero.emit(self._champion_key)
+        except Exception:
+            pass
 
 
 class _OcrWorker(QThread):
@@ -115,6 +142,7 @@ class OverlayWindow(QWidget):
 
         self._sync_worker: _SyncWorker | None = None
         self._ocr_worker: _OcrWorker | None = None
+        self._hero_worker: _Hero101Worker | None = None
         self._on_auto_ocr_toggled = None
         self._capture_excluded = False
 
@@ -145,6 +173,11 @@ class OverlayWindow(QWidget):
         self.auto_ocr_signal.connect(self._on_auto_ocr_matches)
         self.toggle_requested.connect(self.toggle_visibility)
         self.ocr_requested.connect(self.trigger_ocr_scan)
+
+        if not self.repo.has_global_101_cache():
+            self.trigger_data_sync()
+        else:
+            self._trigger_hero_101_fetch(self._current_guide.champion_key)
 
     def bind_auto_ocr_toggle(self, callback) -> None:
         self._on_auto_ocr_toggled = callback
@@ -410,7 +443,23 @@ class OverlayWindow(QWidget):
             self._manual_playstyle = None
             self._locked_override = None
             self._refresh_playstyle_combo()
+            self._trigger_hero_101_fetch(guide.champion_key)
         self._recompute_and_render()
+
+    def _trigger_hero_101_fetch(self, champion_key: str) -> None:
+        if not champion_key or not champion_key.isdigit():
+            return
+        if self._hero_worker and self._hero_worker.isRunning():
+            return
+        self._hero_worker = _Hero101Worker(champion_key, self.repo)
+        self._hero_worker.finished_hero.connect(self._on_hero_101_loaded)
+        self._hero_worker.start()
+
+    def _on_hero_101_loaded(self, champion_key: str) -> None:
+        if self._current_guide.champion_key == champion_key:
+            self._current_guide = self.repo.get_guide(champion_key)
+            self._refresh_playstyle_combo()
+            self._recompute_and_render()
 
     def _refresh_playstyle_combo(self) -> None:
         self.playstyle_combo.blockSignals(True)
@@ -534,9 +583,10 @@ class OverlayWindow(QWidget):
 
     def _render_guide(self, guide: ChampionGuide, decision: PlaystyleDecision) -> None:
         fallback_note = "（通用模板）" if guide.is_fallback else ""
+        date_note = f" · 国服 {guide.data_source_date}" if guide.data_source_date else ""
         spells = " + ".join(guide.summoner_spells)
         self.champ_header.setText(
-            f"【{guide.champion_name}】胜率 {guide.win_rate:.1f}% · 召唤师技能：{spells} {fallback_note}"
+            f"【{guide.champion_name}】胜率 {guide.win_rate:.1f}% · 召唤师技能：{spells}{date_note} {fallback_note}"
         )
 
         banners: list[str] = []
@@ -630,8 +680,14 @@ class OverlayWindow(QWidget):
                 if match.reroll_advice == "刷":
                     advice_tag = f"[建议刷 · 更好概率 {int(match.better_prob * 100)}%]"
 
+                hero_tier = self._current_guide.hero_augment_tiers.get(aug.name)
+                tier_badge = (
+                    f"官方 {hero_tier['tier']}"
+                    if isinstance(hero_tier, dict) and hero_tier.get("tier")
+                    else aug.tier
+                )
                 title = QLabel(
-                    f"卡位 {idx + 1}：[{aug.tier}] {aug.name} · 胜率 {match.effective_win_rate:.1f}% · {advice_tag}{rec_badge}"
+                    f"卡位 {idx + 1}：[{tier_badge}] {aug.name} · 胜率 {match.effective_win_rate:.1f}% · {advice_tag}{rec_badge}"
                 )
                 title.setWordWrap(True)
                 if match.conflict_note:
@@ -757,8 +813,11 @@ class OverlayWindow(QWidget):
         self.config.last_synced_version = str(meta.get("version", ""))
         self.config.save()
         self.status_badge.setText(
-            f"已同步官方 {meta.get('version')}（英雄 {meta.get('champion_count')} / 强化 {meta.get('augment_count')}）"
+            f"已同步 {meta.get('version')}（英雄 {meta.get('champion_count')} / 强化 {meta.get('augment_count')}）"
         )
+        self._current_guide = self.repo.get_guide(self._current_guide.champion_id)
+        self._refresh_playstyle_combo()
+        self._trigger_hero_101_fetch(self._current_guide.champion_key)
         self._recompute_and_render()
 
     def _on_sync_failed(self, err: str) -> None:

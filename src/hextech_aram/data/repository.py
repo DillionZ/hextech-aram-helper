@@ -36,7 +36,7 @@ _BUILTIN_CHAMPIONS: list[dict[str, Any]] = [
 
 
 class DataRepository:
-    """Loads bundled + cached official Data Dragon/CommunityDragon data, synergies, and user overrides."""
+    """Loads bundled + Tencent 101 Guofu live caches + synergies + user custom overrides."""
 
     def __init__(self, user_data_dir: Path | None = None) -> None:
         self._package_data_dir = Path(__file__).resolve().parent
@@ -45,17 +45,34 @@ class DataRepository:
         self.items: dict[str, Item] = {}
         self.augments: list[Augment] = []
         self._guides_raw: dict[str, Any] = {}
+        self._custom_champion_ids: set[str] = set()
         self._synergies_raw: dict[str, Any] = {}
+        self._hero_ranks_101: dict[str, dict[str, Any]] = {}
         self.reload()
 
-    def reload(self) -> None:
-        """Reload bundled JSONs, synced cache files, and optional user custom_guides.json."""
-        cache_dir = self._user_data_dir / "cache"
+    @property
+    def cache_dir(self) -> Path:
+        return self._user_data_dir / "cache"
 
-        # 1. Guides first (bundled -> remote cache -> user custom_guides)
+    def has_global_101_cache(self) -> bool:
+        return (self.cache_dir / "augments_101.json").exists()
+
+    def items_name_map(self) -> dict[str, str]:
+        return {iid: item.name for iid, item in self.items.items()}
+
+    def augments_name_map(self) -> dict[str, str]:
+        return {aug.id: aug.name for aug in self.augments}
+
+    def reload(self) -> None:
+        """Reload bundled JSONs, Tencent 101 synced cache, and user custom_guides.json."""
+        cache_dir = self.cache_dir
+
+        # 1. Guides (bundled -> remote cache -> user custom_guides)
         bundled_guides = self._read_json_if_exists(self._package_data_dir / "guides.json") or {}
         cached_guides = self._read_json_if_exists(cache_dir / "guides.json") or {}
         custom_guides = self._read_json_if_exists(self._user_data_dir / "custom_guides.json") or {}
+        self._custom_champion_ids = set((custom_guides.get("champions") or {}).keys())
+
         merged_champions = dict(bundled_guides.get("champions", {}))
         merged_champions.update(cached_guides.get("champions", {}))
         merged_champions.update(custom_guides.get("champions", {}))
@@ -66,7 +83,8 @@ class DataRepository:
             "champions": merged_champions,
         }
 
-        # 2. Champions
+        # 2. Tencent 101 hero ranks + Champions
+        self._hero_ranks_101 = self._read_json_if_exists(cache_dir / "hero_ranks_101.json") or {}
         champ_list = self._read_json_if_exists(cache_dir / "champions.json")
         if not isinstance(champ_list, list) or not champ_list:
             champ_list = _BUILTIN_CHAMPIONS
@@ -75,17 +93,22 @@ class DataRepository:
 
         self.champions = []
         for c in champ_list:
+            key = str(c.get("key", ""))
             cid = str(c.get("id", ""))
             guide_entry = merged_champions.get(cid, {})
-            wr = float(
-                guide_entry.get(
-                    "win_rate",
-                    c.get("win_rate", builtin_wr_map.get(cid, 50.0)),
+            rank_101 = self._hero_ranks_101.get(key, {})
+            if "win_rate" in rank_101:
+                wr = float(rank_101["win_rate"])
+            else:
+                wr = float(
+                    guide_entry.get(
+                        "win_rate",
+                        c.get("win_rate", builtin_wr_map.get(cid, 50.0)),
+                    )
                 )
-            )
             self.champions.append(
                 Champion(
-                    key=str(c.get("key", "")),
+                    key=key,
                     id=cid,
                     name=str(c.get("name", "")),
                     title=str(c.get("title", "")),
@@ -109,52 +132,56 @@ class DataRepository:
                         gold_total=int(entry.get("gold_total", 0)),
                     )
 
-        # 4. Augments (bundled -> remote cached augment_tiers -> CommunityDragon descriptions)
+        # 4. Augments: merge curated metadata + Tencent 101 live 242 augments
         bundled_tiers = (
             self._read_json_if_exists(cache_dir / "augment_tiers.json")
             or self._read_json_if_exists(self._package_data_dir / "augment_tiers.json")
             or []
         )
-        synced_augments = self._read_json_if_exists(cache_dir / "augments.json") or []
+        curated_by_name: dict[str, dict[str, Any]] = {
+            str(e.get("name", "")).strip(): e for e in bundled_tiers if isinstance(e, dict) and e.get("name")
+        }
 
+        augments_101 = self._read_json_if_exists(cache_dir / "augments_101.json") or []
         by_name: dict[str, Augment] = {}
-        for entry in bundled_tiers:
-            name = str(entry.get("name", "")).strip()
-            if not name:
-                continue
-            by_name[name] = Augment(
-                id=str(entry.get("id", name)),
-                name=name,
-                tier=str(entry.get("tier", "A")),
-                rarity=str(entry.get("rarity", "gold")),
-                tags=list(entry.get("tags", [])),
-                description=str(entry.get("description", "")),
-                tip=str(entry.get("tip", "")),
-                win_rate=float(entry.get("win_rate", 52.0)),
-                sample_games=int(entry.get("sample_games", 10000)),
-                stage_weights={str(k): float(v) for k, v in dict(entry.get("stage_weights", {})).items()},
-            )
 
-        if isinstance(synced_augments, list):
-            for entry in synced_augments:
+        if isinstance(augments_101, list) and augments_101:
+            for entry in augments_101:
                 name = str(entry.get("name", "")).strip()
                 if not name:
                     continue
-                if name in by_name:
-                    if not by_name[name].description:
-                        by_name[name].description = str(entry.get("description", ""))
-                else:
-                    by_name[name] = Augment(
-                        id=str(entry.get("id", name)),
-                        name=name,
-                        tier="B",
-                        rarity=str(entry.get("rarity", "silver")),
-                        tags=[],
-                        description=str(entry.get("description", "")),
-                        tip="",
-                        win_rate=50.0,
-                        sample_games=300,
-                    )
+                cur = curated_by_name.get(name, {})
+                by_name[name] = Augment(
+                    id=str(entry.get("id", name)),
+                    name=name,
+                    tier=str(entry.get("tier", cur.get("tier", "B"))),
+                    rarity=str(entry.get("rarity", cur.get("rarity", "silver"))),
+                    tags=list(cur.get("tags", [])),
+                    description=str(entry.get("description", "")),
+                    tip=str(cur.get("tip", "")),
+                    win_rate=float(entry.get("win_rate", 50.0)),
+                    sample_games=int(entry.get("sample_games", 10000)),
+                    stage_weights={str(k): float(v) for k, v in dict(cur.get("stage_weights", {})).items()},
+                    pick_rate=float(entry.get("pick_rate", 0.0)),
+                    best_heroes=list(entry.get("best_heroes", [])),
+                )
+        else:
+            for entry in bundled_tiers:
+                name = str(entry.get("name", "")).strip()
+                if not name:
+                    continue
+                by_name[name] = Augment(
+                    id=str(entry.get("id", name)),
+                    name=name,
+                    tier=str(entry.get("tier", "A")),
+                    rarity=str(entry.get("rarity", "gold")),
+                    tags=list(entry.get("tags", [])),
+                    description=str(entry.get("description", "")),
+                    tip=str(entry.get("tip", "")),
+                    win_rate=float(entry.get("win_rate", 52.0)),
+                    sample_games=int(entry.get("sample_games", 10000)),
+                    stage_weights={str(k): float(v) for k, v in dict(entry.get("stage_weights", {})).items()},
+                )
         self.augments = list(by_name.values())
 
         # 5. Synergies / conflicts / item overrides / cheese builds
@@ -241,7 +268,7 @@ class DataRepository:
         return items
 
     def get_guide(self, champion_key_or_id: str) -> ChampionGuide:
-        """Return a curated guide or synthesize a role-based template fallback."""
+        """Return a guide combining curated/custom guides with Tencent 101 live meta builds & augment tiers."""
         champ = self.find_champion(champion_key_or_id)
         if champ is None:
             champ = Champion(key=champion_key_or_id, id=champion_key_or_id, name=champion_key_or_id, tags=["Mage"])
@@ -253,6 +280,12 @@ class DataRepository:
                 if str(item.get("key", "")) == champ.key:
                     raw_guide = item
                     break
+
+        detail_101 = (
+            self._read_json_if_exists(self.cache_dir / "heroes_101" / f"{champ.key}.json")
+            if champ.key
+            else None
+        )
 
         if isinstance(raw_guide, dict):
             builds = [
@@ -270,12 +303,12 @@ class DataRepository:
                 )
                 for b in raw_guide.get("builds", [])
             ]
-            return ChampionGuide(
+            guide = ChampionGuide(
                 champion_key=champ.key,
                 champion_id=champ.id,
                 champion_name=f"{champ.name} {champ.title}".strip(),
                 role_tags=list(raw_guide.get("role_tags", champ.tags)),
-                win_rate=float(raw_guide.get("win_rate", champ.win_rate)),
+                win_rate=champ.win_rate if champ.win_rate != 50.0 else float(raw_guide.get("win_rate", 50.0)),
                 summoner_spells=list(raw_guide.get("summoner_spells", ["闪现", "标记"])),
                 builds=builds,
                 preferred_augment_tags=list(raw_guide.get("preferred_augment_tags", [])),
@@ -283,34 +316,62 @@ class DataRepository:
                 tips=list(raw_guide.get("tips", [])),
                 is_fallback=False,
             )
+        else:
+            templates = self._guides_raw.get("default_templates", {})
+            primary_role = champ.tags[0] if champ.tags else "Mage"
+            tpl = templates.get(primary_role) or templates.get("Mage") or {}
+            guide = ChampionGuide(
+                champion_key=champ.key,
+                champion_id=champ.id,
+                champion_name=f"{champ.name} {champ.title}".strip(),
+                role_tags=list(champ.tags),
+                win_rate=champ.win_rate if champ.win_rate != 50.0 else float(tpl.get("win_rate", 50.0)),
+                summoner_spells=["闪现", "标记"],
+                builds=[
+                    BuildPath(
+                        playstyle=str(tpl.get("playstyle", "通用模板")),
+                        core_items=list(tpl.get("core_items", [])),
+                        situational_items=list(tpl.get("situational_items", [])),
+                        boots=str(tpl.get("boots", "")),
+                        runes=str(tpl.get("runes", "")),
+                        win_rate=champ.win_rate,
+                        signature_items=list(tpl.get("core_items", [])[:2]),
+                        preferred_augment_tags=list(tpl.get("preferred_augment_tags", [])),
+                    )
+                ],
+                preferred_augment_tags=list(tpl.get("preferred_augment_tags", [])),
+                top_augments=list(tpl.get("top_augments", [])),
+                tips=list(tpl.get("tips", [])),
+                is_fallback=True,
+            )
 
-        templates = self._guides_raw.get("default_templates", {})
-        primary_role = champ.tags[0] if champ.tags else "Mage"
-        tpl = templates.get(primary_role) or templates.get("Mage") or {}
-        return ChampionGuide(
-            champion_key=champ.key,
-            champion_id=champ.id,
-            champion_name=f"{champ.name} {champ.title}".strip(),
-            role_tags=list(champ.tags),
-            win_rate=float(tpl.get("win_rate", champ.win_rate)),
-            summoner_spells=["闪现", "标记"],
-            builds=[
-                BuildPath(
-                    playstyle=str(tpl.get("playstyle", "通用模板")),
-                    core_items=list(tpl.get("core_items", [])),
-                    situational_items=list(tpl.get("situational_items", [])),
-                    boots=str(tpl.get("boots", "")),
-                    runes=str(tpl.get("runes", "")),
-                    win_rate=float(tpl.get("win_rate", champ.win_rate)),
-                    signature_items=list(tpl.get("core_items", [])[:2]),
-                    preferred_augment_tags=list(tpl.get("preferred_augment_tags", [])),
-                )
-            ],
-            preferred_augment_tags=list(tpl.get("preferred_augment_tags", [])),
-            top_augments=list(tpl.get("top_augments", [])),
-            tips=list(tpl.get("tips", [])),
-            is_fallback=True,
-        )
+        # Overlay Tencent 101 per-hero official tiers & live meta builds (unless user custom_guides overrides)
+        if isinstance(detail_101, dict):
+            guide.hero_augment_tiers = dict(detail_101.get("hero_augment_tiers", {}))
+            guide.data_source_date = str(detail_101.get("dtstatdate", ""))
+            if detail_101.get("top_augments"):
+                guide.top_augments = list(detail_101["top_augments"])
+            if champ.id not in self._custom_champion_ids and detail_101.get("builds"):
+                live_builds = [
+                    BuildPath(
+                        playstyle=str(b.get("playstyle", "国服热门")),
+                        core_items=list(b.get("core_items", [])),
+                        situational_items=list(b.get("situational_items", [])),
+                        boots=str(b.get("boots", "")),
+                        runes=str(b.get("runes", "")),
+                        win_rate=float(b.get("win_rate", guide.win_rate)),
+                        signature_items=list(b.get("signature_items", [])),
+                        preferred_augment_tags=list(guide.preferred_augment_tags),
+                    )
+                    for b in detail_101["builds"]
+                ]
+                if guide.is_fallback:
+                    guide.builds = live_builds
+                    guide.is_fallback = False
+                else:
+                    guide.builds = live_builds + guide.builds
+
+        return guide
 
     @staticmethod
     def _read_json_if_exists(path: Path) -> Any:

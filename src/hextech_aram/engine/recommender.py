@@ -13,10 +13,11 @@ from hextech_aram.models import (
 
 _TIER_SCORES = {
     "S+": 96.0,
-    "S": 82.0,
-    "A": 68.0,
-    "B": 54.0,
-    "C": 40.0,
+    "S": 84.0,
+    "A": 70.0,
+    "B": 56.0,
+    "C": 42.0,
+    "D": 30.0,
 }
 
 
@@ -63,22 +64,35 @@ def score_single_augment(
     stage_mult = float(aug.stage_weights.get(str(round_index), 1.0))
     effective_wr = round(smoothed_wr * stage_mult, 2)
 
-    base_tier = _TIER_SCORES.get(aug.tier.upper(), 52.0)
-    score = base_tier + (effective_wr - 50.0) * 2.5
+    # Prefer official Tencent 101 hero-specific tier when available
+    hero_tier_info = guide.hero_augment_tiers.get(aug.name)
+    if isinstance(hero_tier_info, dict) and hero_tier_info.get("tier"):
+        tier_str = str(hero_tier_info["tier"]).upper()
+        base_tier = _TIER_SCORES.get(tier_str, 56.0)
+        rank_num = int(hero_tier_info.get("rank", 30))
+        rank_bonus = max(0.0, 8.0 - rank_num * 0.35)
+        score = base_tier + rank_bonus + (effective_wr - 50.0) * 1.8
+    else:
+        base_tier = _TIER_SCORES.get(aug.tier.upper(), 56.0)
+        score = base_tier + (effective_wr - 50.0) * 2.5
 
-    # 3. Playstyle-aware tag synergy
+    # Best-hero match bonus from Tencent 101 global rune rank
+    if guide.champion_key and guide.champion_key in aug.best_heroes:
+        score += 12.0
+        effective_wr = round(effective_wr + 2.5, 2)
+
+    # 3. Playstyle-aware tag synergy (only penalize when aug.tags is explicitly known & off-role)
     pref_tags = (
         list(active_playstyle.build.preferred_augment_tags)
         if active_playstyle and active_playstyle.build.preferred_augment_tags
         else list(guide.preferred_augment_tags)
     )
-    if pref_tags:
+    if pref_tags and aug.tags:
         matched_tags = set(pref_tags) & set(aug.tags)
         if matched_tags:
             score += min(24.0, len(matched_tags) * 10.0)
             effective_wr = round(effective_wr + min(3.0, len(matched_tags) * 1.1), 2)
         elif "通用" not in aug.tags:
-            # Off-playstyle augment (e.g. mage augment on on-hit Kai'Sa) gets penalized
             score -= 14.0
             effective_wr = round(effective_wr - 2.8, 2)
 

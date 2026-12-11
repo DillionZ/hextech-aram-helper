@@ -1,10 +1,10 @@
 [Setup]
 AppName=海克斯助手
-AppVersion=0.3.3
+AppVersion=0.4.0
 DefaultDirName={autopf}\HextechAramHelper
 DefaultGroupName=海克斯助手
 OutputDir=..\dist
-OutputBaseFilename=HextechAramHelper-Setup-0.3.3
+OutputBaseFilename=HextechAramHelper-Setup-0.4.0
 SetupIconFile=..\assets\app.ico
 UninstallDisplayIcon={app}\HextechAramHelper.exe
 Compression=lzma2

@@ -40,6 +40,8 @@ class Augment:
     win_rate: float = 50.0
     sample_games: int = 1000
     stage_weights: dict[str, float] = field(default_factory=dict)
+    pick_rate: float = 0.0
+    best_heroes: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -72,6 +74,8 @@ class ChampionGuide:
     top_augments: list[str] = field(default_factory=list)
     tips: list[str] = field(default_factory=list)
     is_fallback: bool = False
+    hero_augment_tiers: dict[str, dict] = field(default_factory=dict)
+    data_source_date: str = ""
 
 
 @dataclass
