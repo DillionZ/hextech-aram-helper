@@ -1,6 +1,9 @@
 from __future__ import annotations
 
-from PySide6.QtCore import QUrl
+import sys
+from pathlib import Path
+
+from PySide6.QtCore import Qt, QUrl
 from PySide6.QtGui import QAction, QColor, QDesktopServices, QIcon, QPainter, QPixmap
 from PySide6.QtWidgets import QApplication, QMenu, QSystemTrayIcon
 
@@ -8,14 +11,36 @@ from hextech_aram.config import default_data_dir
 from hextech_aram.ui.main_window import OverlayWindow
 
 
-def _build_hextech_icon() -> QIcon:
-    pixmap = QPixmap(32, 32)
-    pixmap.fill(QColor("#0A1428"))
+def _find_asset(filename: str) -> Path | None:
+    candidates: list[Path] = []
+    meipass = getattr(sys, "_MEIPASS", None)
+    if meipass:
+        candidates.append(Path(meipass) / "assets" / filename)
+    repo_root = Path(__file__).resolve().parents[3]
+    candidates.append(repo_root / "assets" / filename)
+    for path in candidates:
+        if path.exists():
+            return path
+    return None
+
+
+def load_app_icon() -> QIcon:
+    """Load bundled Hextech app icon, falling back to a crisp drawn icon."""
+    for name in ("app.png", "app.ico"):
+        found = _find_asset(name)
+        if found is not None:
+            icon = QIcon(str(found))
+            if not icon.isNull():
+                return icon
+
+    pixmap = QPixmap(64, 64)
+    pixmap.fill(QColor("#0B1324"))
     painter = QPainter(pixmap)
+    painter.setRenderHint(QPainter.RenderHint.Antialiasing)
     painter.setPen(QColor("#C89B3C"))
-    painter.drawRect(1, 1, 29, 29)
+    painter.drawRoundedRect(3, 3, 58, 58, 12, 12)
     painter.setPen(QColor("#0AC8B9"))
-    painter.drawText(pixmap.rect(), 0x0084, "H")  # Qt.AlignCenter
+    painter.drawText(pixmap.rect(), int(Qt.AlignmentFlag.AlignCenter), "H")
     painter.end()
     return QIcon(pixmap)
 
@@ -26,8 +51,8 @@ class TrayController:
     def __init__(self, app: QApplication, window: OverlayWindow) -> None:
         self._app = app
         self._window = window
-        self.tray = QSystemTrayIcon(_build_hextech_icon(), parent=app)
-        self.tray.setToolTip("海克斯大乱斗助手")
+        self.tray = QSystemTrayIcon(load_app_icon(), parent=app)
+        self.tray.setToolTip("海克斯助手")
 
         menu = QMenu()
 

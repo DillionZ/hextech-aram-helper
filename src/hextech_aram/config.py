@@ -26,8 +26,8 @@ class AppConfig:
 
     window_x: int = 80
     window_y: int = 80
-    window_width: int = 470
-    window_height: int = 740
+    window_width: int = 460
+    window_height: int = 720
     opacity: float = 0.94
     toggle_hotkey: str = "alt"
     ocr_hotkey: str = "f8"
@@ -56,8 +56,8 @@ class AppConfig:
         return cls(
             window_x=int(raw.get("window_x", defaults.window_x)),
             window_y=int(raw.get("window_y", defaults.window_y)),
-            window_width=max(360, int(raw.get("window_width", defaults.window_width))),
-            window_height=max(500, int(raw.get("window_height", defaults.window_height))),
+            window_width=max(440, int(raw.get("window_width", defaults.window_width))),
+            window_height=max(560, int(raw.get("window_height", defaults.window_height))),
             opacity=min(1.0, max(0.35, float(raw.get("opacity", defaults.opacity)))),
             toggle_hotkey=str(raw.get("toggle_hotkey", defaults.toggle_hotkey)),
             ocr_hotkey=str(raw.get("ocr_hotkey", defaults.ocr_hotkey)),

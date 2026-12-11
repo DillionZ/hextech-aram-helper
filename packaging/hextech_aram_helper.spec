@@ -10,6 +10,8 @@ a = Analysis(
     binaries=[],
     datas=[
         (str(ROOT / "src" / "hextech_aram" / "data" / "*.json"), "hextech_aram/data"),
+        (str(ROOT / "assets" / "app.ico"), "assets"),
+        (str(ROOT / "assets" / "app.png"), "assets"),
     ],
     hiddenimports=[
         "rapidocr_onnxruntime",
@@ -30,6 +32,7 @@ exe = EXE(
     [],
     exclude_binaries=True,
     name="HextechAramHelper",
+    icon=str(ROOT / "assets" / "app.ico"),
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,

@@ -1,10 +1,12 @@
 [Setup]
-AppName=Hextech ARAM Helper
-AppVersion=0.2.0
+AppName=海克斯助手
+AppVersion=0.3.0
 DefaultDirName={autopf}\HextechAramHelper
-DefaultGroupName=Hextech ARAM Helper
+DefaultGroupName=海克斯助手
 OutputDir=..\dist
-OutputBaseFilename=HextechAramHelper-Setup-0.2.0
+OutputBaseFilename=HextechAramHelper-Setup-0.3.0
+SetupIconFile=..\assets\app.ico
+UninstallDisplayIcon={app}\HextechAramHelper.exe
 Compression=lzma2
 SolidCompression=yes
 ArchitecturesAllowed=x64compatible
@@ -14,8 +16,8 @@ ArchitecturesInstallIn64BitMode=x64compatible
 Source: "..\dist\HextechAramHelper\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{group}\Hextech ARAM Helper"; Filename: "{app}\HextechAramHelper.exe"
-Name: "{autodesktop}\Hextech ARAM Helper"; Filename: "{app}\HextechAramHelper.exe"
+Name: "{group}\海克斯助手"; Filename: "{app}\HextechAramHelper.exe"; IconFilename: "{app}\HextechAramHelper.exe"
+Name: "{autodesktop}\海克斯助手"; Filename: "{app}\HextechAramHelper.exe"; IconFilename: "{app}\HextechAramHelper.exe"
 
 [Run]
-Filename: "{app}\HextechAramHelper.exe"; Description: "启动海克斯大乱斗助手"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\HextechAramHelper.exe"; Description: "启动海克斯助手"; Flags: nowait postinstall skipifsilent

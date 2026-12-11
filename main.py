@@ -17,7 +17,7 @@ from hextech_aram.lcu.client import LcuWatcher
 from hextech_aram.models import LcuState
 from hextech_aram.ocr.auto_monitor import AutoOcrMonitor
 from hextech_aram.ui.main_window import OverlayWindow
-from hextech_aram.ui.tray import TrayController
+from hextech_aram.ui.tray import TrayController, load_app_icon
 from hextech_aram.win32.hotkey import GlobalHotkeyListener
 
 
@@ -50,11 +50,17 @@ def main() -> int:
     _setup_logging()
 
     app = QApplication(sys.argv)
+    # Force Fusion style so Windows native Vista theme never overrides QSS with white backgrounds
+    app.setStyle("Fusion")
     app.setQuitOnLastWindowClosed(False)
+
+    app_icon = load_app_icon()
+    app.setWindowIcon(app_icon)
 
     config = AppConfig.load()
     repo = DataRepository()
     window = OverlayWindow(config=config, repo=repo)
+    window.set_header_icon(app_icon)
     tray = TrayController(app=app, window=window)
     tray.show()
     window.show()

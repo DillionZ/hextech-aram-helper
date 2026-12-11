@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import html
 import logging
 from typing import Sequence
 
@@ -14,6 +15,7 @@ from PySide6.QtWidgets import (
     QLineEdit,
     QPushButton,
     QScrollArea,
+    QSizeGrip,
     QSlider,
     QVBoxLayout,
     QWidget,
@@ -110,7 +112,8 @@ class OverlayWindow(QWidget):
         self._on_auto_ocr_toggled = None
 
         self.setObjectName("OverlayRoot")
-        self.setWindowTitle(f"海克斯大乱斗助手 v{__version__}")
+        self.setWindowTitle(f"海克斯助手 v{__version__}")
+        self.setMinimumSize(440, 560)
         self.setWindowFlags(
             Qt.WindowType.FramelessWindowHint
             | Qt.WindowType.WindowStaysOnTopHint
@@ -121,12 +124,13 @@ class OverlayWindow(QWidget):
         self.setGeometry(
             self.config.window_x,
             self.config.window_y,
-            self.config.window_width,
-            self.config.window_height,
+            max(460, self.config.window_width),
+            max(640, self.config.window_height),
         )
         self.setWindowOpacity(self.config.opacity)
 
         self._build_ui()
+        self._refresh_playstyle_combo()
         self._recompute_and_render()
 
         self.lcu_state_signal.connect(self._on_lcu_state)
@@ -137,19 +141,32 @@ class OverlayWindow(QWidget):
     def bind_auto_ocr_toggle(self, callback) -> None:
         self._on_auto_ocr_toggled = callback
 
+    def set_header_icon(self, icon) -> None:
+        self.setWindowIcon(icon)
+        pix = icon.pixmap(18, 18)
+        if not pix.isNull():
+            self.title_icon_label.setPixmap(pix)
+            self.title_icon_label.setVisible(True)
+
     def _build_ui(self) -> None:
         root = QVBoxLayout(self)
-        root.setContentsMargins(0, 0, 0, 0)
+        root.setContentsMargins(1, 1, 1, 1)
         root.setSpacing(0)
 
         # Title bar
         title_bar = QWidget()
         title_bar.setObjectName("TitleBar")
-        title_bar.setFixedHeight(40)
+        title_bar.setFixedHeight(42)
         tb_layout = QHBoxLayout(title_bar)
         tb_layout.setContentsMargins(12, 4, 8, 4)
+        tb_layout.setSpacing(8)
 
-        title_label = QLabel(f"海克斯大乱斗助手 v{__version__}")
+        self.title_icon_label = QLabel()
+        self.title_icon_label.setFixedSize(18, 18)
+        self.title_icon_label.setVisible(False)
+        tb_layout.addWidget(self.title_icon_label)
+
+        title_label = QLabel(f"海克斯助手 v{__version__}")
         title_label.setObjectName("TitleLabel")
         tb_layout.addWidget(title_label)
         tb_layout.addStretch(1)
@@ -157,7 +174,7 @@ class OverlayWindow(QWidget):
         self.opacity_slider = QSlider(Qt.Orientation.Horizontal)
         self.opacity_slider.setRange(40, 100)
         self.opacity_slider.setValue(int(self.config.opacity * 100))
-        self.opacity_slider.setFixedWidth(70)
+        self.opacity_slider.setFixedWidth(72)
         self.opacity_slider.setToolTip("调节悬浮窗透明度")
         self.opacity_slider.valueChanged.connect(self._on_opacity_changed)
         tb_layout.addWidget(self.opacity_slider)
@@ -173,28 +190,32 @@ class OverlayWindow(QWidget):
         # Body
         body = QWidget()
         body_layout = QVBoxLayout(body)
-        body_layout.setContentsMargins(12, 8, 12, 10)
-        body_layout.setSpacing(7)
+        body_layout.setContentsMargins(12, 10, 12, 8)
+        body_layout.setSpacing(8)
 
         # Status & sync row
         status_row = QHBoxLayout()
+        status_row.setSpacing(8)
         self.status_badge = QLabel("LCU: 等待检测英雄联盟客户端")
         self.status_badge.setObjectName("StatusBadge")
         status_row.addWidget(self.status_badge, 1)
 
         self.sync_btn = QPushButton("同步版本数据")
+        self.sync_btn.setFixedWidth(104)
         self.sync_btn.clicked.connect(self.trigger_data_sync)
         status_row.addWidget(self.sync_btn)
         body_layout.addLayout(status_row)
 
         # Search row
         search_row = QHBoxLayout()
+        search_row.setSpacing(8)
         self.search_input = QLineEdit()
         self.search_input.setPlaceholderText("搜英雄 / 外号（如：卡莎、EZ、火男、女警）")
         self.search_input.returnPressed.connect(self._on_search_submitted)
         search_row.addWidget(self.search_input, 1)
 
         search_btn = QPushButton("切换")
+        search_btn.setFixedWidth(64)
         search_btn.clicked.connect(self._on_search_submitted)
         search_row.addWidget(search_btn)
         body_layout.addLayout(search_row)
@@ -202,59 +223,68 @@ class OverlayWindow(QWidget):
         # Scrollable content
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
+        scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         content = QWidget()
+        content.setObjectName("ScrollContent")
         self.content_layout = QVBoxLayout(content)
-        self.content_layout.setContentsMargins(0, 0, 4, 0)
-        self.content_layout.setSpacing(8)
+        self.content_layout.setContentsMargins(0, 0, 6, 0)
+        self.content_layout.setSpacing(10)
 
         # 1. ChampSelect Bench Win-Rate Panel
         self.bench_card = QFrame()
         self.bench_card.setObjectName("CardFrame")
         bench_layout = QVBoxLayout(self.bench_card)
-        bench_layout.setContentsMargins(8, 6, 8, 6)
-        bench_layout.setSpacing(4)
+        bench_layout.setContentsMargins(10, 8, 10, 8)
+        bench_layout.setSpacing(6)
         bench_title = QLabel("选人 / 候补席胜率排行（点击预览）")
         bench_title.setObjectName("SectionTitle")
         bench_layout.addWidget(bench_title)
         self.bench_buttons_row = QHBoxLayout()
-        self.bench_buttons_row.setSpacing(4)
+        self.bench_buttons_row.setSpacing(5)
         bench_layout.addLayout(self.bench_buttons_row)
         self.bench_card.setVisible(False)
         self.content_layout.addWidget(self.bench_card)
 
-        # 2. Match Context Bar (Playstyle + Round + Chosen Augments)
+        # 2. Match Context Bar (clean 3-row layout so nothing clips)
         ctx_card = QFrame()
         ctx_card.setObjectName("CardFrame")
         ctx_layout = QVBoxLayout(ctx_card)
-        ctx_layout.setContentsMargins(8, 6, 8, 6)
-        ctx_layout.setSpacing(5)
+        ctx_layout.setContentsMargins(10, 8, 10, 8)
+        ctx_layout.setSpacing(6)
 
-        ctx_top = QHBoxLayout()
+        ctx_row1 = QHBoxLayout()
+        ctx_row1.setSpacing(6)
         self.playstyle_badge = QLabel("流派：暂定")
         self.playstyle_badge.setStyleSheet("color: #0AC8B9; font-weight: bold;")
-        ctx_top.addWidget(self.playstyle_badge, 1)
-
-        self.playstyle_combo = QComboBox()
-        self.playstyle_combo.currentIndexChanged.connect(self._on_manual_playstyle_changed)
-        ctx_top.addWidget(self.playstyle_combo)
+        ctx_row1.addWidget(self.playstyle_badge, 1)
 
         self.round_combo = QComboBox()
+        self.round_combo.setFixedWidth(78)
         for r in range(1, 5):
             self.round_combo.addItem(f"第 {r} 轮", r)
         self.round_combo.currentIndexChanged.connect(self._on_round_changed)
-        ctx_top.addWidget(self.round_combo)
-        ctx_layout.addLayout(ctx_top)
-
-        ctx_bot = QHBoxLayout()
-        self.chosen_label = QLabel("已选海克斯：暂无")
-        self.chosen_label.setWordWrap(True)
-        self.chosen_label.setStyleSheet("color: #C8AA6E; font-size: 12px;")
-        ctx_bot.addWidget(self.chosen_label, 1)
+        ctx_row1.addWidget(self.round_combo)
 
         reset_btn = QPushButton("重置本局")
+        reset_btn.setFixedWidth(76)
         reset_btn.clicked.connect(self._on_reset_match)
-        ctx_bot.addWidget(reset_btn)
-        ctx_layout.addLayout(ctx_bot)
+        ctx_row1.addWidget(reset_btn)
+        ctx_layout.addLayout(ctx_row1)
+
+        ctx_row2 = QHBoxLayout()
+        ctx_row2.setSpacing(8)
+        ps_lbl = QLabel("流派切换：")
+        ps_lbl.setStyleSheet("color: #9BA6B8; font-size: 12px;")
+        ctx_row2.addWidget(ps_lbl)
+        self.playstyle_combo = QComboBox()
+        self.playstyle_combo.currentIndexChanged.connect(self._on_manual_playstyle_changed)
+        ctx_row2.addWidget(self.playstyle_combo, 1)
+        ctx_layout.addLayout(ctx_row2)
+
+        self.chosen_label = QLabel("已选海克斯 (0/4)：暂无")
+        self.chosen_label.setWordWrap(True)
+        self.chosen_label.setStyleSheet("color: #D9B05B; font-size: 12px;")
+        ctx_layout.addWidget(self.chosen_label)
 
         self.content_layout.addWidget(ctx_card)
 
@@ -262,8 +292,8 @@ class OverlayWindow(QWidget):
         self.guide_card = QFrame()
         self.guide_card.setObjectName("CardFrame")
         guide_layout = QVBoxLayout(self.guide_card)
-        guide_layout.setContentsMargins(10, 8, 10, 8)
-        guide_layout.setSpacing(5)
+        guide_layout.setContentsMargins(12, 10, 12, 10)
+        guide_layout.setSpacing(7)
 
         self.champ_header = QLabel()
         self.champ_header.setObjectName("SectionTitle")
@@ -273,53 +303,59 @@ class OverlayWindow(QWidget):
         self.special_banner = QLabel()
         self.special_banner.setWordWrap(True)
         self.special_banner.setStyleSheet(
-            "background-color: #16303D; border: 1px solid #0AC8B9; border-radius: 5px; padding: 5px; color: #CDFAFA;"
+            "background-color: #103242; border: 1px solid #0AC8B9; border-radius: 6px; padding: 6px 8px; color: #CDFAFA;"
         )
         self.special_banner.setVisible(False)
         guide_layout.addWidget(self.special_banner)
 
         self.build_label = QLabel()
+        self.build_label.setTextFormat(Qt.TextFormat.RichText)
         self.build_label.setWordWrap(True)
         guide_layout.addWidget(self.build_label)
 
         self.aug_pref_label = QLabel()
+        self.aug_pref_label.setTextFormat(Qt.TextFormat.RichText)
         self.aug_pref_label.setWordWrap(True)
         guide_layout.addWidget(self.aug_pref_label)
 
         self.tips_label = QLabel()
+        self.tips_label.setTextFormat(Qt.TextFormat.RichText)
         self.tips_label.setWordWrap(True)
         guide_layout.addWidget(self.tips_label)
 
         self.content_layout.addWidget(self.guide_card)
 
-        # 4. Hextech 3-choose-1 OCR section
-        ocr_header_row = QHBoxLayout()
+        # 4. Hextech 3-choose-1 OCR section (2 clean rows, zero clipping)
+        ocr_header_top = QHBoxLayout()
         ocr_title = QLabel("海克斯 3 选 1 推荐 (F8)")
         ocr_title.setObjectName("SectionTitle")
-        ocr_header_row.addWidget(ocr_title)
-        ocr_header_row.addStretch(1)
+        ocr_header_top.addWidget(ocr_title, 1)
 
         self.auto_ocr_chk = QCheckBox("自动识别")
         self.auto_ocr_chk.setChecked(self.config.auto_ocr_enabled)
         self.auto_ocr_chk.toggled.connect(self._on_auto_ocr_checked)
-        ocr_header_row.addWidget(self.auto_ocr_chk)
+        ocr_header_top.addWidget(self.auto_ocr_chk)
+        self.content_layout.addLayout(ocr_header_top)
 
-        anvil_btn = QPushButton("锻体碎片")
-        anvil_btn.clicked.connect(self._on_stat_anvil_test)
-        ocr_header_row.addWidget(anvil_btn)
-
-        test_btn = QPushButton("模拟3选1")
-        test_btn.clicked.connect(self._on_manual_ocr_test)
-        ocr_header_row.addWidget(test_btn)
+        ocr_btn_row = QHBoxLayout()
+        ocr_btn_row.setSpacing(8)
 
         self.ocr_btn = QPushButton("立即识别")
         self.ocr_btn.setObjectName("PrimaryBtn")
         self.ocr_btn.clicked.connect(self.trigger_ocr_scan)
-        ocr_header_row.addWidget(self.ocr_btn)
-        self.content_layout.addLayout(ocr_header_row)
+        ocr_btn_row.addWidget(self.ocr_btn, 1)
+
+        test_btn = QPushButton("模拟 3 选 1")
+        test_btn.clicked.connect(self._on_manual_ocr_test)
+        ocr_btn_row.addWidget(test_btn, 1)
+
+        anvil_btn = QPushButton("锻体碎片")
+        anvil_btn.clicked.connect(self._on_stat_anvil_test)
+        ocr_btn_row.addWidget(anvil_btn, 1)
+        self.content_layout.addLayout(ocr_btn_row)
 
         self.ocr_cards_container = QVBoxLayout()
-        self.ocr_cards_container.setSpacing(6)
+        self.ocr_cards_container.setSpacing(7)
         self.content_layout.addLayout(self.ocr_cards_container)
         self._render_ocr_placeholder("局内出现 3 张海克斯强化卡时，将自动或按 F8 识别并标注「留 / 刷」。")
 
@@ -327,9 +363,14 @@ class OverlayWindow(QWidget):
         scroll.setWidget(content)
         body_layout.addWidget(scroll, 1)
 
-        footer = QLabel("提示：单按 Alt 隐藏/展开窗口 · 游戏视频请设为「无边框」")
-        footer.setStyleSheet("color: #7E7868; font-size: 11px;")
-        body_layout.addWidget(footer)
+        # Footer with resize grip
+        footer_row = QHBoxLayout()
+        footer_row.setContentsMargins(0, 2, 0, 0)
+        footer = QLabel("单按 Alt 隐藏/展开 · 游戏视频请设为「无边框」· 右下角可缩放")
+        footer.setStyleSheet("color: #7E889B; font-size: 11px;")
+        footer_row.addWidget(footer, 1)
+        footer_row.addWidget(QSizeGrip(self))
+        body_layout.addLayout(footer_row)
 
         root.addWidget(body, 1)
 
@@ -504,33 +545,55 @@ class OverlayWindow(QWidget):
             self.special_banner.setVisible(False)
 
         b = decision.build
-        prereq = f"先出前置：{' -> '.join(b.prerequisite_items)}\n" if b.prerequisite_items else ""
-        core = " -> ".join(b.core_items)
-        sit = " / ".join(b.situational_items)
+        esc = html.escape
+        prereq_html = (
+            f"<span style='color:#0AC8B9;font-weight:bold;'>先出前置：</span>"
+            f"{esc(' → '.join(b.prerequisite_items))}<br/>"
+            if b.prerequisite_items
+            else ""
+        )
+        core = esc(" → ".join(b.core_items))
+        sit = esc(" / ".join(b.situational_items))
         self.build_label.setText(
-            f"当前流派：{b.playstyle}（参考胜率 {b.win_rate:.1f}%）\n"
-            f"{prereq}"
-            f"鞋子：{b.boots}   |   符文：{b.runes}\n"
-            f"核心三件：{core}\n"
-            f"备选装备：{sit}"
+            f"<div style='line-height:1.55;color:#EFE6D5;'>"
+            f"<span style='color:#D9B05B;font-weight:bold;'>当前流派：</span>"
+            f"{esc(b.playstyle)} <span style='color:#9BA6B8;'>(参考胜率 {b.win_rate:.1f}%)</span><br/>"
+            f"{prereq_html}"
+            f"<span style='color:#D9B05B;font-weight:bold;'>鞋子：</span>{esc(b.boots)} &nbsp;|&nbsp; "
+            f"<span style='color:#D9B05B;font-weight:bold;'>符文：</span>{esc(b.runes)}<br/>"
+            f"<span style='color:#0AC8B9;font-weight:bold;'>核心三件：</span>{core}<br/>"
+            f"<span style='color:#9BA6B8;'>备选装备：{sit}</span>"
+            f"</div>"
         )
 
-        tags_str = "、".join(b.preferred_augment_tags or guide.preferred_augment_tags) or "通用"
-        top_augs = "、".join(guide.top_augments) or "暂无"
+        tags_str = esc("、".join(b.preferred_augment_tags or guide.preferred_augment_tags) or "通用")
+        top_augs = esc("、".join(guide.top_augments) or "暂无")
         self.aug_pref_label.setText(
-            f"优先海克斯标签：{tags_str}\n"
-            f"天花板强化：{top_augs}"
+            f"<div style='line-height:1.5;color:#EFE6D5;'>"
+            f"<span style='color:#D9B05B;font-weight:bold;'>优先海克斯标签：</span>{tags_str}<br/>"
+            f"<span style='color:#0AC8B9;font-weight:bold;'>天花板强化：</span>{top_augs}"
+            f"</div>"
         )
 
-        tips_str = "\n".join(f"• {t}" for t in guide.tips) if guide.tips else "• 关注团战阵型与雪球开团时机。"
-        self.tips_label.setText(f"对局思路：\n{tips_str}")
+        tips = guide.tips if guide.tips else ["关注团战阵型与雪球开团时机。"]
+        tips_html = "<br/>".join(f"• {esc(t)}" for t in tips)
+        self.tips_label.setText(
+            f"<div style='line-height:1.5;color:#CFD8E6;'>"
+            f"<span style='color:#D9B05B;font-weight:bold;'>对局思路：</span><br/>{tips_html}"
+            f"</div>"
+        )
 
     def _render_ocr_placeholder(self, text: str) -> None:
         self._clear_layout(self.ocr_cards_container)
+        box = QFrame()
+        box.setObjectName("CardFrame")
+        box_layout = QVBoxLayout(box)
+        box_layout.setContentsMargins(10, 10, 10, 10)
         lbl = QLabel(text)
         lbl.setWordWrap(True)
-        lbl.setStyleSheet("color: #A09B8C; padding: 6px;")
-        self.ocr_cards_container.addWidget(lbl)
+        lbl.setStyleSheet("color: #9BA6B8;")
+        box_layout.addWidget(lbl)
+        self.ocr_cards_container.addWidget(box)
 
     def _render_ocr_matches(self, matches: list[AugmentMatch]) -> None:
         self._clear_layout(self.ocr_cards_container)
@@ -543,7 +606,7 @@ class OverlayWindow(QWidget):
 
             if match.augment is None:
                 title = QLabel(f"卡位 {idx + 1}：未匹配（识别文本：{match.raw_text or '空'}）")
-                title.setStyleSheet("color: #A09B8C;")
+                title.setStyleSheet("color: #9BA6B8;")
                 layout.addWidget(title)
             else:
                 aug = match.augment
@@ -558,14 +621,15 @@ class OverlayWindow(QWidget):
                 )
                 title.setWordWrap(True)
                 if match.conflict_note:
-                    title.setStyleSheet("color: #E84057; font-weight: bold;")
+                    title.setStyleSheet("color: #FF6B7B; font-weight: bold;")
                 elif match.is_recommended:
                     title.setStyleSheet("color: #0AC8B9; font-weight: bold;")
                 else:
-                    title.setStyleSheet("color: #C8AA6E; font-weight: bold;")
+                    title.setStyleSheet("color: #D9B05B; font-weight: bold;")
                 header_row.addWidget(title, 1)
 
                 pick_btn = QPushButton("选这张")
+                pick_btn.setFixedWidth(68)
                 pick_btn.clicked.connect(lambda _chk=False, name=aug.name: self._on_pick_augment(name))
                 header_row.addWidget(pick_btn)
                 layout.addLayout(header_row)
@@ -581,6 +645,7 @@ class OverlayWindow(QWidget):
 
                 desc = QLabel("\n".join(notes))
                 desc.setWordWrap(True)
+                desc.setStyleSheet("color: #D8E0EC;")
                 layout.addWidget(desc)
 
             self.ocr_cards_container.addWidget(card)
