@@ -369,7 +369,7 @@ class OverlayWindow(QWidget):
 
         # 4. Hextech 3-choose-1 OCR section (2 clean rows, zero clipping)
         ocr_header_top = QHBoxLayout()
-        ocr_title = QLabel("海克斯 3 选 1 推荐 (F8)")
+        ocr_title = QLabel("海克斯选卡推荐 (F8 · 支持3/4选1)")
         ocr_title.setObjectName("SectionTitle")
         ocr_header_top.addWidget(ocr_title, 1)
 
@@ -388,7 +388,7 @@ class OverlayWindow(QWidget):
         self.ocr_btn.clicked.connect(self.trigger_ocr_scan)
         ocr_btn_row.addWidget(self.ocr_btn, 1)
 
-        test_btn = QPushButton("模拟 3 选 1")
+        test_btn = QPushButton("模拟选卡")
         test_btn.clicked.connect(self._on_manual_ocr_test)
         ocr_btn_row.addWidget(test_btn, 1)
 
@@ -400,7 +400,7 @@ class OverlayWindow(QWidget):
         self.ocr_cards_container = QVBoxLayout()
         self.ocr_cards_container.setSpacing(7)
         self.content_layout.addLayout(self.ocr_cards_container)
-        self._render_ocr_placeholder("局内出现 3 张海克斯强化卡时，将自动或按 F8 识别并标注「留 / 刷」。")
+        self._render_ocr_placeholder("局内出现 3 张或 4 张海克斯强化卡时，将自动或按 F8 识别并标注「留 / 刷」。")
 
         self.content_layout.addStretch(1)
         scroll.setWidget(content)
@@ -499,7 +499,7 @@ class OverlayWindow(QWidget):
         self._manual_playstyle = None
         self._locked_override = None
         self._last_raw_matches.clear()
-        self._rerolled_flags = [False, False, False]
+        self._rerolled_flags = [False] * max(3, len(self._last_raw_matches))
         self.round_combo.setCurrentIndex(0)
         self._refresh_playstyle_combo()
         self._recompute_and_render()
@@ -521,7 +521,7 @@ class OverlayWindow(QWidget):
             self._manual_playstyle = None
             self._locked_override = None
             self._last_raw_matches.clear()
-            self._rerolled_flags = [False, False, False]
+            self._rerolled_flags = [False] * max(3, len(self._last_raw_matches))
             self.round_combo.blockSignals(True)
             self.round_combo.setCurrentIndex(0)
             self.round_combo.blockSignals(False)
@@ -756,7 +756,7 @@ class OverlayWindow(QWidget):
             self.round_combo.blockSignals(True)
             self.round_combo.setCurrentIndex(self._round_index - 1)
             self.round_combo.blockSignals(False)
-        self._rerolled_flags = [False, False, False]
+        self._rerolled_flags = [False] * max(3, len(self._last_raw_matches))
         self._recompute_and_render()
 
     def trigger_ocr_scan(self) -> None:
@@ -778,12 +778,12 @@ class OverlayWindow(QWidget):
         self.ocr_btn.setEnabled(True)
         self.ocr_btn.setText("立即识别")
         self._last_raw_matches = matches
-        self._rerolled_flags = [False, False, False]
+        self._rerolled_flags = [False] * len(matches)
         self._recompute_and_render()
 
     def _on_auto_ocr_matches(self, matches: list[AugmentMatch]) -> None:
         self._last_raw_matches = matches
-        self._rerolled_flags = [False, False, False]
+        self._rerolled_flags = [False] * len(matches)
         self._recompute_and_render()
 
     def _on_ocr_failed(self, err: str) -> None:
@@ -794,17 +794,21 @@ class OverlayWindow(QWidget):
     def _on_manual_ocr_test(self) -> None:
         text, ok = QInputDialog.getText(
             self,
-            "模拟海克斯 3 选 1",
-            "输入 3 个海克斯名称（用逗号分隔）：",
-            text="尤里卡, 递归, 钢化你心",
+            "模拟海克斯选卡（支持3/4选1）",
+            "输入 3 或 4 个海克斯名称（用逗号分隔）：",
+            text="尤里卡, 无限循环往复, 扳机炼狱, 大法师",
         )
         if not ok or not text.strip():
             return
         parts = [p.strip() for p in text.replace("，", ",").split(",") if p.strip()]
-        while len(parts) < 3:
-            parts.append("")
-        self._last_raw_matches = match_three_cards(parts[:3], self.repo.augments)
-        self._rerolled_flags = [False, False, False]
+        if len(parts) >= 4:
+            target_cards = parts[:4]
+        else:
+            while len(parts) < 3:
+                parts.append("")
+            target_cards = parts[:3]
+        self._last_raw_matches = match_three_cards(target_cards, self.repo.augments)
+        self._rerolled_flags = [False] * len(self._last_raw_matches)
         self._recompute_and_render()
 
     def _on_stat_anvil_test(self) -> None:

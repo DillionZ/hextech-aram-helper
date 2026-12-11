@@ -122,6 +122,26 @@ class TestRecommender(unittest.TestCase):
         self.assertEqual(rec.name, "攻击力")
         self.assertIn("物理转魔法", rec.reason)
 
+    def test_four_card_augment_recommendation(self) -> None:
+        guide = self.repo.get_guide("Lux")
+        decision = infer_playstyle(guide, [], [])
+        matches = match_three_cards(
+            ["尤里卡", "无限循环往复", "扳机炼狱", "大法师"],
+            self.repo.augments,
+        )
+        ranked = recommend_three_cards(
+            matches,
+            guide=guide,
+            active_playstyle=decision,
+            chosen_augments=[],
+            round_index=1,
+            all_augments=self.repo.augments,
+            synergies=self.synergies,
+        )
+        self.assertEqual(len(ranked), 4)
+        self.assertTrue(all(m.augment is not None for m in ranked))
+        self.assertEqual(sum(1 for m in ranked if m.is_recommended), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -34,17 +34,47 @@ def _is_candidate_title(item: OcrItem) -> bool:
 
 def extract_card_titles(items: Sequence[OcrItem], band_width: float) -> list[str]:
     """
-    Partition OCR items across 3 horizontal columns and pick the top-most
-    card title in each column.
+    Partition OCR candidate titles into horizontal card clusters and pick the
+    top-most title in each card.
+
+    Supports both 3-card (3选1) and 4-card (4选1) Hextech layouts automatically,
+    while preserving 3-slot positional alignment when <=2 cards are detected.
     """
     if band_width <= 0:
         return ["", "", ""]
 
+    candidates = [item for item in items if _is_candidate_title(item)]
+    if not candidates:
+        return ["", "", ""]
+
+    candidates.sort(key=lambda x: x.cx)
+    cluster_gap = band_width * 0.08
+    clusters: list[list[OcrItem]] = [[candidates[0]]]
+    for item in candidates[1:]:
+        if item.cx - clusters[-1][-1].cx > cluster_gap:
+            clusters.append([item])
+        else:
+            clusters[-1].append(item)
+
+    if len(clusters) >= 3:
+        cluster_info: list[tuple[OcrItem, float]] = []
+        for col in clusters:
+            top_item = min(col, key=lambda x: x.cy)
+            mean_cx = sum(x.cx for x in col) / len(col)
+            cluster_info.append((top_item, mean_cx))
+
+        if len(cluster_info) > 4:
+            ys = sorted(info[0].cy for info in cluster_info)
+            median_cy = ys[len(ys) // 2]
+            cluster_info.sort(key=lambda info: (abs(info[0].cy - median_cy), -info[0].score))
+            cluster_info = cluster_info[:4]
+            cluster_info.sort(key=lambda info: info[1])
+
+        return [info[0].text.strip() for info in cluster_info]
+
     col_width = band_width / 3.0
     columns: list[list[OcrItem]] = [[], [], []]
-    for item in items:
-        if not _is_candidate_title(item):
-            continue
+    for item in candidates:
         col_idx = int(item.cx // col_width)
         col_idx = max(0, min(2, col_idx))
         columns[col_idx].append(item)

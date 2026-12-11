@@ -12,8 +12,11 @@ def default_data_dir() -> Path:
 
 
 def default_scan_band() -> list[float]:
-    """Normalized [x, y, w, h] band covering all 3 Hextech augment cards."""
-    return [0.12, 0.30, 0.76, 0.40]
+    """Normalized [x, y, w, h] band covering both 3-card and 4-card Hextech augment layouts."""
+    return [0.10, 0.30, 0.80, 0.40]
+
+
+_LEGACY_SCAN_BAND = [0.12, 0.30, 0.76, 0.40]
 
 
 def default_card_regions() -> list[list[float]]:
@@ -67,7 +70,7 @@ class AppConfig:
             regions = defaults.ocr_card_regions
 
         band = raw.get("ocr_scan_band", defaults.ocr_scan_band)
-        if not _valid_band(band):
+        if not _valid_band(band) or band == _LEGACY_SCAN_BAND:
             band = defaults.ocr_scan_band
 
         return cls(
