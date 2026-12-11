@@ -27,22 +27,24 @@ def _similarity(query_norm: str, target_norm: str) -> float:
         return 0.0
     if query_norm == target_norm:
         return 1.0
-    if target_norm in query_norm:
+    if target_norm in query_norm and len(query_norm) <= len(target_norm) + 2:
         return 0.94
     if query_norm in target_norm and len(query_norm) >= 2:
         return 0.88
     seq_ratio = SequenceMatcher(None, query_norm, target_norm).ratio()
-    overlap = len(set(query_norm) & set(target_norm)) / max(1, len(set(target_norm)))
-    return max(seq_ratio, overlap * 0.85)
+    if len(query_norm) <= len(target_norm) + 2:
+        overlap = len(set(query_norm) & set(target_norm)) / max(1, len(set(target_norm)))
+        return max(seq_ratio, overlap * 0.85)
+    return seq_ratio
 
 
 def match_augment_name(
     raw_lines: Sequence[str] | str,
     augments: Sequence[Augment],
     preferred_tags: Sequence[str] | None = None,
-    min_confidence: float = 0.45,
+    min_confidence: float = 0.72,
 ) -> AugmentMatch:
-    """Match OCR text lines from one card against known Hextech augments."""
+    """Match an OCR-recognized card title against known Hextech augments."""
     if isinstance(raw_lines, str):
         lines = [line.strip() for line in raw_lines.splitlines() if line.strip()]
     else:
@@ -55,13 +57,7 @@ def match_augment_name(
     best_aug: Augment | None = None
     best_conf = 0.0
 
-    # Check both individual lines (often the title line is cleanest) and joined text
-    candidates = list(lines)
-    if len(lines) > 1:
-        candidates.append("".join(lines[:2]))
-        candidates.append("".join(lines))
-
-    for cand in candidates:
+    for cand in lines:
         cand_norm = normalize_cn_text(cand)
         if len(cand_norm) < 2:
             continue

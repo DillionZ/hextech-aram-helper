@@ -34,6 +34,17 @@ class ScreenCapturer:
                 return Image.fromarray(frame)
         return ImageGrab.grab().convert("RGB")
 
+    def capture_band(self, band: Sequence[float]) -> Image.Image:
+        """Capture full screen once and crop to normalized [x, y, w, h] band."""
+        full = self.grab_full_screen()
+        width, height = full.size
+        rx, ry, rw, rh = [float(v) for v in band]
+        left = max(0, int(rx * width))
+        top = max(0, int(ry * height))
+        right = min(width, max(left + 1, int((rx + rw) * width)))
+        bottom = min(height, max(top + 1, int((ry + rh) * height)))
+        return full.crop((left, top, right, bottom))
+
     def capture_card_regions(self, normalized_regions: Sequence[Sequence[float]]) -> list[Image.Image]:
         """Capture full screen once and crop each normalized [x, y, w, h] card region."""
         full = self.grab_full_screen()

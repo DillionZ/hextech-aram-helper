@@ -36,6 +36,7 @@ exe = EXE(
     exclude_binaries=True,
     name="HextechAramHelper",
     icon=str(ROOT / "assets" / "app.ico"),
+    uac_admin=True,
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,

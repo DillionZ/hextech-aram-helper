@@ -89,6 +89,12 @@ class GlobalHotkeyListener:
             self._thread.join(timeout=1.5)
 
     def _run_win32_loop(self) -> None:  # pragma: no cover - Windows-only polling loop
+        try:
+            is_admin = bool(ctypes.windll.shell32.IsUserAnAdmin())
+        except Exception:
+            is_admin = False
+        logger.info("Win32Hotkey listener started (admin=%s).", is_admin)
+
         user32 = ctypes.windll.user32
         get_async_key_state = user32.GetAsyncKeyState
         get_async_key_state.argtypes = [ctypes.c_int]
@@ -114,12 +120,14 @@ class GlobalHotkeyListener:
                             break
                 elif not alt_down and prev_alt_down:
                     if self._alt_sm.handle_event(VK_LMENU, False):
+                        logger.info("Hotkey triggered: single-tap Alt")
                         self._safe_invoke(self._on_toggle_overlay)
 
                 prev_alt_down = alt_down
 
                 f8_down = bool(get_async_key_state(VK_F8) & 0x8000)
                 if f8_down and not prev_f8_down:
+                    logger.info("Hotkey triggered: F8")
                     self._safe_invoke(self._on_trigger_ocr)
                 prev_f8_down = f8_down
             except Exception as exc:

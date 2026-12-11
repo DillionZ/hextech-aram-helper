@@ -67,7 +67,7 @@ def main() -> int:
 
     auto_monitor = AutoOcrMonitor(
         engine=window.ocr_engine,
-        get_regions=lambda: config.ocr_card_regions,
+        get_scan_band=lambda: config.ocr_scan_band,
         get_augments=lambda: repo.augments,
         on_detected=lambda matches: window.auto_ocr_signal.emit(matches),
         interval_sec=config.auto_ocr_interval_sec,

@@ -11,7 +11,7 @@ class TestAugmentMatcher(unittest.TestCase):
         self.repo = DataRepository()
 
     def test_exact_and_fuzzy_match(self) -> None:
-        res = match_augment_name(["尤 里 卡", "获得大量技能急速"], self.repo.augments, preferred_tags=["法师"])
+        res = match_augment_name(["尤 里 卡"], self.repo.augments, preferred_tags=["法师"])
         self.assertIsNotNone(res.augment)
         assert res.augment is not None
         self.assertEqual(res.augment.name, "尤里卡")
@@ -28,9 +28,17 @@ class TestAugmentMatcher(unittest.TestCase):
         self.assertTrue(matches[1].is_recommended)
         self.assertFalse(matches[2].is_recommended)
 
-    def test_unmatched_text_returns_none_augment(self) -> None:
-        res = match_augment_name(["完全无关的乱码xyz123"], self.repo.augments)
+    def test_long_description_does_not_falsely_match(self) -> None:
+        res = match_augment_name(
+            ["在你用技能命中敌人时会从你的位置生成一道回力镖造成法术伤害。"],
+            self.repo.augments,
+        )
         self.assertIsNone(res.augment)
+
+    def test_uncollected_title_preserves_raw_text(self) -> None:
+        res = match_augment_name(["缩小引擎"], self.repo.augments)
+        self.assertIsNone(res.augment)
+        self.assertEqual(res.raw_text, "缩小引擎")
 
 
 if __name__ == "__main__":

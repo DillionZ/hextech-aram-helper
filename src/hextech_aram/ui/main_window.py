@@ -1,7 +1,10 @@
 from __future__ import annotations
 
+import ctypes
 import html
 import logging
+import sys
+from pathlib import Path
 from typing import Sequence
 
 from PySide6.QtCore import QPoint, Qt, QThread, Signal
@@ -22,7 +25,7 @@ from PySide6.QtWidgets import (
 )
 
 from hextech_aram import __version__
-from hextech_aram.config import AppConfig
+from hextech_aram.config import AppConfig, default_data_dir
 from hextech_aram.data.repository import DataRepository
 from hextech_aram.data.sync import sync_official_data
 from hextech_aram.engine.build_advisor import (
@@ -62,19 +65,22 @@ class _OcrWorker(QThread):
     def __init__(
         self,
         engine: AugmentOcrEngine,
-        regions: Sequence[Sequence[float]],
+        scan_band: Sequence[float],
         repo: DataRepository,
+        debug_dir: Path | None = None,
     ) -> None:
         super().__init__()
         self._engine = engine
-        self._regions = regions
+        self._scan_band = scan_band
         self._repo = repo
+        self._debug_dir = debug_dir
 
     def run(self) -> None:
         try:
             matches = self._engine.scan_screen_cards(
-                self._regions,
+                self._scan_band,
                 self._repo.augments,
+                debug_dir=self._debug_dir,
             )
             self.finished_matches.emit(matches)
         except Exception as exc:
@@ -110,10 +116,12 @@ class OverlayWindow(QWidget):
         self._sync_worker: _SyncWorker | None = None
         self._ocr_worker: _OcrWorker | None = None
         self._on_auto_ocr_toggled = None
+        self._capture_excluded = False
 
         self.setObjectName("OverlayRoot")
         self.setWindowTitle(f"海克斯助手 v{__version__}")
         self.setMinimumSize(440, 560)
+        self.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating, True)
         self.setWindowFlags(
             Qt.WindowType.FramelessWindowHint
             | Qt.WindowType.WindowStaysOnTopHint
@@ -606,7 +614,12 @@ class OverlayWindow(QWidget):
             layout.setSpacing(4)
 
             if match.augment is None:
-                title = QLabel(f"卡位 {idx + 1}：未匹配（识别文本：{match.raw_text or '空'}）")
+                if match.raw_text:
+                    msg = f"卡位 {idx + 1}：「{match.raw_text}」暂未收录（无评分数据）"
+                else:
+                    msg = f"卡位 {idx + 1}：未检测到卡片标题"
+                title = QLabel(msg)
+                title.setWordWrap(True)
                 title.setStyleSheet("color: #9BA6B8;")
                 layout.addWidget(title)
             else:
@@ -669,8 +682,9 @@ class OverlayWindow(QWidget):
         self.ocr_btn.setText("识别中...")
         self._ocr_worker = _OcrWorker(
             self.ocr_engine,
-            self.config.ocr_card_regions,
+            self.config.ocr_scan_band,
             self.repo,
+            debug_dir=default_data_dir() / "debug",
         )
         self._ocr_worker.finished_matches.connect(self._on_ocr_done)
         self._ocr_worker.failed.connect(self._on_ocr_failed)
@@ -752,13 +766,44 @@ class OverlayWindow(QWidget):
         self.sync_btn.setText("同步版本数据")
         self.status_badge.setText(f"同步失败: {err}")
 
+    def showEvent(self, event) -> None:  # type: ignore[override]
+        super().showEvent(event)
+        if sys.platform == "win32" and not self._capture_excluded:
+            self._capture_excluded = True
+            try:
+                user32 = ctypes.windll.user32
+                user32.SetWindowDisplayAffinity.argtypes = [ctypes.c_void_p, ctypes.c_uint]
+                user32.SetWindowDisplayAffinity.restype = ctypes.c_bool
+                ok = user32.SetWindowDisplayAffinity(int(self.winId()), 0x11)
+                if not ok:
+                    logger.warning("SetWindowDisplayAffinity(WDA_EXCLUDEFROMCAPTURE) returned False.")
+            except Exception as exc:
+                logger.warning("SetWindowDisplayAffinity failed: %s", exc)
+
     def toggle_visibility(self) -> None:
         if self.isVisible():
             self.hide()
         else:
+            self.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating, True)
             self.show()
             self.raise_()
-            self.activateWindow()
+            if sys.platform == "win32":
+                try:
+                    user32 = ctypes.windll.user32
+                    user32.SetWindowPos.argtypes = [
+                        ctypes.c_void_p,
+                        ctypes.c_void_p,
+                        ctypes.c_int,
+                        ctypes.c_int,
+                        ctypes.c_int,
+                        ctypes.c_int,
+                        ctypes.c_uint,
+                    ]
+                    user32.SetWindowPos.restype = ctypes.c_bool
+                    # HWND_TOPMOST=-1, SWP_NOMOVE|SWP_NOSIZE|SWP_NOACTIVATE=0x0013
+                    user32.SetWindowPos(int(self.winId()), -1, 0, 0, 0, 0, 0x0013)
+                except Exception as exc:
+                    logger.debug("SetWindowPos failed: %s", exc)
 
     def save_geometry_to_config(self) -> None:
         geo = self.geometry()

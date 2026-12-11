@@ -13,21 +13,21 @@ logger = logging.getLogger(__name__)
 
 class AutoOcrMonitor:
     """
-    Background monitor that periodically scans the 3 augment card regions while
-    a match is InProgress and emits matches only when at least 2 valid augments
-    are detected and differ from the previous detection.
+    Background monitor that periodically scans the 3-card screen band while
+    a match is InProgress and emits matches when at least 2 card titles are
+    detected and differ from the previous detection.
     """
 
     def __init__(
         self,
         engine: AugmentOcrEngine,
-        get_regions: Callable[[], Sequence[Sequence[float]]],
+        get_scan_band: Callable[[], Sequence[float]],
         get_augments: Callable[[], Sequence[Augment]],
         on_detected: Callable[[list[AugmentMatch]], None],
         interval_sec: float = 1.5,
     ) -> None:
         self._engine = engine
-        self._get_regions = get_regions
+        self._get_scan_band = get_scan_band
         self._get_augments = get_augments
         self._on_detected = on_detected
         self._interval_sec = max(0.8, float(interval_sec))
@@ -64,16 +64,16 @@ class AutoOcrMonitor:
             if self._enabled and self._in_progress:
                 try:
                     matches = self._engine.scan_screen_cards(
-                        self._get_regions(),
+                        self._get_scan_band(),
                         self._get_augments(),
                     )
-                    valid_names = tuple(m.augment.name if m.augment else "" for m in matches)
-                    recognized_count = sum(1 for n in valid_names if n)
+                    title_sig = tuple(m.raw_text.strip() for m in matches)
+                    recognized_count = sum(1 for t in title_sig if t)
                     now = time.monotonic()
                     if recognized_count >= 2 and (
-                        valid_names != self._last_signature or (now - self._last_emit_ts) > 12.0
+                        title_sig != self._last_signature or (now - self._last_emit_ts) > 12.0
                     ):
-                        self._last_signature = valid_names
+                        self._last_signature = title_sig
                         self._last_emit_ts = now
                         self._on_detected(matches)
                 except Exception as exc:
