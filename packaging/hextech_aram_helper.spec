@@ -1,6 +1,7 @@
 # -*- mode: python ; coding: utf-8 -*-
 
 from pathlib import Path
+from PyInstaller.utils.hooks import collect_data_files, collect_submodules
 
 ROOT = Path(SPECPATH).parent
 
@@ -12,9 +13,11 @@ a = Analysis(
         (str(ROOT / "src" / "hextech_aram" / "data" / "*.json"), "hextech_aram/data"),
         (str(ROOT / "assets" / "app.ico"), "assets"),
         (str(ROOT / "assets" / "app.png"), "assets"),
+        *collect_data_files("rapidocr_onnxruntime"),
     ],
     hiddenimports=[
         "rapidocr_onnxruntime",
+        *collect_submodules("rapidocr_onnxruntime"),
         "dxcam",
         "comtypes",
     ],

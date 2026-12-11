@@ -32,6 +32,19 @@ jobs:
       - name: Build Windows executable
         run: pyinstaller --noconfirm --clean packaging/hextech_aram_helper.spec
 
+      - name: Verify RapidOCR bundled data and models
+        shell: pwsh
+        run: |
+          $cfg = "dist/HextechAramHelper/_internal/rapidocr_onnxruntime/config.yaml"
+          if (-not (Test-Path $cfg)) {
+            throw "Missing bundled RapidOCR config.yaml at $cfg"
+          }
+          $onnx = Get-ChildItem -Path "dist/HextechAramHelper/_internal/rapidocr_onnxruntime" -Recurse -Filter "*.onnx"
+          if ($onnx.Count -eq 0) {
+            throw "Missing bundled RapidOCR .onnx model files"
+          }
+          Write-Host "Verified RapidOCR config.yaml and $($onnx.Count) ONNX model files."
+
       - name: Package portable ZIP and Inno Setup installer
         shell: pwsh
         run: |

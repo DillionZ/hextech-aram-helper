@@ -259,7 +259,7 @@ class OverlayWindow(QWidget):
         ctx_row1.addWidget(self.playstyle_badge, 1)
 
         self.round_combo = QComboBox()
-        self.round_combo.setFixedWidth(78)
+        self.round_combo.setFixedWidth(92)
         for r in range(1, 5):
             self.round_combo.addItem(f"第 {r} 轮", r)
         self.round_combo.currentIndexChanged.connect(self._on_round_changed)
@@ -332,6 +332,7 @@ class OverlayWindow(QWidget):
         ocr_header_top.addWidget(ocr_title, 1)
 
         self.auto_ocr_chk = QCheckBox("自动识别")
+        self.auto_ocr_chk.setMinimumWidth(84)
         self.auto_ocr_chk.setChecked(self.config.auto_ocr_enabled)
         self.auto_ocr_chk.toggled.connect(self._on_auto_ocr_checked)
         ocr_header_top.addWidget(self.auto_ocr_chk)

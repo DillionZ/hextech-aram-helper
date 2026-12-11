@@ -12,12 +12,19 @@ def default_data_dir() -> Path:
 
 
 def default_card_regions() -> list[list[float]]:
-    """Normalized [x, y, w, h] screen ratios for the 3 Hextech augment cards."""
+    """Normalized [x, y, w, h] screen ratios calibrated for the 3 Hextech augment cards (16:9)."""
     return [
-        [0.19, 0.28, 0.19, 0.40],
-        [0.405, 0.28, 0.19, 0.40],
-        [0.62, 0.28, 0.19, 0.40],
+        [0.165, 0.415, 0.155, 0.140],
+        [0.377, 0.415, 0.155, 0.140],
+        [0.589, 0.415, 0.155, 0.140],
     ]
+
+
+_LEGACY_CARD_REGIONS = [
+    [0.19, 0.28, 0.19, 0.40],
+    [0.405, 0.28, 0.19, 0.40],
+    [0.62, 0.28, 0.19, 0.40],
+]
 
 
 @dataclass
@@ -50,7 +57,7 @@ class AppConfig:
 
         defaults = cls()
         regions = raw.get("ocr_card_regions", defaults.ocr_card_regions)
-        if not _valid_regions(regions):
+        if not _valid_regions(regions) or regions == _LEGACY_CARD_REGIONS:
             regions = defaults.ocr_card_regions
 
         return cls(
