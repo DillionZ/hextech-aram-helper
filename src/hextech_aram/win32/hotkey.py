@@ -53,9 +53,10 @@ class SingleTapKeyStateMachine:
 
 class GlobalHotkeyListener:
     """
-    Windows low-level keyboard hook (WH_KEYBOARD_LL) listening for:
+    Non-intrusive Windows hotkey listener using read-only GetAsyncKeyState polling:
       - Single-tap Alt -> toggle overlay visibility
       - F8 -> trigger Hextech augment OCR scan
+    Never installs WH_KEYBOARD_LL hooks, so it can never block or drop keyboard input.
     On non-Windows platforms, runs as a safe no-op.
     """
 
@@ -66,10 +67,8 @@ class GlobalHotkeyListener:
     ) -> None:
         self._on_toggle_overlay = on_toggle_overlay
         self._on_trigger_ocr = on_trigger_ocr
+        self._stop_event = threading.Event()
         self._thread: threading.Thread | None = None
-        self._thread_id: int | None = None
-        self._hook_handle = None
-        self._hook_proc = None
         self._alt_sm = SingleTapKeyStateMachine()
 
     def start(self) -> None:
@@ -78,78 +77,55 @@ class GlobalHotkeyListener:
             return
         if self._thread and self._thread.is_alive():
             return
+        self._stop_event.clear()
         self._thread = threading.Thread(target=self._run_win32_loop, name="Win32Hotkey", daemon=True)
         self._thread.start()
 
     def stop(self) -> None:
         if sys.platform != "win32":
             return
-        if self._thread_id is not None:
-            try:
-                user32 = ctypes.windll.user32
-                user32.PostThreadMessageW(self._thread_id, 0x0012, 0, 0)  # WM_QUIT
-            except Exception:
-                pass
+        self._stop_event.set()
         if self._thread:
             self._thread.join(timeout=1.5)
 
-    def _run_win32_loop(self) -> None:  # pragma: no cover - Windows-only Win32 hook
-        from ctypes import wintypes
-
-        WH_KEYBOARD_LL = 13
-        WM_KEYDOWN = 0x0100
-        WM_KEYUP = 0x0101
-        WM_SYSKEYDOWN = 0x0104
-        WM_SYSKEYUP = 0x0105
-
-        class KBDLLHOOKSTRUCT(ctypes.Structure):
-            _fields_ = [
-                ("vkCode", wintypes.DWORD),
-                ("scanCode", wintypes.DWORD),
-                ("flags", wintypes.DWORD),
-                ("time", wintypes.DWORD),
-                ("dwExtraInfo", ctypes.c_size_t),
-            ]
-
+    def _run_win32_loop(self) -> None:  # pragma: no cover - Windows-only polling loop
         user32 = ctypes.windll.user32
-        kernel32 = ctypes.windll.kernel32
-        self._thread_id = kernel32.GetCurrentThreadId()
+        get_async_key_state = user32.GetAsyncKeyState
+        get_async_key_state.argtypes = [ctypes.c_int]
+        get_async_key_state.restype = ctypes.c_short
 
-        HOOKPROC = ctypes.WINFUNCTYPE(
-            ctypes.c_ssize_t,
-            ctypes.c_int,
-            wintypes.WPARAM,
-            wintypes.LPARAM,
-        )
+        prev_alt_down = False
+        prev_f8_down = False
+        other_vks = [vk for vk in range(0x08, 0xFF) if vk not in ALT_VKS]
 
-        def callback(n_code: int, w_param: int, l_param: int) -> int:
-            if n_code >= 0 and l_param:
-                kb = ctypes.cast(l_param, ctypes.POINTER(KBDLLHOOKSTRUCT)).contents
-                vk = int(kb.vkCode)
-                is_down = w_param in (WM_KEYDOWN, WM_SYSKEYDOWN)
-                is_up = w_param in (WM_KEYUP, WM_SYSKEYUP)
-                if is_down or is_up:
-                    if self._alt_sm.handle_event(vk, is_down):
+        while not self._stop_event.is_set():
+            try:
+                alt_down = bool(get_async_key_state(VK_LMENU) & 0x8000) or bool(
+                    get_async_key_state(VK_RMENU) & 0x8000
+                )
+
+                if alt_down and not prev_alt_down:
+                    self._alt_sm.handle_event(VK_LMENU, True)
+                elif alt_down:
+                    # While Alt is held, check if any other key is pressed -> combo
+                    for vk in other_vks:
+                        if get_async_key_state(vk) & 0x8000:
+                            self._alt_sm.handle_event(vk, True)
+                            break
+                elif not alt_down and prev_alt_down:
+                    if self._alt_sm.handle_event(VK_LMENU, False):
                         self._safe_invoke(self._on_toggle_overlay)
-                    elif vk == VK_F8 and is_down:
-                        self._safe_invoke(self._on_trigger_ocr)
-            return user32.CallNextHookEx(self._hook_handle, n_code, w_param, l_param)
 
-        self._hook_proc = HOOKPROC(callback)
-        self._hook_handle = user32.SetWindowsHookExW(WH_KEYBOARD_LL, self._hook_proc, 0, 0)
-        if not self._hook_handle:
-            logger.warning("Failed to register WH_KEYBOARD_LL hook (try running as Administrator).")
-            return
+                prev_alt_down = alt_down
 
-        msg = wintypes.MSG()
-        try:
-            while user32.GetMessageW(ctypes.byref(msg), 0, 0, 0) > 0:
-                user32.TranslateMessage(ctypes.byref(msg))
-                user32.DispatchMessageW(ctypes.byref(msg))
-        finally:
-            if self._hook_handle:
-                user32.UnhookWindowsHookEx(self._hook_handle)
-                self._hook_handle = None
+                f8_down = bool(get_async_key_state(VK_F8) & 0x8000)
+                if f8_down and not prev_f8_down:
+                    self._safe_invoke(self._on_trigger_ocr)
+                prev_f8_down = f8_down
+            except Exception as exc:
+                logger.debug("Hotkey polling iteration failed: %s", exc)
+
+            self._stop_event.wait(0.02)
 
     @staticmethod
     def _safe_invoke(fn: Callable[[], None]) -> None:

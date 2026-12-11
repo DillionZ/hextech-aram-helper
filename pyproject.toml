@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hextech-aram-helper"
-version = "0.3.0"
+version = "0.3.1"
 description = "非商业个人自用 Windows 海克斯大乱斗悬浮窗助手"
 readme = "README.md"
 requires-python = ">=3.9"
