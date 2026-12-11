@@ -1,0 +1,650 @@
+{
+  "default_templates": {
+    "Mage": {
+      "playstyle": "远程消耗 / 法师爆发流",
+      "win_rate": 51.0,
+      "core_items": ["卢登的伙伴", "灭世者的死亡之帽", "虚空之杖"],
+      "situational_items": ["兰德里的折磨", "中娅沙漏", "莫雷洛秘典"],
+      "boots": "法师之靴",
+      "runes": "黑暗收割 / 奥术彗星",
+      "preferred_augment_tags": ["法师", "技能急速", "消耗", "暴击"],
+      "top_augments": ["尤里卡", "珠光护手", "魔法飞弹", "超凡邪恶"],
+      "tips": ["优先保证蓝量与技能急速，避免被敌方强开阵型直接贴脸。", "对面多前排时第二件可转兰德里折磨 + 虚空之杖。"]
+    },
+    "Marksman": {
+      "playstyle": "持续普攻输出 / 走A拉扯流",
+      "win_rate": 50.5,
+      "core_items": ["海妖杀手", "无尽之刃", "多米尼克领主的致意"],
+      "situational_items": ["疾射火炮", "饮血剑", "守护天使"],
+      "boots": "狂战士胫甲",
+      "runes": "致命节奏 / 迅捷步法",
+      "preferred_augment_tags": ["射手", "攻速", "攻击距离", "特效"],
+      "top_augments": ["踢踏舞", "双刀流", "射程扩展", "灵巧"],
+      "tips": ["大乱斗地图狭窄，射程和移速强化比纯面板攻击力更保命。", "刺客多时尽早补饮血剑或水银弯刀。"]
+    },
+    "Tank": {
+      "playstyle": "开团承伤 / 控场前排流",
+      "win_rate": 52.0,
+      "core_items": ["心之钢", "无终恨意", "狂徒铠甲"],
+      "situational_items": ["荆棘之甲", "自然之力", "兰顿之兆"],
+      "boots": "铁板靴 / 水银之靴",
+      "runes": "余震 / 不灭之握",
+      "preferred_augment_tags": ["坦克", "生命值", "控制", "装备急速"],
+      "top_augments": ["歌利亚巨人", "钢化你心", "顶尖发明家", "巨像的勇气"],
+      "tips": ["利用雪球（标记）找角度先手开团，注意队友能否跟上。", "拿到顶尖发明家时，心之钢和无终恨意收益极高。"]
+    },
+    "Fighter": {
+      "playstyle": "冲阵战士 / 持续作战流",
+      "win_rate": 50.2,
+      "core_items": ["焚天", "斯特拉克的挑战护手", "死亡之舞"],
+      "situational_items": ["黑色切割者", "玛莫提乌斯之噬", "振奋盔甲"],
+      "boots": "水银之靴 / 铁板靴",
+      "runes": "征服者",
+      "preferred_augment_tags": ["战士", "技能急速", "普攻", "生命值"],
+      "top_augments": ["秘术冲拳", "歌利亚巨人", "量子计算", "闪耀"],
+      "tips": ["不要第一个孤军深入吃满集火，等第一波控制交出后再进场。", "有回复能力的战士优先保住血手和焚天的触发节奏。"]
+    },
+    "Assassin": {
+      "playstyle": "雪球切后 / 爆发收割流",
+      "win_rate": 48.8,
+      "core_items": ["幽梦之灵", "亵渎九头蛇", "赛瑞尔达的怨恨"],
+      "situational_items": ["夜之锋刃", "收集者", "公理圆弧"],
+      "boots": "明朗之靴",
+      "runes": "电刑 / 黑暗收割",
+      "preferred_augment_tags": ["刺客", "收割", "位移", "技能急速"],
+      "top_augments": ["大地苏醒", "处刑者", "珠光护手", "面包与黄油"],
+      "tips": ["盯紧敌方无位移双 C 的闪现冷却，用雪球二段突进收割。", "打完一套优先拉出或利用强化刷新技能再进场。"]
+    },
+    "Support": {
+      "playstyle": "团队增益 / 保护拉扯流",
+      "win_rate": 52.4,
+      "core_items": ["月石再生器", "炽热香炉", "救赎"],
+      "situational_items": ["流水法杖", "米凯尔的祝福", "舒瑞亚的战歌"],
+      "boots": "明朗之靴",
+      "runes": "召唤：艾黎",
+      "preferred_augment_tags": ["辅助", "治疗", "护盾", "技能急速"],
+      "top_augments": ["圣火", "急救箱", "尤里卡", "顶尖发明家"],
+      "tips": ["大乱斗治疗队友有减半机制，优先做护盾与功能性装备保护大哥。", "拿到圣火后频繁套盾也能打出很高持续伤害。"]
+    }
+  },
+  "champions": {
+    "Kaisa": {
+      "key": "145",
+      "name": "虚空之女",
+      "win_rate": 50.4,
+      "summoner_spells": ["闪现", "幽灵疾步"],
+      "role_tags": ["Marksman", "Mage"],
+      "builds": [
+        {
+          "playstyle": "法术Poke流",
+          "win_rate": 51.5,
+          "core_items": ["魔宗", "卢登的伙伴", "影焰"],
+          "situational_items": ["灭世者的死亡之帽", "视界专注", "中娅沙漏"],
+          "signature_items": ["卢登的伙伴", "影焰", "视界专注"],
+          "boots": "法师之靴",
+          "runes": "黑暗收割",
+          "preferred_augment_tags": ["法师", "技能急速", "消耗"]
+        },
+        {
+          "playstyle": "攻速特效流",
+          "win_rate": 49.6,
+          "core_items": ["斯塔缇克电刃", "鬼索的狂暴之刃", "界弓"],
+          "situational_items": ["纳什之牙", "破败王者之刃", "中娅沙漏"],
+          "signature_items": ["鬼索的狂暴之刃", "斯塔缇克电刃", "界弓"],
+          "boots": "狂战士胫甲",
+          "runes": "致命节奏",
+          "preferred_augment_tags": ["射手", "攻速", "特效"]
+        }
+      ],
+      "preferred_augment_tags": ["法师", "技能急速", "消耗"],
+      "top_augments": ["尤里卡", "双刀流", "物理转魔法", "魔法飞弹"],
+      "tips": ["开局暂定法术Poke流，若买出鬼索的狂暴之刃则自动切换为攻速特效流。", "拿到「物理转魔法」建议转魔宗 + 大帽 + 影焰。"]
+    },
+    "MissFortune": {
+      "key": "21",
+      "name": "赏金猎人",
+      "win_rate": 52.8,
+      "summoner_spells": ["闪现", "净化"],
+      "role_tags": ["Marksman", "Mage"],
+      "builds": [
+        {
+          "playstyle": "穿甲暴击流",
+          "win_rate": 53.1,
+          "core_items": ["收集者", "幽梦之灵", "赛瑞尔达的怨恨"],
+          "situational_items": ["无尽之刃", "公理圆弧", "夜之锋刃"],
+          "signature_items": ["收集者", "幽梦之灵", "公理圆弧"],
+          "boots": "轻灵之靴",
+          "runes": "黑暗收割",
+          "preferred_augment_tags": ["刺客", "暴击", "射手"]
+        },
+        {
+          "playstyle": "AP面具消耗流",
+          "win_rate": 49.8,
+          "core_items": ["兰德里的折磨", "黯炎火炬", "帝国指令"],
+          "situational_items": ["瑞莱的冰晶节杖", "中娅沙漏", "虚空之杖"],
+          "signature_items": ["兰德里的折磨", "黯炎火炬"],
+          "boots": "法师之靴",
+          "runes": "奥术彗星",
+          "preferred_augment_tags": ["法师", "消耗", "技能急速"]
+        }
+      ],
+      "preferred_augment_tags": ["射手", "暴击", "技能急速"],
+      "top_augments": ["大法师", "珠光护手", "双刀流", "魔法飞弹"],
+      "tips": ["刷出「大法师」可转大法师暴雨流（WE 互刷）。", "常规穿甲流 R 技能打满团战毁灭性极高。"]
+    },
+    "Yasuo": {
+      "key": "157",
+      "name": "疾风剑豪",
+      "win_rate": 49.5,
+      "summoner_spells": ["闪现", "标记"],
+      "role_tags": ["Fighter", "Assassin"],
+      "builds": [
+        {
+          "playstyle": "暴击攻速冲阵流",
+          "win_rate": 50.1,
+          "core_items": ["海妖杀手", "无尽之刃", "死亡之舞"],
+          "situational_items": ["不朽盾弓", "饮血剑", "守护天使"],
+          "signature_items": ["海妖杀手", "无尽之刃"],
+          "boots": "狂战士胫甲",
+          "runes": "致命节奏",
+          "preferred_augment_tags": ["普攻", "攻速", "技能急速"]
+        }
+      ],
+      "preferred_augment_tags": ["普攻", "攻速", "技能急速", "战士"],
+      "top_augments": ["秘术冲拳", "踢踏舞", "双刀流", "量子计算"],
+      "tips": ["秘术冲拳可以让 Q 缩减自身冷却，是亚索最顶级的质变强化。"]
+    },
+    "TwistedFate": {
+      "key": "4",
+      "name": "卡牌大师",
+      "win_rate": 51.6,
+      "summoner_spells": ["闪现", "疾跑"],
+      "role_tags": ["Mage", "Marksman"],
+      "builds": [
+        {
+          "playstyle": "AP推线消耗流",
+          "win_rate": 52.2,
+          "core_items": ["卢登的伙伴", "巫妖之祸", "灭世者的死亡之帽"],
+          "situational_items": ["影焰", "中娅沙漏", "疾射火炮"],
+          "signature_items": ["卢登的伙伴", "巫妖之祸"],
+          "boots": "法师之靴",
+          "runes": "奥术彗星 / 电刑",
+          "preferred_augment_tags": ["法师", "消耗", "技能急速"]
+        }
+      ],
+      "preferred_augment_tags": ["法师", "消耗", "普攻"],
+      "top_augments": ["回响施放", "神射法师", "尤里卡", "魔法飞弹"],
+      "tips": ["拿到「回响施放」配卢登，双 Q 丢子消耗伤害极高。"]
+    },
+    "Hecarim": {
+      "key": "120",
+      "name": "战争之影",
+      "win_rate": 50.9,
+      "summoner_spells": ["闪现", "标记"],
+      "role_tags": ["Fighter", "Tank"],
+      "builds": [
+        {
+          "playstyle": "黑切青龙刀战士流",
+          "win_rate": 51.8,
+          "core_items": ["朔极之矛", "黑色切割者", "死亡之舞"],
+          "situational_items": ["斯特拉克的挑战护手", "振奋盔甲", "无终恨意"],
+          "signature_items": ["朔极之矛", "黑色切割者"],
+          "boots": "明朗之靴",
+          "runes": "征服者",
+          "preferred_augment_tags": ["战士", "技能急速", "特效"]
+        }
+      ],
+      "preferred_augment_tags": ["战士", "技能急速", "普攻", "特效"],
+      "top_augments": ["秘术冲拳", "虚幻武器", "歌利亚巨人", "量子计算"],
+      "tips": ["秘术冲拳 + 虚幻武器是人马最强组合，Q/W 都能触发减冷却实现无限踩踏。"]
+    },
+    "Graves": {
+      "key": "104",
+      "name": "法外狂徒",
+      "win_rate": 50.6,
+      "summoner_spells": ["闪现", "标记"],
+      "role_tags": ["Marksman", "Fighter"],
+      "builds": [
+        {
+          "playstyle": "穿甲暴击爆发流",
+          "win_rate": 50.6,
+          "core_items": ["狂妄", "收集者", "无尽之刃"],
+          "situational_items": ["多米尼克领主的致意", "饮血剑", "夜之锋刃"],
+          "signature_items": ["狂妄", "收集者"],
+          "boots": "铁板靴 / 轻灵之靴",
+          "runes": "黑暗收割 / 迅捷步法",
+          "preferred_augment_tags": ["射手", "暴击", "刺客"]
+        }
+      ],
+      "preferred_augment_tags": ["射手", "暴击", "刺客"],
+      "top_augments": ["命运之武器", "珠光护手", "亮出你的剑", "处刑者"],
+      "tips": ["未出传说装前拿到「命运之武器」，首件推荐直接换巨蛇之牙。"]
+    },
+    "AurelionSol": {
+      "key": "136",
+      "name": "铸星龙王",
+      "win_rate": 52.3,
+      "summoner_spells": ["闪现", "虚弱"],
+      "role_tags": ["Mage"],
+      "builds": [
+        {
+          "playstyle": "冰杖面具阵地流",
+          "win_rate": 52.3,
+          "core_items": ["瑞莱的冰晶节杖", "兰德里的折磨", "黯炎火炬"],
+          "situational_items": ["灭世者的死亡之帽", "中娅沙漏", "虚空之杖"],
+          "signature_items": ["瑞莱的冰晶节杖", "兰德里的折磨"],
+          "boots": "法师之靴",
+          "runes": "奥术彗星",
+          "preferred_augment_tags": ["法师", "持续伤害", "灼烧"]
+        }
+      ],
+      "preferred_augment_tags": ["法师", "持续伤害", "灼烧"],
+      "top_augments": ["命运之武器", "炼狱导管", "脆弱", "魔法飞弹"],
+      "tips": ["未出传说装前拿到「命运之武器」，首件直接转影焰 + 大帽 + 黯炎火炬。"]
+    },
+    "Sett": {
+      "key": "875",
+      "name": "腕豪",
+      "win_rate": 51.8,
+      "summoner_spells": ["闪现", "标记"],
+      "role_tags": ["Fighter", "Tank"],
+      "builds": [
+        {
+          "playstyle": "心之钢巨兽豪意流",
+          "win_rate": 51.8,
+          "core_items": ["心之钢", "霸王血铠", "斯特拉克的挑战护手"],
+          "situational_items": ["狂徒铠甲", "无终恨意", "朔极之矛"],
+          "signature_items": ["心之钢", "霸王血铠"],
+          "boots": "铁板靴 / 水银之靴",
+          "runes": "征服者 / 不灭之握",
+          "preferred_augment_tags": ["坦克", "生命值", "战士"]
+        }
+      ],
+      "preferred_augment_tags": ["坦克", "生命值", "战士"],
+      "top_augments": ["歌利亚巨人", "终极九头蛇", "钢化你心", "闪耀"],
+      "tips": ["拿到「终极九头蛇」需要先出三把九头蛇触发合成任务。"]
+    },
+    "Shaco": {
+      "key": "35",
+      "name": "恶魔小丑",
+      "win_rate": 50.1,
+      "summoner_spells": ["闪现", "标记"],
+      "role_tags": ["Mage", "Assassin"],
+      "builds": [
+        {
+          "playstyle": "AP盒子折磨流",
+          "win_rate": 51.2,
+          "core_items": ["黯炎火炬", "兰德里的折磨", "灭世者的死亡之帽"],
+          "situational_items": ["影焰", "中娅沙漏", "虚空之杖"],
+          "signature_items": ["黯炎火炬", "兰德里的折磨"],
+          "boots": "明朗之靴",
+          "runes": "黑暗收割 / 奥术彗星",
+          "preferred_augment_tags": ["法师", "技能急速", "灼烧"]
+        },
+        {
+          "playstyle": "AD暴击背刺流",
+          "win_rate": 47.9,
+          "core_items": ["幽梦之灵", "收集者", "无尽之刃"],
+          "situational_items": ["多米尼克领主的致意", "夜之锋刃", "亵渎九头蛇"],
+          "signature_items": ["幽梦之灵", "收集者"],
+          "boots": "狂战士胫甲",
+          "runes": "丛刃",
+          "preferred_augment_tags": ["刺客", "暴击", "收割"]
+        }
+      ],
+      "preferred_augment_tags": ["法师", "技能急速", "灼烧"],
+      "top_augments": ["尤里卡", "炼狱导管", "脆弱", "递归"],
+      "tips": ["AP 流盒子封兵线与草丛，大乱斗胜率显著高于 AD 流。"]
+    },
+    "Lux": {
+      "key": "99",
+      "name": "光辉女郎",
+      "win_rate": 52.6,
+      "summoner_spells": ["闪现", "清晰术"],
+      "role_tags": ["Mage", "Support"],
+      "builds": [
+        {
+          "playstyle": "经典poke爆发流",
+          "win_rate": 52.6,
+          "core_items": ["卢登的伙伴", "影焰", "灭世者的死亡之帽"],
+          "situational_items": ["虚空之杖", "视界专注", "中娅沙漏"],
+          "signature_items": ["卢登的伙伴", "影焰"],
+          "boots": "法师之靴",
+          "runes": "黑暗收割 + 气定神闲",
+          "preferred_augment_tags": ["法师", "技能急速", "消耗", "E技能"]
+        }
+      ],
+      "preferred_augment_tags": ["法师", "技能急速", "消耗", "E技能"],
+      "top_augments": ["尤里卡", "魔法飞弹", "珠光护手", "面包与奶酪"],
+      "tips": ["E 技能尽量封走位或先挂减速再接 Q，大招 CD 极短可用于清线压塔。"]
+    },
+    "Ezreal": {
+      "key": "81",
+      "name": "探险家",
+      "win_rate": 50.8,
+      "summoner_spells": ["闪现", "治疗术"],
+      "role_tags": ["Marksman", "Mage"],
+      "builds": [
+        {
+          "playstyle": "魔宗三相穿甲流",
+          "win_rate": 51.0,
+          "core_items": ["魔宗", "三相之力", "赛瑞尔达的怨恨"],
+          "situational_items": ["朔极之矛", "冰脉护手", "饮血剑"],
+          "signature_items": ["三相之力", "魔宗"],
+          "boots": "明朗之靴",
+          "runes": "强攻 / 征服者",
+          "preferred_augment_tags": ["通用", "技能急速", "Q技能", "射手"]
+        }
+      ],
+      "preferred_augment_tags": ["通用", "技能急速", "Q技能", "射手"],
+      "top_augments": ["面包与黄油", "秘术冲拳", "递归", "魔法飞弹"],
+      "tips": ["出门直接买女神之泪尽快叠满，Q 命中可以不断刷新其他技能。"]
+    },
+    "Xerath": {
+      "key": "101",
+      "name": "远古巫灵",
+      "win_rate": 53.4,
+      "summoner_spells": ["闪现", "清晰术"],
+      "role_tags": ["Mage"],
+      "builds": [
+        {
+          "playstyle": "超远距离消耗流",
+          "win_rate": 53.4,
+          "core_items": ["卢登的伙伴", "视界专注", "灭世者的死亡之帽"],
+          "situational_items": ["兰德里的折磨", "影焰", "虚空之杖"],
+          "signature_items": ["卢登的伙伴", "视界专注"],
+          "boots": "法师之靴",
+          "runes": "奥术彗星 / 黑暗收割",
+          "preferred_augment_tags": ["法师", "消耗", "技能急速", "暴击"]
+        }
+      ],
+      "preferred_augment_tags": ["法师", "消耗", "技能急速", "暴击"],
+      "top_augments": ["魔法飞弹", "尤里卡", "珠光护手", "超凡邪恶"],
+      "tips": ["魔法飞弹是泽拉斯最强强化，远距离 Q/W 命中自带高额真伤。"]
+    },
+    "Jinx": {
+      "key": "222",
+      "name": "暴走萝莉",
+      "win_rate": 53.2,
+      "summoner_spells": ["闪现", "幽灵疾步"],
+      "role_tags": ["Marksman"],
+      "builds": [
+        {
+          "playstyle": "暴击攻速收割流",
+          "win_rate": 53.2,
+          "core_items": ["海妖杀手", "卢安娜的飓风", "无尽之刃"],
+          "situational_items": ["疾射火炮", "多米尼克领主的致意", "饮血剑"],
+          "signature_items": ["卢安娜的飓风", "无尽之刃"],
+          "boots": "狂战士胫甲",
+          "runes": "致命节奏",
+          "preferred_augment_tags": ["射手", "攻速", "攻击距离", "收割"]
+        }
+      ],
+      "preferred_augment_tags": ["射手", "攻速", "攻击距离", "收割"],
+      "top_augments": ["踢踏舞", "双刀流", "射程扩展", "处刑者"],
+      "tips": ["团战先用炮形态在安全距离蹭助攻触发罪恶快感，起飞后再切枪收割。"]
+    },
+    "Caitlyn": {
+      "key": "51",
+      "name": "皮城女警",
+      "win_rate": 49.6,
+      "summoner_spells": ["闪现", "净化"],
+      "role_tags": ["Marksman"],
+      "builds": [
+        {
+          "playstyle": "暴击爆头流",
+          "win_rate": 49.6,
+          "core_items": ["收集者", "无尽之刃", "疾射火炮"],
+          "situational_items": ["多米尼克领主的致意", "饮血剑", "守护天使"],
+          "signature_items": ["收集者", "疾射火炮"],
+          "boots": "狂战士胫甲",
+          "runes": "迅捷步法 / 黑暗收割",
+          "preferred_augment_tags": ["射手", "攻击距离", "攻速", "暴击"]
+        }
+      ],
+      "preferred_augment_tags": ["射手", "攻击距离", "攻速", "暴击"],
+      "top_augments": ["亮出你的剑", "射程扩展", "双刀流", "踢踏舞"],
+      "tips": ["刷出「亮出你的剑」可转亮剑女警近战暴力流。", "常规玩法沿着防御塔边缘与草丛口放夹子。"]
+    },
+    "Ashe": {
+      "key": "22",
+      "name": "寒冰射手",
+      "win_rate": 48.2,
+      "summoner_spells": ["闪现", "幽灵疾步"],
+      "role_tags": ["Marksman", "Support"],
+      "builds": [
+        {
+          "playstyle": "攻速特效输出流",
+          "win_rate": 50.5,
+          "core_items": ["海妖杀手", "破败王者之刃", "卢安娜的飓风"],
+          "situational_items": ["无尽之刃", "界弓", "智慧末刃"],
+          "signature_items": ["海妖杀手", "破败王者之刃"],
+          "boots": "狂战士胫甲",
+          "runes": "致命节奏",
+          "preferred_augment_tags": ["射手", "攻速", "特效", "技能急速"]
+        },
+        {
+          "playstyle": "帝国指令消耗流",
+          "win_rate": 46.5,
+          "core_items": ["魔宗", "帝国指令", "公理圆弧"],
+          "situational_items": ["赛瑞尔达的怨恨", "残疫", "夜之锋刃"],
+          "signature_items": ["帝国指令", "公理圆弧"],
+          "boots": "明朗之靴",
+          "runes": "奥术彗星",
+          "preferred_augment_tags": ["技能急速", "消耗", "通用"]
+        }
+      ],
+      "preferred_augment_tags": ["射手", "攻速", "特效"],
+      "top_augments": ["双刀流", "大法师", "踢踏舞", "射程扩展"],
+      "tips": ["拿到「大法师」可转大法师无限大招流（E/R 互刷）。", "常规对局优先走 A 攻速特效流。"]
+    },
+    "Brand": {
+      "key": "63",
+      "name": "复仇焰魂",
+      "win_rate": 53.7,
+      "summoner_spells": ["闪现", "虚弱"],
+      "role_tags": ["Mage"],
+      "builds": [
+        {
+          "playstyle": "双面具灼烧核爆流",
+          "win_rate": 53.7,
+          "core_items": ["兰德里的折磨", "黯炎火炬", "瑞莱的冰晶节杖"],
+          "situational_items": ["中娅沙漏", "虚空之杖", "莫雷洛秘典"],
+          "signature_items": ["兰德里的折磨", "黯炎火炬"],
+          "boots": "法师之靴",
+          "runes": "黑暗收割",
+          "preferred_augment_tags": ["法师", "灼烧", "持续伤害", "暴击"]
+        }
+      ],
+      "preferred_augment_tags": ["法师", "灼烧", "持续伤害", "暴击"],
+      "top_augments": ["炼狱导管", "脆弱", "魔法飞弹", "珠光护手"],
+      "tips": ["炼狱导管和脆弱与火男被动完美联动，团战放完技能即可打出爆炸伤害。"]
+    },
+    "Malphite": {
+      "key": "54",
+      "name": "熔岩巨兽",
+      "win_rate": 52.9,
+      "summoner_spells": ["闪现", "标记"],
+      "role_tags": ["Tank", "Mage"],
+      "builds": [
+        {
+          "playstyle": "纯肉开团流（推荐）",
+          "win_rate": 54.4,
+          "core_items": ["心之钢", "日炎圣盾", "荆棘之甲"],
+          "situational_items": ["无终恨意", "冰脉护手", "狂徒铠甲"],
+          "signature_items": ["心之钢", "荆棘之甲"],
+          "boots": "铁板靴",
+          "runes": "余震 / 不灭之握",
+          "preferred_augment_tags": ["坦克", "控制", "生命值", "护盾"]
+        },
+        {
+          "playstyle": "AP核弹流",
+          "win_rate": 49.2,
+          "core_items": ["残疫", "影焰", "灭世者的死亡之帽"],
+          "situational_items": ["中娅沙漏", "虚空之杖", "风暴狂涌"],
+          "signature_items": ["残疫", "影焰"],
+          "boots": "法师之靴",
+          "runes": "黑暗收割",
+          "preferred_augment_tags": ["法师", "爆发", "大招"]
+        }
+      ],
+      "preferred_augment_tags": ["坦克", "控制", "生命值", "护盾"],
+      "top_augments": ["装甲冲击", "歌利亚巨人", "巨像的勇气", "闪耀"],
+      "tips": ["装甲冲击第 1 轮拿胜率极高，队里缺前排时出纯肉胜率远高于纯 AP。"]
+    },
+    "Nautilus": {
+      "key": "111",
+      "name": "深海泰坦",
+      "win_rate": 51.9,
+      "summoner_spells": ["闪现", "标记"],
+      "role_tags": ["Tank", "Support"],
+      "builds": [
+        {
+          "playstyle": "硬控开团肉坦流",
+          "win_rate": 51.9,
+          "core_items": ["心之钢", "无终恨意", "凛冬之临"],
+          "situational_items": ["骑士之誓", "荆棘之甲", "自然之力"],
+          "signature_items": ["心之钢", "凛冬之临"],
+          "boots": "水银之靴 / 铁板靴",
+          "runes": "余震",
+          "preferred_augment_tags": ["坦克", "控制", "护盾", "装备急速"]
+        }
+      ],
+      "preferred_augment_tags": ["坦克", "控制", "护盾", "装备急速"],
+      "top_augments": ["巨像的勇气", "歌利亚巨人", "顶尖发明家", "闪耀"],
+      "tips": ["被动普攻自带禁锢，Q 命中后先 A 再开 E 留人，R 可直接锁敌方后排。"]
+    },
+    "Chogath": {
+      "key": "31",
+      "name": "虚空恐惧",
+      "win_rate": 52.5,
+      "summoner_spells": ["闪现", "标记"],
+      "role_tags": ["Tank", "Mage"],
+      "builds": [
+        {
+          "playstyle": "巨兽血量核爆流",
+          "win_rate": 52.5,
+          "core_items": ["心之钢", "无终恨意", "狂徒铠甲"],
+          "situational_items": ["荆棘之甲", "自然之力", "霸王血铠"],
+          "signature_items": ["心之钢", "狂徒铠甲"],
+          "boots": "水银之靴",
+          "runes": "不灭之握 / 丛刃",
+          "preferred_augment_tags": ["坦克", "生命值", "装备急速", "法力值"]
+        }
+      ],
+      "preferred_augment_tags": ["坦克", "生命值", "装备急速", "法力值"],
+      "top_augments": ["歌利亚巨人", "钢化你心", "顶尖发明家", "心灵胜于物质"],
+      "tips": ["前期用 R 吃满 6 层小兵快速成长，中后期一口 R 能直接咬死脆皮。"]
+    },
+    "MasterYi": {
+      "key": "11",
+      "name": "无极剑圣",
+      "win_rate": 51.2,
+      "summoner_spells": ["闪现", "标记"],
+      "role_tags": ["Assassin", "Fighter"],
+      "builds": [
+        {
+          "playstyle": "特效攻速收割流",
+          "win_rate": 51.2,
+          "core_items": ["破败王者之刃", "鬼索的狂暴之刃", "智慧末刃"],
+          "situational_items": ["死亡之舞", "海妖杀手", "水银弯刀"],
+          "signature_items": ["破败王者之刃", "鬼索的狂暴之刃"],
+          "boots": "狂战士胫甲",
+          "runes": "致命节奏 / 丛刃",
+          "preferred_augment_tags": ["普攻", "攻速", "技能急速", "收割"]
+        }
+      ],
+      "preferred_augment_tags": ["普攻", "攻速", "技能急速", "收割"],
+      "top_augments": ["秘术冲拳", "双刀流", "处刑者", "踢踏舞"],
+      "tips": ["拿到秘术冲拳后 A 两下就能刷新 Q，实现几乎全程不可选中。"]
+    },
+    "Zed": {
+      "key": "238",
+      "name": "影流之主",
+      "win_rate": 48.7,
+      "summoner_spells": ["闪现", "标记"],
+      "role_tags": ["Assassin"],
+      "builds": [
+        {
+          "playstyle": "穿甲技能急速流",
+          "win_rate": 48.7,
+          "core_items": ["幽梦之灵", "公理圆弧", "赛瑞尔达的怨恨"],
+          "situational_items": ["夜之锋刃", "亵渎九头蛇", "黑色切割者"],
+          "signature_items": ["幽梦之灵", "公理圆弧"],
+          "boots": "明朗之靴",
+          "runes": "电刑 / 先攻",
+          "preferred_augment_tags": ["刺客", "技能急速", "位移", "W技能"]
+        }
+      ],
+      "preferred_augment_tags": ["刺客", "技能急速", "位移", "W技能"],
+      "top_augments": ["面包与果酱", "大地苏醒", "处刑者", "递归"],
+      "tips": ["用 W-E-Q 远距离消耗压血，有 R 时注意留影随时换位躲关键控制。"]
+    },
+    "Pyke": {
+      "key": "555",
+      "name": "血港鬼影",
+      "win_rate": 49.4,
+      "summoner_spells": ["闪现", "标记"],
+      "role_tags": ["Assassin", "Support"],
+      "builds": [
+        {
+          "playstyle": "穿甲连斩收割流",
+          "win_rate": 49.4,
+          "core_items": ["幽梦之灵", "夜之锋刃", "公理圆弧"],
+          "situational_items": ["收集者", "死亡之舞", "玛莫提乌斯之噬"],
+          "signature_items": ["幽梦之灵", "公理圆弧"],
+          "boots": "明朗之靴 / 轻灵之靴",
+          "runes": "丛刃",
+          "preferred_augment_tags": ["刺客", "位移", "收割", "闪现"]
+        }
+      ],
+      "preferred_augment_tags": ["刺客", "位移", "收割", "闪现"],
+      "top_augments": ["大地苏醒", "处刑者", "闪耀", "面包与黄油"],
+      "tips": ["R 斩杀成功全队分钱，是滚雪球最快的大乱斗英雄之一。"]
+    },
+    "Lulu": {
+      "key": "117",
+      "name": "仙灵女巫",
+      "win_rate": 52.1,
+      "summoner_spells": ["闪现", "虚弱"],
+      "role_tags": ["Support", "Mage"],
+      "builds": [
+        {
+          "playstyle": "保核护盾流",
+          "win_rate": 52.1,
+          "core_items": ["月石再生器", "炽热香炉", "流水法杖"],
+          "situational_items": ["救赎", "米凯尔的祝福", "舒瑞亚的战歌"],
+          "signature_items": ["月石再生器", "炽热香炉"],
+          "boots": "明朗之靴",
+          "runes": "召唤：艾黎",
+          "preferred_augment_tags": ["辅助", "护盾", "治疗", "技能急速"]
+        }
+      ],
+      "preferred_augment_tags": ["辅助", "护盾", "治疗", "技能急速"],
+      "top_augments": ["圣火", "急救箱", "尤里卡", "面包与果酱"],
+      "tips": ["敌方刺客进场时第一时间给 W 变羊，比单纯套盾更保命。"]
+    },
+    "Karma": {
+      "key": "43",
+      "name": "天启者",
+      "win_rate": 51.7,
+      "summoner_spells": ["闪现", "虚弱"],
+      "role_tags": ["Mage", "Support"],
+      "builds": [
+        {
+          "playstyle": "全能风筝消耗/盾流",
+          "win_rate": 51.7,
+          "core_items": ["残疫", "月石再生器", "救赎"],
+          "situational_items": ["兰德里的折磨", "炽热香炉", "灭世者的死亡之帽"],
+          "signature_items": ["残疫", "月石再生器"],
+          "boots": "明朗之靴",
+          "runes": "奥术彗星 / 召唤：艾黎",
+          "preferred_augment_tags": ["法师", "辅助", "技能急速", "护盾"]
+        }
+      ],
+      "preferred_augment_tags": ["法师", "辅助", "技能急速", "护盾"],
+      "top_augments": ["尤里卡", "圣火", "急救箱", "返璞归真"],
+      "tips": ["残疫配合 R-Q 消耗频率极高；顺风半 AP、逆风转盾流保射手。"]
+    }
+  }
+}

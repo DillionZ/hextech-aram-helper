@@ -1,0 +1,332 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+from hextech_aram.config import default_data_dir
+from hextech_aram.models import Augment, BenchChampionInfo, BuildPath, Champion, ChampionGuide, Item
+
+_BUILTIN_CHAMPIONS: list[dict[str, Any]] = [
+    {"key": "145", "id": "Kaisa", "name": "虚空之女", "title": "卡莎", "tags": ["Marksman", "Mage"], "aliases": ["卡莎", "kaisa"], "win_rate": 50.4},
+    {"key": "21", "id": "MissFortune", "name": "赏金猎人", "title": "厄运小姐", "tags": ["Marksman", "Mage"], "aliases": ["女枪", "赏金", "MF"], "win_rate": 52.8},
+    {"key": "157", "id": "Yasuo", "name": "疾风剑豪", "title": "亚索", "tags": ["Fighter", "Assassin"], "aliases": ["亚索", "孤儿索", "快乐风男"], "win_rate": 49.5},
+    {"key": "4", "id": "TwistedFate", "name": "卡牌大师", "title": "崔斯特", "tags": ["Mage", "Marksman"], "aliases": ["卡牌", "TF"], "win_rate": 51.6},
+    {"key": "120", "id": "Hecarim", "name": "战争之影", "title": "赫卡里姆", "tags": ["Fighter", "Tank"], "aliases": ["人马", "赫卡里姆"], "win_rate": 50.9},
+    {"key": "104", "id": "Graves", "name": "法外狂徒", "title": "格雷福斯", "tags": ["Marksman", "Fighter"], "aliases": ["男枪", "格雷福斯"], "win_rate": 50.6},
+    {"key": "136", "id": "AurelionSol", "name": "铸星龙王", "title": "奥瑞利安·索尔", "tags": ["Mage"], "aliases": ["龙王", "索尔"], "win_rate": 52.3},
+    {"key": "875", "id": "Sett", "name": "腕豪", "title": "瑟提", "tags": ["Fighter", "Tank"], "aliases": ["腕豪", "瑟提"], "win_rate": 51.8},
+    {"key": "35", "id": "Shaco", "name": "恶魔小丑", "title": "萨科", "tags": ["Mage", "Assassin"], "aliases": ["小丑", "萨科"], "win_rate": 50.1},
+    {"key": "99", "id": "Lux", "name": "光辉女郎", "title": "拉克丝", "tags": ["Mage", "Support"], "aliases": ["拉克丝", "光辉"], "win_rate": 52.6},
+    {"key": "81", "id": "Ezreal", "name": "探险家", "title": "伊泽瑞尔", "tags": ["Marksman", "Mage"], "aliases": ["EZ", "ez", "小黄毛", "伊泽瑞尔"], "win_rate": 50.8},
+    {"key": "101", "id": "Xerath", "name": "远古巫灵", "title": "泽拉斯", "tags": ["Mage"], "aliases": ["泽拉斯", "泽三炮"], "win_rate": 53.4},
+    {"key": "222", "id": "Jinx", "name": "暴走萝莉", "title": "金克丝", "tags": ["Marksman"], "aliases": ["金克丝"], "win_rate": 53.2},
+    {"key": "51", "id": "Caitlyn", "name": "皮城女警", "title": "凯特琳", "tags": ["Marksman"], "aliases": ["女警", "凯特琳"], "win_rate": 49.6},
+    {"key": "22", "id": "Ashe", "name": "寒冰射手", "title": "艾希", "tags": ["Marksman", "Support"], "aliases": ["寒冰", "艾希"], "win_rate": 48.2},
+    {"key": "63", "id": "Brand", "name": "复仇焰魂", "title": "布兰德", "tags": ["Mage"], "aliases": ["火男", "布兰德"], "win_rate": 53.7},
+    {"key": "54", "id": "Malphite", "name": "熔岩巨兽", "title": "墨菲特", "tags": ["Tank", "Mage"], "aliases": ["石头人", "墨菲特"], "win_rate": 52.9},
+    {"key": "111", "id": "Nautilus", "name": "深海泰坦", "title": "诺提勒斯", "tags": ["Tank", "Support"], "aliases": ["泰坦", "诺提勒斯"], "win_rate": 51.9},
+    {"key": "31", "id": "Chogath", "name": "虚空恐惧", "title": "科加斯", "tags": ["Tank", "Mage"], "aliases": ["大虫子", "科加斯"], "win_rate": 52.5},
+    {"key": "11", "id": "MasterYi", "name": "无极剑圣", "title": "易", "tags": ["Assassin", "Fighter"], "aliases": ["剑圣", "易大师"], "win_rate": 51.2},
+    {"key": "238", "id": "Zed", "name": "影流之主", "title": "劫", "tags": ["Assassin"], "aliases": ["劫", "儿童劫"], "win_rate": 48.7},
+    {"key": "555", "id": "Pyke", "name": "血港鬼影", "title": "派克", "tags": ["Assassin", "Support"], "aliases": ["派克"], "win_rate": 49.4},
+    {"key": "117", "id": "Lulu", "name": "仙灵女巫", "title": "璐璐", "tags": ["Support", "Mage"], "aliases": ["露露", "璐璐"], "win_rate": 52.1},
+    {"key": "43", "id": "Karma", "name": "天启者", "title": "卡尔玛", "tags": ["Mage", "Support"], "aliases": ["卡尔玛", "扇子妈"], "win_rate": 51.7},
+]
+
+
+class DataRepository:
+    """Loads bundled + cached official Data Dragon/CommunityDragon data, synergies, and user overrides."""
+
+    def __init__(self, user_data_dir: Path | None = None) -> None:
+        self._package_data_dir = Path(__file__).resolve().parent
+        self._user_data_dir = user_data_dir or default_data_dir()
+        self.champions: list[Champion] = []
+        self.items: dict[str, Item] = {}
+        self.augments: list[Augment] = []
+        self._guides_raw: dict[str, Any] = {}
+        self._synergies_raw: dict[str, Any] = {}
+        self.reload()
+
+    def reload(self) -> None:
+        """Reload bundled JSONs, synced cache files, and optional user custom_guides.json."""
+        cache_dir = self._user_data_dir / "cache"
+
+        # 1. Guides first (bundled -> remote cache -> user custom_guides)
+        bundled_guides = self._read_json_if_exists(self._package_data_dir / "guides.json") or {}
+        cached_guides = self._read_json_if_exists(cache_dir / "guides.json") or {}
+        custom_guides = self._read_json_if_exists(self._user_data_dir / "custom_guides.json") or {}
+        merged_champions = dict(bundled_guides.get("champions", {}))
+        merged_champions.update(cached_guides.get("champions", {}))
+        merged_champions.update(custom_guides.get("champions", {}))
+        merged_templates = dict(bundled_guides.get("default_templates", {}))
+        merged_templates.update(cached_guides.get("default_templates", {}))
+        self._guides_raw = {
+            "default_templates": merged_templates,
+            "champions": merged_champions,
+        }
+
+        # 2. Champions
+        champ_list = self._read_json_if_exists(cache_dir / "champions.json")
+        if not isinstance(champ_list, list) or not champ_list:
+            champ_list = _BUILTIN_CHAMPIONS
+        alias_map = {c["id"]: c.get("aliases", []) for c in _BUILTIN_CHAMPIONS}
+        builtin_wr_map = {c["id"]: float(c.get("win_rate", 50.0)) for c in _BUILTIN_CHAMPIONS}
+
+        self.champions = []
+        for c in champ_list:
+            cid = str(c.get("id", ""))
+            guide_entry = merged_champions.get(cid, {})
+            wr = float(
+                guide_entry.get(
+                    "win_rate",
+                    c.get("win_rate", builtin_wr_map.get(cid, 50.0)),
+                )
+            )
+            self.champions.append(
+                Champion(
+                    key=str(c.get("key", "")),
+                    id=cid,
+                    name=str(c.get("name", "")),
+                    title=str(c.get("title", "")),
+                    tags=list(c.get("tags", [])),
+                    aliases=list(c.get("aliases", alias_map.get(cid, []))),
+                    win_rate=wr,
+                )
+            )
+
+        # 3. Items
+        item_list = self._read_json_if_exists(cache_dir / "items.json")
+        self.items = {}
+        if isinstance(item_list, list):
+            for entry in item_list:
+                item_id = str(entry.get("id", ""))
+                if item_id:
+                    self.items[item_id] = Item(
+                        id=item_id,
+                        name=str(entry.get("name", "")),
+                        plaintext=str(entry.get("plaintext", "")),
+                        gold_total=int(entry.get("gold_total", 0)),
+                    )
+
+        # 4. Augments (bundled -> remote cached augment_tiers -> CommunityDragon descriptions)
+        bundled_tiers = (
+            self._read_json_if_exists(cache_dir / "augment_tiers.json")
+            or self._read_json_if_exists(self._package_data_dir / "augment_tiers.json")
+            or []
+        )
+        synced_augments = self._read_json_if_exists(cache_dir / "augments.json") or []
+
+        by_name: dict[str, Augment] = {}
+        for entry in bundled_tiers:
+            name = str(entry.get("name", "")).strip()
+            if not name:
+                continue
+            by_name[name] = Augment(
+                id=str(entry.get("id", name)),
+                name=name,
+                tier=str(entry.get("tier", "A")),
+                rarity=str(entry.get("rarity", "gold")),
+                tags=list(entry.get("tags", [])),
+                description=str(entry.get("description", "")),
+                tip=str(entry.get("tip", "")),
+                win_rate=float(entry.get("win_rate", 52.0)),
+                sample_games=int(entry.get("sample_games", 10000)),
+                stage_weights={str(k): float(v) for k, v in dict(entry.get("stage_weights", {})).items()},
+            )
+
+        if isinstance(synced_augments, list):
+            for entry in synced_augments:
+                name = str(entry.get("name", "")).strip()
+                if not name:
+                    continue
+                if name in by_name:
+                    if not by_name[name].description:
+                        by_name[name].description = str(entry.get("description", ""))
+                else:
+                    by_name[name] = Augment(
+                        id=str(entry.get("id", name)),
+                        name=name,
+                        tier="B",
+                        rarity=str(entry.get("rarity", "silver")),
+                        tags=[],
+                        description=str(entry.get("description", "")),
+                        tip="",
+                        win_rate=50.0,
+                        sample_games=300,
+                    )
+        self.augments = list(by_name.values())
+
+        # 5. Synergies / conflicts / item overrides / cheese builds
+        self._synergies_raw = (
+            self._read_json_if_exists(cache_dir / "synergies.json")
+            or self._read_json_if_exists(self._package_data_dir / "synergies.json")
+            or {}
+        )
+
+    def get_synergies(self) -> dict[str, Any]:
+        return self._synergies_raw
+
+    def find_champion(self, query: str) -> Champion | None:
+        """Find a single champion by numeric key, English id, or Chinese name."""
+        q = query.strip().lower()
+        if not q:
+            return None
+        for champ in self.champions:
+            if champ.key == query.strip() or champ.id.lower() == q or champ.name.lower() == q:
+                return champ
+            if any(alias.lower() == q for alias in champ.aliases):
+                return champ
+        matches = self.search_champions(query)
+        return matches[0] if matches else None
+
+    def search_champions(self, query: str, limit: int = 12) -> list[Champion]:
+        """Search champions across Chinese name, title, English id, key, and aliases."""
+        q = query.strip().lower()
+        if not q:
+            return self.champions[:limit]
+        results: list[Champion] = []
+        for champ in self.champions:
+            haystack = " ".join(
+                [champ.key, champ.id, champ.name, champ.title, *champ.aliases]
+            ).lower()
+            if q in haystack:
+                results.append(champ)
+                if len(results) >= limit:
+                    break
+        return results
+
+    def rank_bench_champions(
+        self,
+        current_key: str | None,
+        bench_keys: list[str],
+    ) -> list[BenchChampionInfo]:
+        """Rank current + bench champions by win rate descending for ChampSelect display."""
+        seen: set[str] = set()
+        ordered_keys: list[str] = []
+        if current_key:
+            ordered_keys.append(current_key)
+            seen.add(current_key)
+        for bk in bench_keys:
+            if bk and bk not in seen:
+                ordered_keys.append(bk)
+                seen.add(bk)
+
+        items: list[BenchChampionInfo] = []
+        for key in ordered_keys:
+            champ = self.find_champion(key)
+            if champ is None:
+                items.append(
+                    BenchChampionInfo(
+                        key=key,
+                        id=key,
+                        name=f"英雄#{key}",
+                        win_rate=50.0,
+                        tier="B",
+                        is_current=(key == current_key),
+                    )
+                )
+            else:
+                items.append(
+                    BenchChampionInfo(
+                        key=champ.key,
+                        id=champ.id,
+                        name=champ.name,
+                        win_rate=champ.win_rate,
+                        tier=_wr_to_tier(champ.win_rate),
+                        is_current=(key == current_key),
+                    )
+                )
+        items.sort(key=lambda x: x.win_rate, reverse=True)
+        return items
+
+    def get_guide(self, champion_key_or_id: str) -> ChampionGuide:
+        """Return a curated guide or synthesize a role-based template fallback."""
+        champ = self.find_champion(champion_key_or_id)
+        if champ is None:
+            champ = Champion(key=champion_key_or_id, id=champion_key_or_id, name=champion_key_or_id, tags=["Mage"])
+
+        champions_map = self._guides_raw.get("champions", {})
+        raw_guide = champions_map.get(champ.id)
+        if raw_guide is None:
+            for item in champions_map.values():
+                if str(item.get("key", "")) == champ.key:
+                    raw_guide = item
+                    break
+
+        if isinstance(raw_guide, dict):
+            builds = [
+                BuildPath(
+                    playstyle=str(b.get("playstyle", "推荐出装")),
+                    core_items=list(b.get("core_items", [])),
+                    situational_items=list(b.get("situational_items", [])),
+                    boots=str(b.get("boots", "")),
+                    runes=str(b.get("runes", "")),
+                    win_rate=float(b.get("win_rate", raw_guide.get("win_rate", champ.win_rate))),
+                    signature_items=list(b.get("signature_items", b.get("core_items", [])[:2])),
+                    preferred_augment_tags=list(
+                        b.get("preferred_augment_tags", raw_guide.get("preferred_augment_tags", []))
+                    ),
+                )
+                for b in raw_guide.get("builds", [])
+            ]
+            return ChampionGuide(
+                champion_key=champ.key,
+                champion_id=champ.id,
+                champion_name=f"{champ.name} {champ.title}".strip(),
+                role_tags=list(raw_guide.get("role_tags", champ.tags)),
+                win_rate=float(raw_guide.get("win_rate", champ.win_rate)),
+                summoner_spells=list(raw_guide.get("summoner_spells", ["闪现", "标记"])),
+                builds=builds,
+                preferred_augment_tags=list(raw_guide.get("preferred_augment_tags", [])),
+                top_augments=list(raw_guide.get("top_augments", [])),
+                tips=list(raw_guide.get("tips", [])),
+                is_fallback=False,
+            )
+
+        templates = self._guides_raw.get("default_templates", {})
+        primary_role = champ.tags[0] if champ.tags else "Mage"
+        tpl = templates.get(primary_role) or templates.get("Mage") or {}
+        return ChampionGuide(
+            champion_key=champ.key,
+            champion_id=champ.id,
+            champion_name=f"{champ.name} {champ.title}".strip(),
+            role_tags=list(champ.tags),
+            win_rate=float(tpl.get("win_rate", champ.win_rate)),
+            summoner_spells=["闪现", "标记"],
+            builds=[
+                BuildPath(
+                    playstyle=str(tpl.get("playstyle", "通用模板")),
+                    core_items=list(tpl.get("core_items", [])),
+                    situational_items=list(tpl.get("situational_items", [])),
+                    boots=str(tpl.get("boots", "")),
+                    runes=str(tpl.get("runes", "")),
+                    win_rate=float(tpl.get("win_rate", champ.win_rate)),
+                    signature_items=list(tpl.get("core_items", [])[:2]),
+                    preferred_augment_tags=list(tpl.get("preferred_augment_tags", [])),
+                )
+            ],
+            preferred_augment_tags=list(tpl.get("preferred_augment_tags", [])),
+            top_augments=list(tpl.get("top_augments", [])),
+            tips=list(tpl.get("tips", [])),
+            is_fallback=True,
+        )
+
+    @staticmethod
+    def _read_json_if_exists(path: Path) -> Any:
+        if not path.exists():
+            return None
+        try:
+            return json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            return None
+
+
+def _wr_to_tier(win_rate: float) -> str:
+    if win_rate >= 53.0:
+        return "T1"
+    if win_rate >= 51.0:
+        return "T2"
+    if win_rate >= 49.0:
+        return "T3"
+    return "T4"

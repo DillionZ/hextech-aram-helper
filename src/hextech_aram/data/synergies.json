@@ -1,0 +1,164 @@
+{
+  "combos": [
+    {
+      "pair": ["秘术冲拳", "虚幻武器"],
+      "bonus": 28.0,
+      "champions": [],
+      "note": "秘术冲拳 + 虚幻武器：技能也可触发普攻减冷却，实现近乎无限连招！"
+    },
+    {
+      "pair": ["炼狱导管", "脆弱"],
+      "bonus": 22.0,
+      "champions": [],
+      "note": "炼狱导管 + 脆弱：持续灼烧与装备特效可暴击，伤害直接翻倍。"
+    },
+    {
+      "pair": ["歌利亚巨人", "钢化你心"],
+      "bonus": 20.0,
+      "champions": [],
+      "note": "歌利亚巨人 + 钢化你心：双生命成长叠加，万血前排成形。"
+    },
+    {
+      "pair": ["双刀流", "踢踏舞"],
+      "bonus": 22.0,
+      "champions": [],
+      "note": "双刀流 + 踢踏舞：攻速上限突破且走 A 移速拉满。"
+    },
+    {
+      "pair": ["顶尖发明家", "钢化你心"],
+      "bonus": 20.0,
+      "champions": [],
+      "note": "顶尖发明家 + 钢化你心：心之钢冷却大幅缩短，层数翻倍叠。"
+    },
+    {
+      "pair": ["尤里卡", "大法师"],
+      "bonus": 18.0,
+      "champions": [],
+      "note": "尤里卡 + 大法师：超高技能急速与互刷冷却，技能彻底无空窗。"
+    }
+  ],
+  "conflicts": [
+    {
+      "chosen": "返璞归真",
+      "exclude_tags": ["大招"],
+      "exclude_names": ["终极刷新", "终极唤醒"],
+      "note": "已选「返璞归真」（大招已封印），强化大招的海克斯无效。"
+    }
+  ],
+  "item_overrides": {
+    "命运之武器": {
+      "max_legendary_items": 0,
+      "reason": "拿到「命运之武器」且尚未出传说装：触发首件换装方案",
+      "by_champion": {
+        "Graves": {
+          "replace_first": "巨蛇之牙",
+          "core_items": ["巨蛇之牙", "收集者", "无尽之刃"]
+        },
+        "AurelionSol": {
+          "core_items": ["影焰", "灭世者的死亡之帽", "黯炎火炬"]
+        }
+      },
+      "by_role": {
+        "Mage": {
+          "core_items": ["影焰", "灭世者的死亡之帽", "黯炎火炬"]
+        }
+      }
+    },
+    "物理转魔法": {
+      "max_legendary_items": 2,
+      "reason": "拿到「物理转魔法」：切换为高法强混伤出装",
+      "by_champion": {
+        "Kaisa": {
+          "core_items": ["魔宗", "灭世者的死亡之帽", "影焰"],
+          "situational_items": ["纳什之牙", "虚空之杖", "中娅沙漏"],
+          "boots": "法师之靴"
+        }
+      },
+      "by_role": {
+        "Marksman": {
+          "core_items": ["魔宗", "灭世者的死亡之帽", "影焰"],
+          "boots": "法师之靴"
+        }
+      }
+    },
+    "终极九头蛇": {
+      "max_legendary_items": 5,
+      "reason": "拿到「终极九头蛇」：先出三件九头蛇合成终极形态（合成后仅占 1 格）",
+      "prerequisite_items": ["巨型九头蛇", "贪欲九头蛇", "亵渎九头蛇"]
+    }
+  },
+  "cheese_builds": [
+    {
+      "champion": "MissFortune",
+      "augment": "大法师",
+      "max_completed_items": 2,
+      "title": "大法师暴雨流",
+      "desc": "放 W 减 E 冷却、放 E 减 W 冷却，双技能无限交替倾泻伤害。",
+      "core_items": ["卢登的伙伴", "兰德里的折磨", "灭世者的死亡之帽"],
+      "situational_items": ["影焰", "视界专注", "虚空之杖"],
+      "boots": "法师之靴",
+      "runes": "奥术彗星",
+      "preferred_augment_tags": ["法师", "技能急速", "消耗"]
+    },
+    {
+      "champion": "Ashe",
+      "augment": "大法师",
+      "max_completed_items": 2,
+      "title": "大法师无限大招流",
+      "desc": "放 E 减 R 冷却，把 E 和 R 压到 20 秒以内无限远距离开团。",
+      "core_items": ["残疫", "公理圆弧", "幽梦之灵"],
+      "situational_items": ["帝国指令", "赛瑞尔达的怨恨", "夜之锋刃"],
+      "boots": "明朗之靴",
+      "runes": "奥术彗星",
+      "preferred_augment_tags": ["技能急速", "通用", "消耗"]
+    },
+    {
+      "champion": "Yasuo",
+      "augment": "秘术冲拳",
+      "max_completed_items": 2,
+      "title": "秘术冲拳无限吹风流",
+      "desc": "亚索 Q 视作普攻可直接触发秘术冲拳减冷却，压到 1.33 秒即可无限 Q。",
+      "core_items": ["海妖杀手", "无尽之刃", "死亡之舞"],
+      "situational_items": ["破败王者之刃", "饮血剑", "守护天使"],
+      "boots": "狂战士胫甲",
+      "runes": "致命节奏",
+      "preferred_augment_tags": ["普攻", "攻速", "技能急速"]
+    },
+    {
+      "champion": "TwistedFate",
+      "augment": "回响施放",
+      "max_completed_items": 2,
+      "title": "回响 Q 丢子流",
+      "desc": "回响施放让 Q 连续释放两次，配合卢登双倍触发远程消耗爆炸。",
+      "core_items": ["卢登的伙伴", "灭世者的死亡之帽", "巫妖之祸"],
+      "situational_items": ["影焰", "虚空之杖", "中娅沙漏"],
+      "boots": "法师之靴",
+      "runes": "奥术彗星 / 黑暗收割",
+      "preferred_augment_tags": ["法师", "消耗", "技能急速"]
+    },
+    {
+      "champion": "Caitlyn",
+      "augment": "亮出你的剑",
+      "max_completed_items": 2,
+      "title": "亮剑女警",
+      "desc": "亮出你的剑按损失的射程转化为巨额攻击与攻速，女警基础射程最长收益最高。",
+      "core_items": ["收集者", "无尽之刃", "多米尼克领主的致意"],
+      "situational_items": ["饮血剑", "不朽盾弓", "守护天使"],
+      "boots": "铁板靴 / 狂战士胫甲",
+      "runes": "致命节奏 / 强攻",
+      "preferred_augment_tags": ["射手", "暴击", "战士"]
+    },
+    {
+      "champion": "MasterYi",
+      "augment": "秘术冲拳",
+      "max_completed_items": 2,
+      "title": "秘术冲拳无限 Q 流",
+      "desc": "每次普攻缩短 Q 冷却，砍两刀即可再次不可选中切后收割。",
+      "core_items": ["破败王者之刃", "鬼索的狂暴之刃", "智慧末刃"],
+      "situational_items": ["死亡之舞", "海妖杀手", "水银弯刀"],
+      "boots": "狂战士胫甲",
+      "runes": "致命节奏",
+      "preferred_augment_tags": ["普攻", "攻速", "技能急速"]
+    }
+  ]
+}

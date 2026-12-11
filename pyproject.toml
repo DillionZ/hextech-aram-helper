@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hextech-aram-helper"
+version = "0.1.0"
+description = "非商业个人自用 Windows 海克斯大乱斗悬浮窗助手"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "PySide6>=6.7",
+    "requests>=2.31",
+    "Pillow>=10.0",
+    "psutil>=5.9",
+    "rapidocr-onnxruntime>=1.3",
+    "dxcam>=0.0.5; platform_system == 'Windows'",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"hextech_aram.data" = ["*.json"]

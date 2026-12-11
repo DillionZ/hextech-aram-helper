@@ -1,0 +1,6 @@
+PySide6>=6.7
+requests>=2.31
+Pillow>=10.0
+psutil>=5.9
+rapidocr-onnxruntime>=1.3
+dxcam>=0.0.5; platform_system == "Windows"
