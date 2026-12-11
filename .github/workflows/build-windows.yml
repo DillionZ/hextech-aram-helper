@@ -3,7 +3,11 @@ name: Build Windows Package
 on:
   push:
     branches: [main, master]
+    tags: ["v*"]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build-windows:
@@ -28,8 +32,33 @@ jobs:
       - name: Build Windows executable
         run: pyinstaller --noconfirm --clean packaging/hextech_aram_helper.spec
 
-      - name: Upload artifact
+      - name: Package portable ZIP and Inno Setup installer
+        shell: pwsh
+        run: |
+          Compress-Archive -Path dist/HextechAramHelper -DestinationPath dist/HextechAramHelper-win64-portable.zip -Force
+          $iscc = (Get-Command iscc -ErrorAction SilentlyContinue).Source
+          if (-not $iscc -and (Test-Path "C:\Program Files (x86)\Inno Setup 6\ISCC.exe")) {
+            $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          }
+          if (-not $iscc) {
+            choco install innosetup -y --no-progress
+            $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          }
+          & $iscc packaging\installer.iss
+
+      - name: Upload workflow artifacts
         uses: actions/upload-artifact@v4
         with:
           name: HextechAramHelper-win64
-          path: dist/HextechAramHelper/
+          path: |
+            dist/HextechAramHelper-win64-portable.zip
+            dist/HextechAramHelper-Setup-*.exe
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            dist/HextechAramHelper-win64-portable.zip
+            dist/HextechAramHelper-Setup-*.exe

@@ -1,10 +1,10 @@
 [Setup]
 AppName=Hextech ARAM Helper
-AppVersion=0.1.0
+AppVersion=0.2.0
 DefaultDirName={autopf}\HextechAramHelper
 DefaultGroupName=Hextech ARAM Helper
 OutputDir=..\dist
-OutputBaseFilename=HextechAramHelper-Setup-0.1.0
+OutputBaseFilename=HextechAramHelper-Setup-0.2.0
 Compression=lzma2
 SolidCompression=yes
 ArchitecturesAllowed=x64compatible

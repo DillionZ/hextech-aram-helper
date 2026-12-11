@@ -2,6 +2,12 @@
 
 一个完全开源、无商业授权模块的 Windows 海克斯大乱斗（Hextech ARAM）桌面悬浮窗助手，用于个人娱乐与版本查询参考。
 
+## 下载使用（Windows）
+
+前往本仓库的 [Releases 页面](https://github.com/DillionZ/hextech-aram-helper/releases) 下载最新版本：
+- **安装版**（`HextechAramHelper-Setup-x.x.x.exe`）：双击按向导安装即可，自动创建桌面快捷方式。
+- **绿色便携版**（`HextechAramHelper-win64-portable.zip`）：解压整个文件夹到固定目录，运行其中的 `HextechAramHelper.exe`。
+
 ## 核心功能
 
 - **自动识别英雄（LCU API）**：通过英雄联盟客户端本地接口（`LeagueClientUx.exe` 命令行参数或 `lockfile`）实时感知当前选人阶段英雄，并支持局内 Live Client Data API 兜底识别。
