@@ -29,6 +29,13 @@ jobs:
           PYTHONPATH: src
         run: python -m unittest discover -s tests -v
 
+      - name: Headless GUI and RapidOCR smoke test
+        env:
+          PYTHONPATH: src
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          python -c "import tempfile; from pathlib import Path; from PySide6.QtWidgets import QApplication; from rapidocr_onnxruntime import RapidOCR; from hextech_aram.config import AppConfig; from hextech_aram.data.repository import DataRepository; from hextech_aram.ui.main_window import OverlayWindow; app = QApplication([]); tmp = Path(tempfile.mkdtemp()); (tmp / 'cache').mkdir(parents=True, exist_ok=True); (tmp / 'cache' / 'augments_101.json').write_text('[]', encoding='utf-8'); repo = DataRepository(user_data_dir=tmp); assert len(repo.champions) >= 170; assert len(repo.items) >= 600; assert len(repo.augments) >= 240; win = OverlayWindow(config=AppConfig(), repo=repo); win._switch_champion('86'); win.shutdown_workers(); ocr = RapidOCR(); print('Smoke test OK:', len(repo.champions), len(repo.items), len(repo.augments))"
+
       - name: Build Windows executable
         run: pyinstaller --noconfirm --clean packaging/hextech_aram_helper.spec
 
@@ -43,7 +50,13 @@ jobs:
           if ($onnx.Count -eq 0) {
             throw "Missing bundled RapidOCR .onnx model files"
           }
-          Write-Host "Verified RapidOCR config.yaml and $($onnx.Count) ONNX model files."
+          foreach ($f in @("augments_101.json", "hero_ranks_101.json", "champions_101.json", "items_101.json", "guides.json", "synergies.json")) {
+            $p = "dist/HextechAramHelper/_internal/hextech_aram/data/$f"
+            if (-not (Test-Path $p)) {
+              throw "Missing bundled data file: $p"
+            }
+          }
+          Write-Host "Verified RapidOCR config.yaml, $($onnx.Count) ONNX models, and all 6 bundled data JSONs."
 
       - name: Package portable ZIP and Inno Setup installer
         shell: pwsh

@@ -95,6 +95,7 @@ def main() -> int:
         hotkeys.stop()
         auto_monitor.stop()
         lcu_watcher.stop()
+        window.shutdown_workers()
         window.save_geometry_to_config()
 
 

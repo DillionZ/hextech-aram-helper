@@ -81,6 +81,26 @@ class TestLcuParser(unittest.TestCase):
         self.assertAlmostEqual(gtime, 420.5)
         self.assertAlmostEqual(haste, 65.0)
 
+    def test_parse_live_game_data_with_riot_id_tag_mismatch(self) -> None:
+        payload = {
+            "activePlayer": {
+                "summonerName": "HappyGamer#CN1",
+                "championStats": {"abilityHaste": 40.0},
+            },
+            "gameData": {"gameTime": 180.0},
+            "allPlayers": [
+                {
+                    "summonerName": "HappyGamer",
+                    "championName": "德玛西亚之力",
+                    "items": [{"displayName": "三相之力"}],
+                }
+            ],
+        }
+        champ, items, gtime, haste = parse_live_game_data(payload)
+        self.assertEqual(champ, "德玛西亚之力")
+        self.assertEqual(items, ["三相之力"])
+        self.assertAlmostEqual(haste, 40.0)
+
     def test_parse_malformed_inputs(self) -> None:
         self.assertEqual(parse_champ_select_session(None), (None, []))
         self.assertEqual(parse_live_game_data("bad"), (None, [], 0.0, 0.0))

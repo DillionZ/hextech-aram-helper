@@ -89,7 +89,10 @@ class DataRepository:
             or self._read_json_if_exists(self._package_data_dir / "hero_ranks_101.json")
             or {}
         )
-        champ_list = self._read_json_if_exists(cache_dir / "champions.json")
+        champ_list = (
+            self._read_json_if_exists(cache_dir / "champions.json")
+            or self._read_json_if_exists(self._package_data_dir / "champions_101.json")
+        )
         if not isinstance(champ_list, list) or not champ_list:
             champ_list = _BUILTIN_CHAMPIONS
         alias_map = {c["id"]: c.get("aliases", []) for c in _BUILTIN_CHAMPIONS}
@@ -122,8 +125,11 @@ class DataRepository:
                 )
             )
 
-        # 3. Items
-        item_list = self._read_json_if_exists(cache_dir / "items.json")
+        # 3. Items (cache -> bundled snapshot)
+        item_list = (
+            self._read_json_if_exists(cache_dir / "items.json")
+            or self._read_json_if_exists(self._package_data_dir / "items_101.json")
+        )
         self.items = {}
         if isinstance(item_list, list):
             for entry in item_list:
@@ -208,7 +214,12 @@ class DataRepository:
         if not q:
             return None
         for champ in self.champions:
-            if champ.key == query.strip() or champ.id.lower() == q or champ.name.lower() == q:
+            if (
+                champ.key == query.strip()
+                or champ.id.lower() == q
+                or champ.name.lower() == q
+                or champ.title.lower() == q
+            ):
                 return champ
             if any(alias.lower() == q for alias in champ.aliases):
                 return champ
@@ -360,15 +371,21 @@ class DataRepository:
             if detail_101.get("top_augments"):
                 guide.top_augments = list(detail_101["top_augments"])
             if champ.id not in self._custom_champion_ids and detail_101.get("builds"):
+                def _map_item(raw_name: str) -> str:
+                    s = str(raw_name).strip()
+                    if s.isdigit() and s in self.items:
+                        return self.items[s].name
+                    return s
+
                 live_builds = [
                     BuildPath(
                         playstyle=str(b.get("playstyle", "国服热门")),
-                        core_items=list(b.get("core_items", [])),
-                        situational_items=list(b.get("situational_items", [])),
-                        boots=str(b.get("boots", "")),
+                        core_items=[_map_item(x) for x in b.get("core_items", [])],
+                        situational_items=[_map_item(x) for x in b.get("situational_items", [])],
+                        boots=_map_item(str(b.get("boots", ""))),
                         runes=str(b.get("runes", "")),
                         win_rate=float(b.get("win_rate", guide.win_rate)),
-                        signature_items=list(b.get("signature_items", [])),
+                        signature_items=[_map_item(x) for x in b.get("signature_items", [])],
                         preferred_augment_tags=list(guide.preferred_augment_tags),
                     )
                     for b in detail_101["builds"]

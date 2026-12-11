@@ -143,6 +143,8 @@ class OverlayWindow(QWidget):
         self._sync_worker: _SyncWorker | None = None
         self._ocr_worker: _OcrWorker | None = None
         self._hero_worker: _Hero101Worker | None = None
+        self._pending_hero_key: str | None = None
+        self._last_lcu_phase: str = ""
         self._on_auto_ocr_toggled = None
         self._capture_excluded = False
 
@@ -176,8 +178,7 @@ class OverlayWindow(QWidget):
 
         if not self.repo.has_global_101_cache():
             self.trigger_data_sync()
-        else:
-            self._trigger_hero_101_fetch(self._current_guide.champion_key)
+        self._trigger_hero_101_fetch(self._current_guide.champion_key)
 
     def bind_auto_ocr_toggle(self, callback) -> None:
         self._on_auto_ocr_toggled = callback
@@ -444,16 +445,27 @@ class OverlayWindow(QWidget):
             self._locked_override = None
             self._refresh_playstyle_combo()
             self._trigger_hero_101_fetch(guide.champion_key)
+        elif not self._current_guide.hero_augment_tiers:
+            self._trigger_hero_101_fetch(guide.champion_key)
         self._recompute_and_render()
 
     def _trigger_hero_101_fetch(self, champion_key: str) -> None:
         if not champion_key or not champion_key.isdigit():
             return
         if self._hero_worker and self._hero_worker.isRunning():
+            self._pending_hero_key = champion_key
             return
+        self._pending_hero_key = None
         self._hero_worker = _Hero101Worker(champion_key, self.repo)
         self._hero_worker.finished_hero.connect(self._on_hero_101_loaded)
+        self._hero_worker.finished.connect(self._on_hero_worker_finished)
         self._hero_worker.start()
+
+    def _on_hero_worker_finished(self) -> None:
+        if self._pending_hero_key:
+            next_key = self._pending_hero_key
+            self._pending_hero_key = None
+            self._trigger_hero_101_fetch(next_key)
 
     def _on_hero_101_loaded(self, champion_key: str) -> None:
         if self._current_guide.champion_key == champion_key:
@@ -497,8 +509,24 @@ class OverlayWindow(QWidget):
         if not state.connected:
             self.status_badge.setText(f"LCU: {state.phase}")
             self.bench_card.setVisible(False)
+            self._last_lcu_phase = ""
             return
 
+        # Automatically reset per-match state when entering a new ChampSelect
+        if state.phase == "ChampSelect" and self._last_lcu_phase not in {"ChampSelect", ""}:
+            self._chosen_augments.clear()
+            self._purchased_items.clear()
+            self._ability_haste = 0.0
+            self._round_index = 1
+            self._manual_playstyle = None
+            self._locked_override = None
+            self._last_raw_matches.clear()
+            self._rerolled_flags = [False, False, False]
+            self.round_combo.blockSignals(True)
+            self.round_combo.setCurrentIndex(0)
+            self.round_combo.blockSignals(False)
+
+        self._last_lcu_phase = state.phase
         ah_text = f" · 急速 {int(state.ability_haste)}" if state.ability_haste > 0 else ""
         self.status_badge.setText(f"LCU 已连接 · 阶段: {state.phase}{ah_text}")
 
@@ -868,6 +896,12 @@ class OverlayWindow(QWidget):
                     user32.SetWindowPos(int(self.winId()), -1, 0, 0, 0, 0, 0x0013)
                 except Exception as exc:
                     logger.debug("SetWindowPos failed: %s", exc)
+
+    def shutdown_workers(self) -> None:
+        self._pending_hero_key = None
+        for worker in (self._sync_worker, self._ocr_worker, self._hero_worker):
+            if worker is not None and worker.isRunning():
+                worker.wait(4000)
 
     def save_geometry_to_config(self) -> None:
         geo = self.geometry()

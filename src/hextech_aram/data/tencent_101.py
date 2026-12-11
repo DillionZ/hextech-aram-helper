@@ -442,7 +442,15 @@ def fetch_and_cache_hero_detail(
         try:
             age_hours = (time.time() - cache_file.stat().st_mtime) / 3600.0
             if age_hours < max_age_hours:
-                return json.loads(cache_file.read_text(encoding="utf-8"))
+                cached = json.loads(cache_file.read_text(encoding="utf-8"))
+                # Self-heal if an older cache stored raw numeric item IDs before items dictionary loaded
+                has_raw_digits = any(
+                    str(it).isdigit()
+                    for b in (cached.get("builds") or [])
+                    for it in (b.get("core_items") or [])
+                )
+                if not (has_raw_digits and items_by_id):
+                    return cached
         except (OSError, json.JSONDecodeError):
             pass
 
@@ -456,10 +464,11 @@ def fetch_and_cache_hero_detail(
             return None
         parsed = parse_hero_detail_payload(resp.json(), items_by_id=items_by_id, augments_by_id=augments_by_id)
         if parsed and (parsed.get("hero_augment_tiers") or parsed.get("builds")):
-            cache_file.write_text(
-                json.dumps(parsed, ensure_ascii=False, indent=2),
-                encoding="utf-8",
-            )
+            if items_by_id:
+                cache_file.write_text(
+                    json.dumps(parsed, ensure_ascii=False, indent=2),
+                    encoding="utf-8",
+                )
             return parsed
     except (requests.RequestException, ValueError):
         return None

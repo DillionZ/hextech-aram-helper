@@ -1,0 +1,1863 @@
+[
+  {
+    "key": "1",
+    "id": "Annie",
+    "name": "黑暗之女",
+    "title": "安妮",
+    "tags": [
+      "Mage",
+      "Support"
+    ],
+    "win_rate": 49.74
+  },
+  {
+    "key": "2",
+    "id": "Olaf",
+    "name": "狂战士",
+    "title": "奥拉夫",
+    "tags": [
+      "Fighter",
+      "Tank"
+    ],
+    "win_rate": 47.6
+  },
+  {
+    "key": "3",
+    "id": "Galio",
+    "name": "正义巨像",
+    "title": "加里奥",
+    "tags": [
+      "Tank",
+      "Mage"
+    ],
+    "win_rate": 52.28
+  },
+  {
+    "key": "4",
+    "id": "TwistedFate",
+    "name": "卡牌大师",
+    "title": "崔斯特",
+    "tags": [
+      "Mage",
+      "Marksman"
+    ],
+    "win_rate": 56.4
+  },
+  {
+    "key": "5",
+    "id": "XinZhao",
+    "name": "德邦总管",
+    "title": "赵信",
+    "tags": [
+      "Fighter",
+      "Tank"
+    ],
+    "win_rate": 54.85
+  },
+  {
+    "key": "6",
+    "id": "Urgot",
+    "name": "无畏战车",
+    "title": "厄加特",
+    "tags": [
+      "Fighter",
+      "Tank"
+    ],
+    "win_rate": 45.92
+  },
+  {
+    "key": "7",
+    "id": "Leblanc",
+    "name": "诡术妖姬",
+    "title": "乐芙兰",
+    "tags": [
+      "Assassin",
+      "Mage"
+    ],
+    "win_rate": 44.01
+  },
+  {
+    "key": "8",
+    "id": "Vladimir",
+    "name": "猩红收割者",
+    "title": "弗拉基米尔",
+    "tags": [
+      "Mage",
+      "Fighter"
+    ],
+    "win_rate": 47.93
+  },
+  {
+    "key": "9",
+    "id": "FiddleSticks",
+    "name": "远古恐惧",
+    "title": "费德提克",
+    "tags": [
+      "Mage",
+      "Support"
+    ],
+    "win_rate": 47.21
+  },
+  {
+    "key": "10",
+    "id": "Kayle",
+    "name": "正义天使",
+    "title": "凯尔",
+    "tags": [
+      "Marksman",
+      "Mage"
+    ],
+    "win_rate": 55.29
+  },
+  {
+    "key": "11",
+    "id": "MasterYi",
+    "name": "无极剑圣",
+    "title": "易",
+    "tags": [
+      "Fighter",
+      "Assassin"
+    ],
+    "win_rate": 53.5
+  },
+  {
+    "key": "12",
+    "id": "Alistar",
+    "name": "牛头酋长",
+    "title": "阿利斯塔",
+    "tags": [
+      "Tank",
+      "Support"
+    ],
+    "win_rate": 51.67
+  },
+  {
+    "key": "13",
+    "id": "Ryze",
+    "name": "符文法师",
+    "title": "瑞兹",
+    "tags": [
+      "Mage"
+    ],
+    "win_rate": 54.18
+  },
+  {
+    "key": "14",
+    "id": "Sion",
+    "name": "亡灵战神",
+    "title": "赛恩",
+    "tags": [
+      "Tank",
+      "Fighter"
+    ],
+    "win_rate": 49.76
+  },
+  {
+    "key": "15",
+    "id": "Sivir",
+    "name": "战争女神",
+    "title": "希维尔",
+    "tags": [
+      "Marksman"
+    ],
+    "win_rate": 48.09
+  },
+  {
+    "key": "16",
+    "id": "Soraka",
+    "name": "众星之子",
+    "title": "索拉卡",
+    "tags": [
+      "Support",
+      "Mage"
+    ],
+    "win_rate": 50.94
+  },
+  {
+    "key": "17",
+    "id": "Teemo",
+    "name": "迅捷斥候",
+    "title": "提莫",
+    "tags": [
+      "Marksman",
+      "Mage"
+    ],
+    "win_rate": 53.78
+  },
+  {
+    "key": "18",
+    "id": "Tristana",
+    "name": "麦林炮手",
+    "title": "崔丝塔娜",
+    "tags": [
+      "Marksman",
+      "Assassin"
+    ],
+    "win_rate": 47.21
+  },
+  {
+    "key": "19",
+    "id": "Warwick",
+    "name": "祖安怒兽",
+    "title": "沃里克",
+    "tags": [
+      "Fighter",
+      "Tank"
+    ],
+    "win_rate": 48.38
+  },
+  {
+    "key": "20",
+    "id": "Nunu",
+    "name": "雪原双子",
+    "title": "努努和威朗普",
+    "tags": [
+      "Tank",
+      "Mage"
+    ],
+    "win_rate": 45.47
+  },
+  {
+    "key": "21",
+    "id": "MissFortune",
+    "name": "赏金猎人",
+    "title": "厄运小姐",
+    "tags": [
+      "Marksman",
+      "Mage"
+    ],
+    "win_rate": 50.74
+  },
+  {
+    "key": "22",
+    "id": "Ashe",
+    "name": "寒冰射手",
+    "title": "艾希",
+    "tags": [
+      "Marksman",
+      "Support"
+    ],
+    "win_rate": 44.29
+  },
+  {
+    "key": "23",
+    "id": "Tryndamere",
+    "name": "蛮族之王",
+    "title": "泰达米尔",
+    "tags": [
+      "Fighter",
+      "Assassin"
+    ],
+    "win_rate": 50.91
+  },
+  {
+    "key": "24",
+    "id": "Jax",
+    "name": "武器大师",
+    "title": "贾克斯",
+    "tags": [
+      "Fighter"
+    ],
+    "win_rate": 49.74
+  },
+  {
+    "key": "25",
+    "id": "Morgana",
+    "name": "堕落天使",
+    "title": "莫甘娜",
+    "tags": [
+      "Support",
+      "Mage"
+    ],
+    "win_rate": 53.88
+  },
+  {
+    "key": "26",
+    "id": "Zilean",
+    "name": "时光守护者",
+    "title": "基兰",
+    "tags": [
+      "Support",
+      "Mage"
+    ],
+    "win_rate": 52.1
+  },
+  {
+    "key": "27",
+    "id": "Singed",
+    "name": "炼金术士",
+    "title": "辛吉德",
+    "tags": [
+      "Tank",
+      "Mage"
+    ],
+    "win_rate": 49.72
+  },
+  {
+    "key": "28",
+    "id": "Evelynn",
+    "name": "痛苦之拥",
+    "title": "伊芙琳",
+    "tags": [
+      "Assassin",
+      "Mage"
+    ],
+    "win_rate": 47.35
+  },
+  {
+    "key": "29",
+    "id": "Twitch",
+    "name": "瘟疫之源",
+    "title": "图奇",
+    "tags": [
+      "Marksman",
+      "Assassin"
+    ],
+    "win_rate": 47.47
+  },
+  {
+    "key": "30",
+    "id": "Karthus",
+    "name": "死亡颂唱者",
+    "title": "卡尔萨斯",
+    "tags": [
+      "Mage"
+    ],
+    "win_rate": 45.99
+  },
+  {
+    "key": "31",
+    "id": "Chogath",
+    "name": "虚空恐惧",
+    "title": "科加斯",
+    "tags": [
+      "Tank",
+      "Mage"
+    ],
+    "win_rate": 47.73
+  },
+  {
+    "key": "32",
+    "id": "Amumu",
+    "name": "殇之木乃伊",
+    "title": "阿木木",
+    "tags": [
+      "Tank",
+      "Support"
+    ],
+    "win_rate": 48.07
+  },
+  {
+    "key": "33",
+    "id": "Rammus",
+    "name": "披甲龙龟",
+    "title": "拉莫斯",
+    "tags": [
+      "Tank"
+    ],
+    "win_rate": 45.96
+  },
+  {
+    "key": "34",
+    "id": "Anivia",
+    "name": "冰晶凤凰",
+    "title": "艾尼维亚",
+    "tags": [
+      "Mage"
+    ],
+    "win_rate": 45.1
+  },
+  {
+    "key": "35",
+    "id": "Shaco",
+    "name": "恶魔小丑",
+    "title": "萨科",
+    "tags": [
+      "Assassin"
+    ],
+    "win_rate": 48.02
+  },
+  {
+    "key": "36",
+    "id": "DrMundo",
+    "name": "祖安狂人",
+    "title": "蒙多医生",
+    "tags": [
+      "Tank",
+      "Fighter"
+    ],
+    "win_rate": 51.45
+  },
+  {
+    "key": "37",
+    "id": "Sona",
+    "name": "琴瑟仙女",
+    "title": "娑娜",
+    "tags": [
+      "Support",
+      "Mage"
+    ],
+    "win_rate": 54.03
+  },
+  {
+    "key": "38",
+    "id": "Kassadin",
+    "name": "虚空行者",
+    "title": "卡萨丁",
+    "tags": [
+      "Assassin",
+      "Mage"
+    ],
+    "win_rate": 50.03
+  },
+  {
+    "key": "39",
+    "id": "Irelia",
+    "name": "刀锋舞者",
+    "title": "艾瑞莉娅",
+    "tags": [
+      "Fighter",
+      "Assassin"
+    ],
+    "win_rate": 50.09
+  },
+  {
+    "key": "40",
+    "id": "Janna",
+    "name": "风暴之怒",
+    "title": "迦娜",
+    "tags": [
+      "Support",
+      "Mage"
+    ],
+    "win_rate": 52.75
+  },
+  {
+    "key": "41",
+    "id": "Gangplank",
+    "name": "海洋之灾",
+    "title": "普朗克",
+    "tags": [
+      "Fighter"
+    ],
+    "win_rate": 47.91
+  },
+  {
+    "key": "42",
+    "id": "Corki",
+    "name": "英勇投弹手",
+    "title": "库奇",
+    "tags": [
+      "Marksman",
+      "Mage"
+    ],
+    "win_rate": 52.35
+  },
+  {
+    "key": "43",
+    "id": "Karma",
+    "name": "天启者",
+    "title": "卡尔玛",
+    "tags": [
+      "Mage",
+      "Support"
+    ],
+    "win_rate": 49.32
+  },
+  {
+    "key": "44",
+    "id": "Taric",
+    "name": "瓦洛兰之盾",
+    "title": "塔里克",
+    "tags": [
+      "Support",
+      "Tank"
+    ],
+    "win_rate": 52.28
+  },
+  {
+    "key": "45",
+    "id": "Veigar",
+    "name": "邪恶小法师",
+    "title": "维迦",
+    "tags": [
+      "Mage"
+    ],
+    "win_rate": 49.92
+  },
+  {
+    "key": "48",
+    "id": "Trundle",
+    "name": "巨魔之王",
+    "title": "特朗德尔",
+    "tags": [
+      "Fighter",
+      "Tank"
+    ],
+    "win_rate": 50.74
+  },
+  {
+    "key": "50",
+    "id": "Swain",
+    "name": "诺克萨斯统领",
+    "title": "斯维因",
+    "tags": [
+      "Mage",
+      "Support"
+    ],
+    "win_rate": 49.57
+  },
+  {
+    "key": "51",
+    "id": "Caitlyn",
+    "name": "皮城女警",
+    "title": "凯特琳",
+    "tags": [
+      "Marksman"
+    ],
+    "win_rate": 50.1
+  },
+  {
+    "key": "53",
+    "id": "Blitzcrank",
+    "name": "蒸汽机器人",
+    "title": "布里茨",
+    "tags": [
+      "Tank",
+      "Fighter",
+      "Support"
+    ],
+    "win_rate": 46.79
+  },
+  {
+    "key": "54",
+    "id": "Malphite",
+    "name": "熔岩巨兽",
+    "title": "墨菲特",
+    "tags": [
+      "Tank",
+      "Mage"
+    ],
+    "win_rate": 48.2
+  },
+  {
+    "key": "55",
+    "id": "Katarina",
+    "name": "不祥之刃",
+    "title": "卡特琳娜",
+    "tags": [
+      "Assassin",
+      "Mage"
+    ],
+    "win_rate": 49.48
+  },
+  {
+    "key": "56",
+    "id": "Nocturne",
+    "name": "永恒梦魇",
+    "title": "魔腾",
+    "tags": [
+      "Fighter",
+      "Assassin"
+    ],
+    "win_rate": 50.05
+  },
+  {
+    "key": "57",
+    "id": "Maokai",
+    "name": "扭曲树精",
+    "title": "茂凯",
+    "tags": [
+      "Tank",
+      "Support"
+    ],
+    "win_rate": 49.42
+  },
+  {
+    "key": "58",
+    "id": "Renekton",
+    "name": "荒漠屠夫",
+    "title": "雷克顿",
+    "tags": [
+      "Fighter",
+      "Tank"
+    ],
+    "win_rate": 45.69
+  },
+  {
+    "key": "59",
+    "id": "JarvanIV",
+    "name": "德玛西亚皇子",
+    "title": "嘉文四世",
+    "tags": [
+      "Fighter",
+      "Tank"
+    ],
+    "win_rate": 45.83
+  },
+  {
+    "key": "60",
+    "id": "Elise",
+    "name": "蜘蛛女皇",
+    "title": "伊莉丝",
+    "tags": [
+      "Assassin",
+      "Mage"
+    ],
+    "win_rate": 47.7
+  },
+  {
+    "key": "61",
+    "id": "Orianna",
+    "name": "发条魔灵",
+    "title": "奥莉安娜",
+    "tags": [
+      "Mage",
+      "Support"
+    ],
+    "win_rate": 49.24
+  },
+  {
+    "key": "62",
+    "id": "MonkeyKing",
+    "name": "齐天大圣",
+    "title": "孙悟空",
+    "tags": [
+      "Fighter",
+      "Tank"
+    ],
+    "win_rate": 49.2
+  },
+  {
+    "key": "63",
+    "id": "Brand",
+    "name": "复仇焰魂",
+    "title": "布兰德",
+    "tags": [
+      "Mage",
+      "Support"
+    ],
+    "win_rate": 50.16
+  },
+  {
+    "key": "64",
+    "id": "LeeSin",
+    "name": "盲僧",
+    "title": "李青",
+    "tags": [
+      "Fighter",
+      "Assassin"
+    ],
+    "win_rate": 46.17
+  },
+  {
+    "key": "67",
+    "id": "Vayne",
+    "name": "暗夜猎手",
+    "title": "薇恩",
+    "tags": [
+      "Marksman",
+      "Assassin"
+    ],
+    "win_rate": 51.36
+  },
+  {
+    "key": "68",
+    "id": "Rumble",
+    "name": "机械公敌",
+    "title": "兰博",
+    "tags": [
+      "Fighter",
+      "Mage"
+    ],
+    "win_rate": 49.97
+  },
+  {
+    "key": "69",
+    "id": "Cassiopeia",
+    "name": "魔蛇之拥",
+    "title": "卡西奥佩娅",
+    "tags": [
+      "Mage"
+    ],
+    "win_rate": 46.09
+  },
+  {
+    "key": "72",
+    "id": "Skarner",
+    "name": "上古领主",
+    "title": "斯卡纳",
+    "tags": [
+      "Tank",
+      "Fighter"
+    ],
+    "win_rate": 47.79
+  },
+  {
+    "key": "74",
+    "id": "Heimerdinger",
+    "name": "大发明家",
+    "title": "黑默丁格",
+    "tags": [
+      "Mage",
+      "Support"
+    ],
+    "win_rate": 50.5
+  },
+  {
+    "key": "75",
+    "id": "Nasus",
+    "name": "沙漠死神",
+    "title": "内瑟斯",
+    "tags": [
+      "Fighter",
+      "Tank"
+    ],
+    "win_rate": 49.77
+  },
+  {
+    "key": "76",
+    "id": "Nidalee",
+    "name": "狂野女猎手",
+    "title": "奈德丽",
+    "tags": [
+      "Assassin",
+      "Mage"
+    ],
+    "win_rate": 47.39
+  },
+  {
+    "key": "77",
+    "id": "Udyr",
+    "name": "兽灵行者",
+    "title": "乌迪尔",
+    "tags": [
+      "Fighter",
+      "Tank"
+    ],
+    "win_rate": 48.16
+  },
+  {
+    "key": "78",
+    "id": "Poppy",
+    "name": "圣锤之毅",
+    "title": "波比",
+    "tags": [
+      "Tank",
+      "Fighter"
+    ],
+    "win_rate": 53.79
+  },
+  {
+    "key": "79",
+    "id": "Gragas",
+    "name": "酒桶",
+    "title": "古拉加斯",
+    "tags": [
+      "Fighter",
+      "Mage"
+    ],
+    "win_rate": 48.76
+  },
+  {
+    "key": "80",
+    "id": "Pantheon",
+    "name": "不屈之枪",
+    "title": "潘森",
+    "tags": [
+      "Fighter",
+      "Assassin"
+    ],
+    "win_rate": 50.61
+  },
+  {
+    "key": "81",
+    "id": "Ezreal",
+    "name": "探险家",
+    "title": "伊泽瑞尔",
+    "tags": [
+      "Marksman",
+      "Mage"
+    ],
+    "win_rate": 46.87
+  },
+  {
+    "key": "82",
+    "id": "Mordekaiser",
+    "name": "铁铠冥魂",
+    "title": "莫德凯撒",
+    "tags": [
+      "Fighter",
+      "Mage"
+    ],
+    "win_rate": 46.21
+  },
+  {
+    "key": "83",
+    "id": "Yorick",
+    "name": "牧魂人",
+    "title": "约里克",
+    "tags": [
+      "Fighter",
+      "Tank"
+    ],
+    "win_rate": 45.5
+  },
+  {
+    "key": "84",
+    "id": "Akali",
+    "name": "离群之刺",
+    "title": "阿卡丽",
+    "tags": [
+      "Assassin"
+    ],
+    "win_rate": 44.03
+  },
+  {
+    "key": "85",
+    "id": "Kennen",
+    "name": "狂暴之心",
+    "title": "凯南",
+    "tags": [
+      "Mage"
+    ],
+    "win_rate": 45.44
+  },
+  {
+    "key": "86",
+    "id": "Garen",
+    "name": "德玛西亚之力",
+    "title": "盖伦",
+    "tags": [
+      "Fighter",
+      "Tank"
+    ],
+    "win_rate": 45.86
+  },
+  {
+    "key": "89",
+    "id": "Leona",
+    "name": "曙光女神",
+    "title": "蕾欧娜",
+    "tags": [
+      "Tank",
+      "Support"
+    ],
+    "win_rate": 50.05
+  },
+  {
+    "key": "90",
+    "id": "Malzahar",
+    "name": "虚空先知",
+    "title": "玛尔扎哈",
+    "tags": [
+      "Mage"
+    ],
+    "win_rate": 50.94
+  },
+  {
+    "key": "91",
+    "id": "Talon",
+    "name": "刀锋之影",
+    "title": "泰隆",
+    "tags": [
+      "Assassin"
+    ],
+    "win_rate": 48.91
+  },
+  {
+    "key": "92",
+    "id": "Riven",
+    "name": "放逐之刃",
+    "title": "锐雯",
+    "tags": [
+      "Fighter",
+      "Assassin"
+    ],
+    "win_rate": 48.1
+  },
+  {
+    "key": "96",
+    "id": "KogMaw",
+    "name": "深渊巨口",
+    "title": "克格莫",
+    "tags": [
+      "Marksman",
+      "Mage"
+    ],
+    "win_rate": 48.0
+  },
+  {
+    "key": "98",
+    "id": "Shen",
+    "name": "暮光之眼",
+    "title": "慎",
+    "tags": [
+      "Tank"
+    ],
+    "win_rate": 51.53
+  },
+  {
+    "key": "99",
+    "id": "Lux",
+    "name": "光辉女郎",
+    "title": "拉克丝",
+    "tags": [
+      "Mage",
+      "Support"
+    ],
+    "win_rate": 49.17
+  },
+  {
+    "key": "101",
+    "id": "Xerath",
+    "name": "远古巫灵",
+    "title": "泽拉斯",
+    "tags": [
+      "Mage",
+      "Support"
+    ],
+    "win_rate": 49.48
+  },
+  {
+    "key": "102",
+    "id": "Shyvana",
+    "name": "龙血武姬",
+    "title": "希瓦娜",
+    "tags": [
+      "Fighter",
+      "Tank"
+    ],
+    "win_rate": 52.5
+  },
+  {
+    "key": "103",
+    "id": "Ahri",
+    "name": "九尾妖狐",
+    "title": "阿狸",
+    "tags": [
+      "Mage",
+      "Assassin"
+    ],
+    "win_rate": 51.74
+  },
+  {
+    "key": "104",
+    "id": "Graves",
+    "name": "法外狂徒",
+    "title": "格雷福斯",
+    "tags": [
+      "Marksman"
+    ],
+    "win_rate": 51.16
+  },
+  {
+    "key": "105",
+    "id": "Fizz",
+    "name": "潮汐海灵",
+    "title": "菲兹",
+    "tags": [
+      "Assassin",
+      "Fighter"
+    ],
+    "win_rate": 49.61
+  },
+  {
+    "key": "106",
+    "id": "Volibear",
+    "name": "不灭狂雷",
+    "title": "沃利贝尔",
+    "tags": [
+      "Fighter",
+      "Tank"
+    ],
+    "win_rate": 51.59
+  },
+  {
+    "key": "107",
+    "id": "Rengar",
+    "name": "傲之追猎者",
+    "title": "雷恩加尔",
+    "tags": [
+      "Assassin",
+      "Fighter"
+    ],
+    "win_rate": 50.0
+  },
+  {
+    "key": "110",
+    "id": "Varus",
+    "name": "惩戒之箭",
+    "title": "韦鲁斯",
+    "tags": [
+      "Marksman",
+      "Mage"
+    ],
+    "win_rate": 47.9
+  },
+  {
+    "key": "111",
+    "id": "Nautilus",
+    "name": "深海泰坦",
+    "title": "诺提勒斯",
+    "tags": [
+      "Tank",
+      "Support"
+    ],
+    "win_rate": 49.83
+  },
+  {
+    "key": "112",
+    "id": "Viktor",
+    "name": "奥术先驱",
+    "title": "维克托",
+    "tags": [
+      "Mage"
+    ],
+    "win_rate": 52.01
+  },
+  {
+    "key": "113",
+    "id": "Sejuani",
+    "name": "北地之怒",
+    "title": "瑟庄妮",
+    "tags": [
+      "Tank"
+    ],
+    "win_rate": 48.3
+  },
+  {
+    "key": "114",
+    "id": "Fiora",
+    "name": "无双剑姬",
+    "title": "菲奥娜",
+    "tags": [
+      "Fighter",
+      "Assassin"
+    ],
+    "win_rate": 55.84
+  },
+  {
+    "key": "115",
+    "id": "Ziggs",
+    "name": "爆破鬼才",
+    "title": "吉格斯",
+    "tags": [
+      "Mage"
+    ],
+    "win_rate": 49.75
+  },
+  {
+    "key": "117",
+    "id": "Lulu",
+    "name": "仙灵女巫",
+    "title": "璐璐",
+    "tags": [
+      "Support",
+      "Mage"
+    ],
+    "win_rate": 49.11
+  },
+  {
+    "key": "119",
+    "id": "Draven",
+    "name": "荣耀行刑官",
+    "title": "德莱文",
+    "tags": [
+      "Marksman"
+    ],
+    "win_rate": 51.32
+  },
+  {
+    "key": "120",
+    "id": "Hecarim",
+    "name": "战争之影",
+    "title": "赫卡里姆",
+    "tags": [
+      "Fighter",
+      "Tank"
+    ],
+    "win_rate": 48.13
+  },
+  {
+    "key": "121",
+    "id": "Khazix",
+    "name": "虚空掠夺者",
+    "title": "卡兹克",
+    "tags": [
+      "Assassin"
+    ],
+    "win_rate": 48.63
+  },
+  {
+    "key": "122",
+    "id": "Darius",
+    "name": "诺克萨斯之手",
+    "title": "德莱厄斯",
+    "tags": [
+      "Fighter",
+      "Tank"
+    ],
+    "win_rate": 49.96
+  },
+  {
+    "key": "126",
+    "id": "Jayce",
+    "name": "未来守护者",
+    "title": "杰斯",
+    "tags": [
+      "Fighter",
+      "Marksman"
+    ],
+    "win_rate": 48.35
+  },
+  {
+    "key": "127",
+    "id": "Lissandra",
+    "name": "冰霜女巫",
+    "title": "丽桑卓",
+    "tags": [
+      "Mage"
+    ],
+    "win_rate": 47.74
+  },
+  {
+    "key": "131",
+    "id": "Diana",
+    "name": "皎月女神",
+    "title": "黛安娜",
+    "tags": [
+      "Fighter",
+      "Assassin"
+    ],
+    "win_rate": 47.12
+  },
+  {
+    "key": "133",
+    "id": "Quinn",
+    "name": "德玛西亚之翼",
+    "title": "奎因",
+    "tags": [
+      "Marksman",
+      "Assassin"
+    ],
+    "win_rate": 46.92
+  },
+  {
+    "key": "134",
+    "id": "Syndra",
+    "name": "暗黑元首",
+    "title": "辛德拉",
+    "tags": [
+      "Mage"
+    ],
+    "win_rate": 50.67
+  },
+  {
+    "key": "136",
+    "id": "AurelionSol",
+    "name": "铸星龙王",
+    "title": "奥瑞利安·索尔",
+    "tags": [
+      "Mage"
+    ],
+    "win_rate": 51.31
+  },
+  {
+    "key": "141",
+    "id": "Kayn",
+    "name": "影流之镰",
+    "title": "凯隐",
+    "tags": [
+      "Fighter",
+      "Assassin"
+    ],
+    "win_rate": 52.46
+  },
+  {
+    "key": "142",
+    "id": "Zoe",
+    "name": "暮光星灵",
+    "title": "佐伊",
+    "tags": [
+      "Mage"
+    ],
+    "win_rate": 47.97
+  },
+  {
+    "key": "143",
+    "id": "Zyra",
+    "name": "荆棘之兴",
+    "title": "婕拉",
+    "tags": [
+      "Mage",
+      "Support"
+    ],
+    "win_rate": 50.05
+  },
+  {
+    "key": "145",
+    "id": "Kaisa",
+    "name": "虚空之女",
+    "title": "卡莎",
+    "tags": [
+      "Marksman",
+      "Mage"
+    ],
+    "win_rate": 48.43
+  },
+  {
+    "key": "147",
+    "id": "Seraphine",
+    "name": "星籁歌姬",
+    "title": "萨勒芬妮",
+    "tags": [
+      "Support",
+      "Mage"
+    ],
+    "win_rate": 51.48
+  },
+  {
+    "key": "150",
+    "id": "Gnar",
+    "name": "迷失之牙",
+    "title": "纳尔",
+    "tags": [
+      "Fighter",
+      "Tank"
+    ],
+    "win_rate": 46.41
+  },
+  {
+    "key": "154",
+    "id": "Zac",
+    "name": "生化魔人",
+    "title": "扎克",
+    "tags": [
+      "Tank",
+      "Fighter"
+    ],
+    "win_rate": 46.03
+  },
+  {
+    "key": "157",
+    "id": "Yasuo",
+    "name": "疾风剑豪",
+    "title": "亚索",
+    "tags": [
+      "Fighter",
+      "Assassin"
+    ],
+    "win_rate": 59.01
+  },
+  {
+    "key": "161",
+    "id": "Velkoz",
+    "name": "虚空之眼",
+    "title": "维克兹",
+    "tags": [
+      "Mage",
+      "Support"
+    ],
+    "win_rate": 50.32
+  },
+  {
+    "key": "163",
+    "id": "Taliyah",
+    "name": "岩雀",
+    "title": "塔莉垭",
+    "tags": [
+      "Mage",
+      "Support"
+    ],
+    "win_rate": 49.78
+  },
+  {
+    "key": "164",
+    "id": "Camille",
+    "name": "青钢影",
+    "title": "卡蜜尔",
+    "tags": [
+      "Fighter",
+      "Assassin"
+    ],
+    "win_rate": 48.06
+  },
+  {
+    "key": "166",
+    "id": "Akshan",
+    "name": "影哨",
+    "title": "阿克尚",
+    "tags": [
+      "Marksman",
+      "Assassin"
+    ],
+    "win_rate": 45.45
+  },
+  {
+    "key": "200",
+    "id": "Belveth",
+    "name": "虚空女皇",
+    "title": "卑尔维斯",
+    "tags": [
+      "Fighter"
+    ],
+    "win_rate": 55.42
+  },
+  {
+    "key": "201",
+    "id": "Braum",
+    "name": "弗雷尔卓德之心",
+    "title": "布隆",
+    "tags": [
+      "Tank",
+      "Support"
+    ],
+    "win_rate": 47.78
+  },
+  {
+    "key": "202",
+    "id": "Jhin",
+    "name": "戏命师",
+    "title": "烬",
+    "tags": [
+      "Marksman",
+      "Mage"
+    ],
+    "win_rate": 49.4
+  },
+  {
+    "key": "203",
+    "id": "Kindred",
+    "name": "永猎双子",
+    "title": "千珏",
+    "tags": [
+      "Marksman"
+    ],
+    "win_rate": 46.64
+  },
+  {
+    "key": "221",
+    "id": "Zeri",
+    "name": "祖安花火",
+    "title": "泽丽",
+    "tags": [
+      "Marksman"
+    ],
+    "win_rate": 46.9
+  },
+  {
+    "key": "222",
+    "id": "Jinx",
+    "name": "暴走萝莉",
+    "title": "金克丝",
+    "tags": [
+      "Marksman"
+    ],
+    "win_rate": 47.22
+  },
+  {
+    "key": "223",
+    "id": "TahmKench",
+    "name": "河流之王",
+    "title": "塔姆",
+    "tags": [
+      "Tank",
+      "Support"
+    ],
+    "win_rate": 55.14
+  },
+  {
+    "key": "233",
+    "id": "Briar",
+    "name": "狂厄蔷薇",
+    "title": "贝蕾亚",
+    "tags": [
+      "Fighter",
+      "Assassin"
+    ],
+    "win_rate": 49.01
+  },
+  {
+    "key": "234",
+    "id": "Viego",
+    "name": "破败之王",
+    "title": "佛耶戈",
+    "tags": [
+      "Fighter",
+      "Assassin"
+    ],
+    "win_rate": 52.62
+  },
+  {
+    "key": "235",
+    "id": "Senna",
+    "name": "涤魂圣枪",
+    "title": "赛娜",
+    "tags": [
+      "Support",
+      "Marksman"
+    ],
+    "win_rate": 47.48
+  },
+  {
+    "key": "236",
+    "id": "Lucian",
+    "name": "圣枪游侠",
+    "title": "卢锡安",
+    "tags": [
+      "Marksman",
+      "Assassin"
+    ],
+    "win_rate": 52.43
+  },
+  {
+    "key": "238",
+    "id": "Zed",
+    "name": "影流之主",
+    "title": "劫",
+    "tags": [
+      "Assassin"
+    ],
+    "win_rate": 48.94
+  },
+  {
+    "key": "240",
+    "id": "Kled",
+    "name": "暴怒骑士",
+    "title": "克烈",
+    "tags": [
+      "Fighter"
+    ],
+    "win_rate": 49.68
+  },
+  {
+    "key": "245",
+    "id": "Ekko",
+    "name": "时间刺客",
+    "title": "艾克",
+    "tags": [
+      "Assassin",
+      "Mage"
+    ],
+    "win_rate": 53.13
+  },
+  {
+    "key": "246",
+    "id": "Qiyana",
+    "name": "元素女皇",
+    "title": "奇亚娜",
+    "tags": [
+      "Assassin"
+    ],
+    "win_rate": 48.08
+  },
+  {
+    "key": "254",
+    "id": "Vi",
+    "name": "皮城执法官",
+    "title": "蔚",
+    "tags": [
+      "Fighter",
+      "Assassin"
+    ],
+    "win_rate": 47.21
+  },
+  {
+    "key": "266",
+    "id": "Aatrox",
+    "name": "暗裔剑魔",
+    "title": "亚托克斯",
+    "tags": [
+      "Fighter"
+    ],
+    "win_rate": 47.61
+  },
+  {
+    "key": "267",
+    "id": "Nami",
+    "name": "唤潮鲛姬",
+    "title": "娜美",
+    "tags": [
+      "Support",
+      "Mage"
+    ],
+    "win_rate": 49.74
+  },
+  {
+    "key": "268",
+    "id": "Azir",
+    "name": "沙漠皇帝",
+    "title": "阿兹尔",
+    "tags": [
+      "Mage",
+      "Marksman"
+    ],
+    "win_rate": 47.69
+  },
+  {
+    "key": "350",
+    "id": "Yuumi",
+    "name": "魔法猫咪",
+    "title": "悠米",
+    "tags": [
+      "Support",
+      "Mage"
+    ],
+    "win_rate": 53.14
+  },
+  {
+    "key": "360",
+    "id": "Samira",
+    "name": "沙漠玫瑰",
+    "title": "莎弥拉",
+    "tags": [
+      "Marksman",
+      "Assassin"
+    ],
+    "win_rate": 47.81
+  },
+  {
+    "key": "412",
+    "id": "Thresh",
+    "name": "魂锁典狱长",
+    "title": "锤石",
+    "tags": [
+      "Support",
+      "Tank"
+    ],
+    "win_rate": 51.61
+  },
+  {
+    "key": "420",
+    "id": "Illaoi",
+    "name": "海兽祭司",
+    "title": "俄洛伊",
+    "tags": [
+      "Fighter",
+      "Tank"
+    ],
+    "win_rate": 47.76
+  },
+  {
+    "key": "421",
+    "id": "RekSai",
+    "name": "虚空遁地兽",
+    "title": "雷克塞",
+    "tags": [
+      "Fighter",
+      "Tank"
+    ],
+    "win_rate": 48.96
+  },
+  {
+    "key": "427",
+    "id": "Ivern",
+    "name": "翠神",
+    "title": "艾翁",
+    "tags": [
+      "Support",
+      "Mage"
+    ],
+    "win_rate": 53.39
+  },
+  {
+    "key": "429",
+    "id": "Kalista",
+    "name": "复仇之矛",
+    "title": "卡莉丝塔",
+    "tags": [
+      "Marksman"
+    ],
+    "win_rate": 49.15
+  },
+  {
+    "key": "432",
+    "id": "Bard",
+    "name": "星界游神",
+    "title": "巴德",
+    "tags": [
+      "Support",
+      "Mage"
+    ],
+    "win_rate": 47.84
+  },
+  {
+    "key": "497",
+    "id": "Rakan",
+    "name": "幻翎",
+    "title": "洛",
+    "tags": [
+      "Support"
+    ],
+    "win_rate": 47.7
+  },
+  {
+    "key": "498",
+    "id": "Xayah",
+    "name": "逆羽",
+    "title": "霞",
+    "tags": [
+      "Marksman"
+    ],
+    "win_rate": 47.86
+  },
+  {
+    "key": "516",
+    "id": "Ornn",
+    "name": "山隐之焰",
+    "title": "奥恩",
+    "tags": [
+      "Tank"
+    ],
+    "win_rate": 47.58
+  },
+  {
+    "key": "517",
+    "id": "Sylas",
+    "name": "解脱者",
+    "title": "塞拉斯",
+    "tags": [
+      "Mage",
+      "Assassin"
+    ],
+    "win_rate": 49.27
+  },
+  {
+    "key": "518",
+    "id": "Neeko",
+    "name": "万花通灵",
+    "title": "妮蔻",
+    "tags": [
+      "Mage",
+      "Support"
+    ],
+    "win_rate": 46.42
+  },
+  {
+    "key": "523",
+    "id": "Aphelios",
+    "name": "残月之肃",
+    "title": "厄斐琉斯",
+    "tags": [
+      "Marksman"
+    ],
+    "win_rate": 48.9
+  },
+  {
+    "key": "526",
+    "id": "Rell",
+    "name": "镕铁少女",
+    "title": "芮尔",
+    "tags": [
+      "Tank",
+      "Support"
+    ],
+    "win_rate": 54.05
+  },
+  {
+    "key": "555",
+    "id": "Pyke",
+    "name": "血港鬼影",
+    "title": "派克",
+    "tags": [
+      "Support",
+      "Assassin"
+    ],
+    "win_rate": 47.44
+  },
+  {
+    "key": "711",
+    "id": "Vex",
+    "name": "愁云使者",
+    "title": "薇古丝",
+    "tags": [
+      "Mage"
+    ],
+    "win_rate": 49.68
+  },
+  {
+    "key": "777",
+    "id": "Yone",
+    "name": "封魔剑魂",
+    "title": "永恩",
+    "tags": [
+      "Fighter",
+      "Assassin"
+    ],
+    "win_rate": 53.69
+  },
+  {
+    "key": "799",
+    "id": "Ambessa",
+    "name": "铁血狼母",
+    "title": "安蓓萨",
+    "tags": [
+      "Fighter",
+      "Assassin"
+    ],
+    "win_rate": 53.79
+  },
+  {
+    "key": "800",
+    "id": "Mel",
+    "name": "流光镜影",
+    "title": "梅尔",
+    "tags": [
+      "Mage",
+      "Support"
+    ],
+    "win_rate": 49.59
+  },
+  {
+    "key": "804",
+    "id": "Yunara",
+    "name": "不破之誓",
+    "title": "芸阿娜",
+    "tags": [
+      "Marksman"
+    ],
+    "win_rate": 49.32
+  },
+  {
+    "key": "805",
+    "id": "Locke",
+    "name": "灰烬驱魔人",
+    "title": "洛克",
+    "tags": [
+      "Assassin",
+      "Mage"
+    ],
+    "win_rate": 46.0
+  },
+  {
+    "key": "875",
+    "id": "Sett",
+    "name": "腕豪",
+    "title": "瑟提",
+    "tags": [
+      "Fighter",
+      "Tank"
+    ],
+    "win_rate": 51.49
+  },
+  {
+    "key": "876",
+    "id": "Lillia",
+    "name": "含羞蓓蕾",
+    "title": "莉莉娅",
+    "tags": [
+      "Fighter",
+      "Mage"
+    ],
+    "win_rate": 53.56
+  },
+  {
+    "key": "887",
+    "id": "Gwen",
+    "name": "灵罗娃娃",
+    "title": "格温",
+    "tags": [
+      "Fighter"
+    ],
+    "win_rate": 54.14
+  },
+  {
+    "key": "888",
+    "id": "Renata",
+    "name": "炼金男爵",
+    "title": "烈娜塔 · 戈拉斯克",
+    "tags": [
+      "Support",
+      "Mage"
+    ],
+    "win_rate": 50.41
+  },
+  {
+    "key": "893",
+    "id": "Aurora",
+    "name": "双界灵兔",
+    "title": "阿萝拉",
+    "tags": [
+      "Mage",
+      "Assassin"
+    ],
+    "win_rate": 50.74
+  },
+  {
+    "key": "895",
+    "id": "Nilah",
+    "name": "不羁之悦",
+    "title": "尼菈",
+    "tags": [
+      "Fighter",
+      "Assassin"
+    ],
+    "win_rate": 52.13
+  },
+  {
+    "key": "897",
+    "id": "KSante",
+    "name": "纳祖芒荣耀",
+    "title": "奎桑提",
+    "tags": [
+      "Tank",
+      "Fighter"
+    ],
+    "win_rate": 44.85
+  },
+  {
+    "key": "901",
+    "id": "Smolder",
+    "name": "炽炎雏龙",
+    "title": "斯莫德",
+    "tags": [
+      "Marksman",
+      "Mage"
+    ],
+    "win_rate": 50.26
+  },
+  {
+    "key": "902",
+    "id": "Milio",
+    "name": "明烛",
+    "title": "米利欧",
+    "tags": [
+      "Support",
+      "Mage"
+    ],
+    "win_rate": 49.58
+  },
+  {
+    "key": "904",
+    "id": "Zaahen",
+    "name": "不落魔锋",
+    "title": "亚恒",
+    "tags": [
+      "Fighter"
+    ],
+    "win_rate": 52.49
+  },
+  {
+    "key": "910",
+    "id": "Hwei",
+    "name": "异画师",
+    "title": "彗",
+    "tags": [
+      "Mage",
+      "Support"
+    ],
+    "win_rate": 52.5
+  },
+  {
+    "key": "950",
+    "id": "Naafiri",
+    "name": "百裂冥犬",
+    "title": "纳亚菲利",
+    "tags": [
+      "Assassin",
+      "Fighter"
+    ],
+    "win_rate": 45.19
+  }
+]

@@ -99,23 +99,39 @@ def parse_live_game_data(all_data: Any) -> tuple[str | None, list[str], float, f
     stats = active.get("championStats") or {}
     ability_haste = float(stats.get("abilityHaste", 0.0) or 0.0)
 
-    active_summoner = str(active.get("summonerName", "") or "")
-    active_riot_id = str(active.get("riotId", "") or "")
+    active_summoner = str(active.get("summonerName", "") or "").strip()
+    active_riot_id = str(active.get("riotId", "") or "").strip()
+    active_game_name = str(active.get("riotIdGameName", "") or "").strip()
+    active_base = active_summoner.split("#", 1)[0].strip() if active_summoner else active_game_name
 
     champ_name: str | None = None
     items: list[str] = []
-    for player in all_data.get("allPlayers", []) or []:
-        if not isinstance(player, dict):
-            continue
-        p_sum = str(player.get("summonerName", "") or "")
-        p_rid = str(player.get("riotId", "") or "")
-        if (active_summoner and p_sum == active_summoner) or (active_riot_id and p_rid == active_riot_id):
-            if player.get("championName"):
-                champ_name = str(player["championName"])
-            for it in player.get("items", []) or []:
-                if isinstance(it, dict) and it.get("displayName"):
-                    items.append(str(it["displayName"]))
+    all_players = [p for p in (all_data.get("allPlayers") or []) if isinstance(p, dict)]
+
+    matched_player: dict[str, Any] | None = None
+    for player in all_players:
+        p_sum = str(player.get("summonerName", "") or "").strip()
+        p_rid = str(player.get("riotId", "") or "").strip()
+        p_gname = str(player.get("riotIdGameName", "") or "").strip()
+        p_base = p_sum.split("#", 1)[0].strip() if p_sum else p_gname
+        if (
+            (active_summoner and p_sum == active_summoner)
+            or (active_riot_id and p_rid == active_riot_id)
+            or (active_game_name and p_gname == active_game_name)
+            or (active_base and p_base == active_base)
+        ):
+            matched_player = player
             break
+
+    if matched_player is None and len(all_players) == 1:
+        matched_player = all_players[0]
+
+    if matched_player is not None:
+        if matched_player.get("championName"):
+            champ_name = str(matched_player["championName"])
+        for it in matched_player.get("items", []) or []:
+            if isinstance(it, dict) and it.get("displayName"):
+                items.append(str(it["displayName"]))
 
     return champ_name, items, game_time, ability_haste
 

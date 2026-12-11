@@ -67,13 +67,15 @@ class AutoOcrMonitor:
                         self._get_scan_band(),
                         self._get_augments(),
                     )
-                    title_sig = tuple(m.raw_text.strip() for m in matches)
-                    recognized_count = sum(1 for t in title_sig if t)
+                    # Require at least 2 real Hextech augments matched (from all 242 Guofu augments)
+                    # so floating chat, player names, or kill banners never falsely trigger during fights.
+                    aug_sig = tuple(m.augment.name if m.augment is not None else "" for m in matches)
+                    matched_count = sum(1 for name in aug_sig if name)
                     now = time.monotonic()
-                    if recognized_count >= 2 and (
-                        title_sig != self._last_signature or (now - self._last_emit_ts) > 12.0
+                    if matched_count >= 2 and (
+                        aug_sig != self._last_signature or (now - self._last_emit_ts) > 12.0
                     ):
-                        self._last_signature = title_sig
+                        self._last_signature = aug_sig
                         self._last_emit_ts = now
                         self._on_detected(matches)
                 except Exception as exc:

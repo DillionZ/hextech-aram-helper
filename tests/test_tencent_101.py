@@ -115,7 +115,21 @@ class TestTencent101(unittest.TestCase):
     def test_cold_start_loads_all_242_bundled_augments(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             repo = DataRepository(user_data_dir=Path(tmp))
+            self.assertGreaterEqual(len(repo.champions), 170)
+            self.assertGreaterEqual(len(repo.items), 600)
             self.assertGreaterEqual(len(repo.augments), 240)
+
+            # Verify Garen (86) and 1-char title MasterYi ("易") resolve cleanly
+            garen = repo.find_champion("86")
+            self.assertIsNotNone(garen)
+            assert garen is not None
+            self.assertEqual(garen.id, "Garen")
+
+            yi = repo.find_champion("易")
+            self.assertIsNotNone(yi)
+            assert yi is not None
+            self.assertEqual(yi.id, "MasterYi")
+
             matches = match_three_cards(
                 ["尖端发明家", "鼓声暴起低音轰鸣", "奥术公理"],
                 repo.augments,
@@ -124,6 +138,37 @@ class TestTencent101(unittest.TestCase):
                 [m.augment.name if m.augment else None for m in matches],
                 ["尖端发明家", "鼓声暴起 低音轰鸣", "奥术公理"],
             )
+
+    def test_self_heals_numeric_item_ids_in_cached_hero_detail(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            heroes_dir = tmp_path / "cache" / "heroes_101"
+            heroes_dir.mkdir(parents=True, exist_ok=True)
+            (heroes_dir / "86.json").write_text(
+                json.dumps(
+                    {
+                        "dtstatdate": "20261210",
+                        "hero_augment_tiers": {},
+                        "top_augments": [],
+                        "builds": [
+                            {
+                                "playstyle": "国服热门",
+                                "win_rate": 52.0,
+                                "core_items": ["3078", "3053"],
+                                "situational_items": [],
+                                "signature_items": ["3078"],
+                                "boots": "3111",
+                                "runes": "主E副Q",
+                            }
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            repo = DataRepository(user_data_dir=tmp_path)
+            guide = repo.get_guide("86")
+            self.assertFalse(any(x.isdigit() for x in guide.builds[0].core_items))
+            self.assertFalse(guide.builds[0].boots.isdigit())
 
 
 if __name__ == "__main__":
