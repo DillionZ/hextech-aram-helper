@@ -7,7 +7,7 @@ import threading
 from pathlib import Path
 from typing import Any, Callable, Sequence
 
-from hextech_aram.models import LcuCredentials, LcuState
+from hextech_aram.models import LcuCredentials, LcuState, LivePlayerInfo
 
 logger = logging.getLogger(__name__)
 
@@ -84,13 +84,15 @@ def parse_champ_select_session(session: Any) -> tuple[str | None, list[str]]:
     return my_champ, bench_keys
 
 
-def parse_live_game_data(all_data: Any) -> tuple[str | None, list[str], float, float]:
+def parse_live_game_snapshot(
+    all_data: Any,
+) -> tuple[str | None, list[str], float, float, list[LivePlayerInfo], list[LivePlayerInfo]]:
     """
     Parse Riot Live Client Data `/liveclientdata/allgamedata` JSON.
-    Returns `(champion_name, purchased_item_names, game_time, ability_haste)`.
+    Returns `(champion_name, purchased_item_names, game_time, ability_haste, enemies, allies)`.
     """
     if not isinstance(all_data, dict):
-        return None, [], 0.0, 0.0
+        return None, [], 0.0, 0.0, [], []
 
     active = all_data.get("activePlayer") or {}
     game_data = all_data.get("gameData") or {}
@@ -126,13 +128,52 @@ def parse_live_game_data(all_data: Any) -> tuple[str | None, list[str], float, f
     if matched_player is None and len(all_players) == 1:
         matched_player = all_players[0]
 
+    my_team = ""
     if matched_player is not None:
+        my_team = str(matched_player.get("team", "") or "").strip().upper()
         if matched_player.get("championName"):
             champ_name = str(matched_player["championName"])
         for it in matched_player.get("items", []) or []:
             if isinstance(it, dict) and it.get("displayName"):
                 items.append(str(it["displayName"]))
 
+    enemies: list[LivePlayerInfo] = []
+    allies: list[LivePlayerInfo] = []
+    for player in all_players:
+        p_champ = str(player.get("championName", "") or "").strip()
+        if not p_champ:
+            continue
+        p_team = str(player.get("team", "") or "").strip().upper()
+        p_items = [
+            str(it["displayName"])
+            for it in (player.get("items", []) or [])
+            if isinstance(it, dict) and it.get("displayName")
+        ]
+        scores = player.get("scores") or {}
+        is_self = player is matched_player
+        info = LivePlayerInfo(
+            champion_name=p_champ,
+            team=p_team,
+            items=p_items,
+            kills=int(scores.get("kills", 0) or 0),
+            deaths=int(scores.get("deaths", 0) or 0),
+            assists=int(scores.get("assists", 0) or 0),
+            is_active=is_self,
+        )
+        if my_team and p_team and p_team != my_team:
+            enemies.append(info)
+        elif not is_self and my_team and p_team == my_team:
+            allies.append(info)
+
+    return champ_name, items, game_time, ability_haste, enemies, allies
+
+
+def parse_live_game_data(all_data: Any) -> tuple[str | None, list[str], float, float]:
+    """
+    Parse Riot Live Client Data `/liveclientdata/allgamedata` JSON.
+    Returns `(champion_name, purchased_item_names, game_time, ability_haste)`.
+    """
+    champ_name, items, game_time, ability_haste, _, _ = parse_live_game_snapshot(all_data)
     return champ_name, items, game_time, ability_haste
 
 
@@ -218,7 +259,9 @@ class LcuClient:
         session = self.get_json("/lol-champ-select/v1/session")
         return parse_champ_select_session(session)
 
-    def get_live_game_state(self) -> tuple[str | None, list[str], float, float]:
+    def get_live_game_snapshot(
+        self,
+    ) -> tuple[str | None, list[str], float, float, list[LivePlayerInfo], list[LivePlayerInfo]]:
         import requests
 
         try:
@@ -228,10 +271,14 @@ class LcuClient:
                 timeout=0.8,
             )
             if resp.status_code != 200:
-                return None, [], 0.0, 0.0
-            return parse_live_game_data(resp.json())
+                return None, [], 0.0, 0.0, [], []
+            return parse_live_game_snapshot(resp.json())
         except (requests.RequestException, ValueError):
-            return None, [], 0.0, 0.0
+            return None, [], 0.0, 0.0, [], []
+
+    def get_live_game_state(self) -> tuple[str | None, list[str], float, float]:
+        champ_name, items, game_time, ability_haste, _, _ = self.get_live_game_snapshot()
+        return champ_name, items, game_time, ability_haste
 
 
 class LcuWatcher:
@@ -294,13 +341,18 @@ class LcuWatcher:
         game_time = 0.0
         ability_haste = 0.0
 
+        enemies: list[LivePlayerInfo] = []
+        allies: list[LivePlayerInfo] = []
+
         if phase == "ChampSelect":
             try:
                 champion_key, bench_keys = self._client.get_champ_select_info()
             except requests.RequestException:
                 champion_key, bench_keys = None, []
         elif phase in {"InProgress", "Reconnect"}:
-            champion_name, purchased_items, game_time, ability_haste = self._client.get_live_game_state()
+            champion_name, purchased_items, game_time, ability_haste, enemies, allies = (
+                self._client.get_live_game_snapshot()
+            )
             champion_key = self._last_state.champion_key
 
         return LcuState(
@@ -312,4 +364,6 @@ class LcuWatcher:
             purchased_items=purchased_items,
             game_time=game_time,
             ability_haste=ability_haste,
+            enemies=enemies,
+            allies=allies,
         )

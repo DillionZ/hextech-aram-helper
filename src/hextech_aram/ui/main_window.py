@@ -34,8 +34,16 @@ from hextech_aram.engine.build_advisor import (
     infer_playstyle,
     resolve_effective_build,
 )
+from hextech_aram.engine.matchup_advisor import analyze_matchup, score_playstyles_for_matchup
 from hextech_aram.engine.recommender import recommend_stat_anvils, recommend_three_cards
-from hextech_aram.models import AugmentMatch, ChampionGuide, LcuState, PlaystyleDecision
+from hextech_aram.models import (
+    AugmentMatch,
+    ChampionGuide,
+    LcuState,
+    LivePlayerInfo,
+    MatchupAdvice,
+    PlaystyleDecision,
+)
 from hextech_aram.ocr.matcher import match_three_cards
 from hextech_aram.ocr.recognizer import AugmentOcrEngine
 from hextech_aram.ui.theme import HEXTECH_QSS
@@ -114,6 +122,19 @@ class _OcrWorker(QThread):
             self.failed.emit(str(exc))
 
 
+class _HorizontalScrollArea(QScrollArea):
+    """QScrollArea that converts vertical mouse-wheel scrolling into horizontal scrolling."""
+
+    def wheelEvent(self, event) -> None:  # type: ignore[override]
+        delta = event.angleDelta().y() or event.angleDelta().x()
+        if delta != 0:
+            bar = self.horizontalScrollBar()
+            bar.setValue(bar.value() - delta)
+            event.accept()
+            return
+        super().wheelEvent(event)
+
+
 class OverlayWindow(QWidget):
     """Frameless, always-on-top Hextech ARAM assistant window."""
 
@@ -132,6 +153,8 @@ class OverlayWindow(QWidget):
         self._current_guide: ChampionGuide = self.repo.get_guide("Lux")
         self._chosen_augments: list[str] = []
         self._purchased_items: list[str] = []
+        self._enemies: list[LivePlayerInfo] = []
+        self._allies: list[LivePlayerInfo] = []
         self._ability_haste: float = 0.0
         self._round_index: int = 1
         self._manual_playstyle: str | None = None
@@ -272,18 +295,31 @@ class OverlayWindow(QWidget):
         self.content_layout.setContentsMargins(0, 0, 6, 0)
         self.content_layout.setSpacing(10)
 
-        # 1. ChampSelect Bench Win-Rate Panel
+        # 1. ChampSelect Bench Win-Rate Panel (horizontally scrollable for all bench champs)
         self.bench_card = QFrame()
         self.bench_card.setObjectName("CardFrame")
         bench_layout = QVBoxLayout(self.bench_card)
         bench_layout.setContentsMargins(10, 8, 10, 8)
         bench_layout.setSpacing(6)
-        bench_title = QLabel("选人 / 候补席胜率排行（点击预览）")
+        bench_title = QLabel("选人 / 候补席胜率排行（滚轮可左右滑动）")
         bench_title.setObjectName("SectionTitle")
         bench_layout.addWidget(bench_title)
-        self.bench_buttons_row = QHBoxLayout()
-        self.bench_buttons_row.setSpacing(5)
-        bench_layout.addLayout(self.bench_buttons_row)
+
+        bench_scroll = _HorizontalScrollArea()
+        bench_scroll.setWidgetResizable(True)
+        bench_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
+        bench_scroll.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        bench_scroll.setFixedHeight(62)
+        bench_scroll.setStyleSheet("background-color: transparent; border: none;")
+
+        bench_inner = QWidget()
+        bench_inner.setStyleSheet("background-color: transparent;")
+        self.bench_buttons_row = QHBoxLayout(bench_inner)
+        self.bench_buttons_row.setContentsMargins(0, 0, 0, 2)
+        self.bench_buttons_row.setSpacing(6)
+        bench_scroll.setWidget(bench_inner)
+
+        bench_layout.addWidget(bench_scroll)
         self.bench_card.setVisible(False)
         self.content_layout.addWidget(self.bench_card)
 
@@ -349,6 +385,14 @@ class OverlayWindow(QWidget):
         )
         self.special_banner.setVisible(False)
         guide_layout.addWidget(self.special_banner)
+
+        self.matchup_banner = QLabel()
+        self.matchup_banner.setWordWrap(True)
+        self.matchup_banner.setStyleSheet(
+            "background-color: #17243D; border: 1px solid #C89B3C; border-radius: 6px; padding: 6px 8px; color: #F0E6D2; font-size: 12px;"
+        )
+        self.matchup_banner.setVisible(False)
+        guide_layout.addWidget(self.matchup_banner)
 
         self.build_label = QLabel()
         self.build_label.setTextFormat(Qt.TextFormat.RichText)
@@ -494,6 +538,8 @@ class OverlayWindow(QWidget):
     def _on_reset_match(self) -> None:
         self._chosen_augments.clear()
         self._purchased_items.clear()
+        self._enemies.clear()
+        self._allies.clear()
         self._ability_haste = 0.0
         self._round_index = 1
         self._manual_playstyle = None
@@ -516,6 +562,8 @@ class OverlayWindow(QWidget):
         if state.phase == "ChampSelect" and self._last_lcu_phase not in {"ChampSelect", ""}:
             self._chosen_augments.clear()
             self._purchased_items.clear()
+            self._enemies.clear()
+            self._allies.clear()
             self._ability_haste = 0.0
             self._round_index = 1
             self._manual_playstyle = None
@@ -537,6 +585,8 @@ class OverlayWindow(QWidget):
 
         if state.phase in {"InProgress", "Reconnect"}:
             self._purchased_items = list(state.purchased_items)
+            self._enemies = list(state.enemies)
+            self._allies = list(state.allies)
             self._ability_haste = float(state.ability_haste)
 
         target = state.champion_key or state.champion_name
@@ -557,21 +607,33 @@ class OverlayWindow(QWidget):
             self.bench_card.setVisible(False)
             return
         self.bench_card.setVisible(True)
-        for info in ranked[:6]:
+        for info in ranked:
             mark = "★" if info.is_current else ""
             btn = QPushButton(f"{mark}{info.name}\n{info.win_rate:.1f}% ({info.tier})")
+            btn.setMinimumWidth(84)
+            btn.setFixedHeight(44)
             btn.setStyleSheet(
                 "border-color: #0AC8B9; color: #CDFAFA;" if info.is_current else ""
             )
             btn.clicked.connect(lambda _chk=False, cid=info.id: self._switch_champion(cid))
             self.bench_buttons_row.addWidget(btn)
+        self.bench_buttons_row.addStretch(1)
 
     def _recompute_and_render(self) -> None:
+        matchup_bonuses = score_playstyles_for_matchup(
+            self._current_guide,
+            self._enemies,
+            self._allies,
+            find_champion_fn=self.repo.find_champion,
+        )
+        aug_tags_map = {a.name: a.tags for a in self.repo.augments if a.tags}
         decision = infer_playstyle(
             self._current_guide,
             self._purchased_items,
             self._chosen_augments,
             manual_playstyle=self._manual_playstyle,
+            matchup_bonuses=matchup_bonuses,
+            augment_tags_by_name=aug_tags_map,
         )
         effective, new_lock = resolve_effective_build(
             self._current_guide,
@@ -584,6 +646,14 @@ class OverlayWindow(QWidget):
         )
         self._locked_override = new_lock
         self._active_decision = effective
+        matchup_advice = analyze_matchup(
+            self._current_guide,
+            effective.build,
+            self._purchased_items,
+            self._enemies,
+            self._allies,
+            find_champion_fn=self.repo.find_champion,
+        )
 
         status_tag = "已判定" if effective.is_confirmed else "暂定"
         self.playstyle_badge.setText(
@@ -592,7 +662,7 @@ class OverlayWindow(QWidget):
         chosen_text = "、".join(self._chosen_augments) if self._chosen_augments else "暂无"
         self.chosen_label.setText(f"已选海克斯 ({len(self._chosen_augments)}/4)：{chosen_text}")
 
-        self._render_guide(self._current_guide, effective)
+        self._render_guide(self._current_guide, effective, matchup_advice)
 
         if self._last_raw_matches:
             completed = count_completed_legendaries(self._purchased_items, self._current_guide.builds)
@@ -609,7 +679,12 @@ class OverlayWindow(QWidget):
             )
             self._render_ocr_matches(ranked)
 
-    def _render_guide(self, guide: ChampionGuide, decision: PlaystyleDecision) -> None:
+    def _render_guide(
+        self,
+        guide: ChampionGuide,
+        decision: PlaystyleDecision,
+        matchup: MatchupAdvice | None = None,
+    ) -> None:
         fallback_note = "（通用模板）" if guide.is_fallback else ""
         date_note = f" · 国服 {guide.data_source_date}" if guide.data_source_date else ""
         spells = " + ".join(guide.summoner_spells)
@@ -631,6 +706,19 @@ class OverlayWindow(QWidget):
         else:
             self.special_banner.setVisible(False)
 
+        m_lines: list[str] = []
+        if matchup and matchup.enemy_summary:
+            m_lines.append(matchup.enemy_summary)
+        if decision.matchup_reason:
+            m_lines.append(f"🎯 流派依据：{decision.matchup_reason}")
+        if matchup and matchup.counter_notes:
+            m_lines.append("🛡 针对建议：" + "；".join(matchup.counter_notes))
+        if m_lines:
+            self.matchup_banner.setText("\n".join(m_lines))
+            self.matchup_banner.setVisible(True)
+        else:
+            self.matchup_banner.setVisible(False)
+
         b = decision.build
         esc = html.escape
         prereq_html = (
@@ -639,17 +727,53 @@ class OverlayWindow(QWidget):
             if b.prerequisite_items
             else ""
         )
-        core = esc(" → ".join(b.core_items))
-        sit = esc(" / ".join(b.situational_items))
+        boots_text = matchup.recommended_boots if (matchup and matchup.recommended_boots) else b.boots
+        boots_note = (
+            f" <span style='color:#F0E6D2;'>({esc(matchup.boots_reason)})</span>"
+            if matchup and matchup.boots_reason
+            else ""
+        )
+
+        if matchup and matchup.ordered_steps:
+            step_lines: list[str] = []
+            for idx, st in enumerate(matchup.ordered_steps, start=1):
+                if st.status == "已出":
+                    color = "#6E7B91"
+                    badge = "✓ 已出"
+                elif st.status == "下一步":
+                    color = "#0AC8B9"
+                    badge = "👉 下一步"
+                elif st.status == "针对装":
+                    color = "#D9B05B"
+                    badge = "⚡ 针对"
+                else:
+                    color = "#EFE6D5"
+                    badge = st.status
+                reason_str = f" <span style='color:#9BA6B8;'>({esc(st.reason)})</span>" if st.reason else ""
+                step_lines.append(
+                    f"&nbsp;&nbsp;{idx}. <span style='color:{color};font-weight:bold;'>[{badge}] {esc(st.item_name)}</span>{reason_str}"
+                )
+            items_html = (
+                f"<span style='color:#0AC8B9;font-weight:bold;'>本局实时出装顺序：</span><br/>"
+                + "<br/>".join(step_lines)
+                + "<br/>"
+            )
+        else:
+            core = esc(" → ".join(b.core_items))
+            sit = esc(" / ".join(b.situational_items))
+            items_html = (
+                f"<span style='color:#0AC8B9;font-weight:bold;'>核心三件：</span>{core}<br/>"
+                f"<span style='color:#9BA6B8;'>备选装备：{sit}</span>"
+            )
+
         self.build_label.setText(
             f"<div style='line-height:1.55;color:#EFE6D5;'>"
             f"<span style='color:#D9B05B;font-weight:bold;'>当前流派：</span>"
             f"{esc(b.playstyle)} <span style='color:#9BA6B8;'>(参考胜率 {b.win_rate:.1f}%)</span><br/>"
             f"{prereq_html}"
-            f"<span style='color:#D9B05B;font-weight:bold;'>鞋子：</span>{esc(b.boots)} &nbsp;|&nbsp; "
+            f"<span style='color:#D9B05B;font-weight:bold;'>鞋子：</span>{esc(boots_text)}{boots_note} &nbsp;|&nbsp; "
             f"<span style='color:#D9B05B;font-weight:bold;'>符文：</span>{esc(b.runes)}<br/>"
-            f"<span style='color:#0AC8B9;font-weight:bold;'>核心三件：</span>{core}<br/>"
-            f"<span style='color:#9BA6B8;'>备选装备：{sit}</span>"
+            f"{items_html}"
             f"</div>"
         )
 

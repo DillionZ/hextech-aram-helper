@@ -258,7 +258,7 @@ def parse_hero_detail_payload(
                             "runes": skill_note or "国服高胜率加点",
                         }
                     )
-                    if len(builds) >= 2:
+                    if len(builds) >= 3:
                         break
         except (json.JSONDecodeError, ValueError):
             pass

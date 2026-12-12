@@ -81,8 +81,13 @@ def infer_playstyle(
     purchased_items: Sequence[str],
     chosen_augments: Sequence[str],
     manual_playstyle: str | None = None,
+    matchup_bonuses: dict[str, tuple[float, str]] | None = None,
+    augment_tags_by_name: dict[str, Sequence[str]] | None = None,
 ) -> PlaystyleDecision:
-    """Infer current playstyle probabilistically from purchased items and chosen augments."""
+    """
+    Infer current playstyle probabilistically from purchased items,
+    chosen augments (using actual tags when available), and live matchup.
+    """
     if not guide.builds:
         empty_build = BuildPath(playstyle="通用流")
         return PlaystyleDecision(
@@ -94,11 +99,13 @@ def infer_playstyle(
 
     if len(guide.builds) == 1:
         b = guide.builds[0]
+        m_reason = matchup_bonuses.get(b.playstyle, (0.0, ""))[1] if matchup_bonuses else ""
         return PlaystyleDecision(
             playstyle=b.playstyle,
             confidence=1.0,
             is_confirmed=True,
             build=b,
+            matchup_reason=m_reason,
         )
 
     if manual_playstyle:
@@ -112,6 +119,7 @@ def infer_playstyle(
                 )
 
     purchased_set = {i.strip() for i in purchased_items if i.strip()}
+    completed_count = count_completed_legendaries(purchased_items, guide.builds)
     scores: list[float] = []
     for b in guide.builds:
         # Prior based on playstyle win rate
@@ -134,13 +142,22 @@ def infer_playstyle(
                 if item in other_items:
                     score -= 2.5
 
-        # Minor nudge from chosen augments matching playstyle tags
+        # Chosen augments steering playstyle
         if chosen_augments and b.preferred_augment_tags:
+            pref_tag_set = set(b.preferred_augment_tags)
             for aug_name in chosen_augments:
-                if "法" in aug_name and "法师" in b.preferred_augment_tags:
-                    score += 0.8
-                if ("攻速" in aug_name or "双刀" in aug_name) and "攻速" in b.preferred_augment_tags:
-                    score += 0.8
+                if augment_tags_by_name and aug_name in augment_tags_by_name:
+                    matched_tags = pref_tag_set & set(augment_tags_by_name[aug_name])
+                    score += min(2.4, len(matched_tags) * 1.4)
+                else:
+                    if "法" in aug_name and "法师" in pref_tag_set:
+                        score += 0.8
+                    if ("攻速" in aug_name or "双刀" in aug_name) and "攻速" in pref_tag_set:
+                        score += 0.8
+
+        # Early-game matchup composition steering (before player commits to >=2 legendaries)
+        if matchup_bonuses and completed_count < 2 and b.playstyle in matchup_bonuses:
+            score += matchup_bonuses[b.playstyle][0]
 
         scores.append(score)
 
@@ -152,12 +169,16 @@ def infer_playstyle(
     best_idx = max(range(len(guide.builds)), key=lambda i: probs[i])
     best_prob = probs[best_idx]
     best_build = guide.builds[best_idx]
+    m_reason = ""
+    if matchup_bonuses and completed_count < 2 and best_build.playstyle in matchup_bonuses:
+        m_reason = matchup_bonuses[best_build.playstyle][1]
 
     return PlaystyleDecision(
         playstyle=best_build.playstyle,
         confidence=round(best_prob, 3),
         is_confirmed=(best_prob >= 0.80),
         build=best_build,
+        matchup_reason=m_reason,
     )
 
 

@@ -91,6 +91,41 @@ class BenchChampionInfo:
 
 
 @dataclass
+class LivePlayerInfo:
+    """Snapshot of a single player from Live Client Data."""
+
+    champion_name: str
+    team: str = ""
+    items: list[str] = field(default_factory=list)
+    kills: int = 0
+    deaths: int = 0
+    assists: int = 0
+    is_active: bool = False
+
+
+@dataclass
+class BuildStep:
+    """One item step in a live per-match build order."""
+
+    item_name: str
+    status: str = "核心"
+    reason: str = ""
+
+
+@dataclass
+class MatchupAdvice:
+    """Dynamic enemy/ally composition analysis and live build order."""
+
+    enemy_summary: str = ""
+    playstyle_reason: str = ""
+    recommended_boots: str = ""
+    boots_reason: str = ""
+    ordered_steps: list[BuildStep] = field(default_factory=list)
+    counter_notes: list[str] = field(default_factory=list)
+    next_item: str = ""
+
+
+@dataclass
 class PlaystyleDecision:
     """Live playstyle and effective build decision."""
 
@@ -102,6 +137,7 @@ class PlaystyleDecision:
     cheese_title: str = ""
     cheese_desc: str = ""
     haste_gap_note: str = ""
+    matchup_reason: str = ""
 
 
 @dataclass
@@ -153,3 +189,5 @@ class LcuState:
     purchased_items: list[str] = field(default_factory=list)
     game_time: float = 0.0
     ability_haste: float = 0.0
+    enemies: list[LivePlayerInfo] = field(default_factory=list)
+    allies: list[LivePlayerInfo] = field(default_factory=list)

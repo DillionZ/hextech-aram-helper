@@ -217,6 +217,28 @@ QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical {
     background: transparent;
 }
 
+QScrollBar:horizontal {
+    background: #0B1324;
+    height: 6px;
+    margin: 2px 0 0 0;
+}
+
+QScrollBar::handle:horizontal {
+    background: #33486B;
+    min-width: 28px;
+    border-radius: 3px;
+}
+
+QScrollBar::handle:horizontal:hover {
+    background: #C89B3C;
+}
+
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal,
+QScrollBar::add-page:horizontal, QScrollBar::sub-page:horizontal {
+    width: 0px;
+    background: transparent;
+}
+
 QSizeGrip {
     background-color: transparent;
     width: 14px;

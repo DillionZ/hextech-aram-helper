@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Any
 
 from hextech_aram.config import default_data_dir
+from hextech_aram.engine.matchup_advisor import classify_build_archetype
 from hextech_aram.models import Augment, BenchChampionInfo, BuildPath, Champion, ChampionGuide, Item
 
 _BUILTIN_CHAMPIONS: list[dict[str, Any]] = [
@@ -377,19 +378,34 @@ class DataRepository:
                         return self.items[s].name
                     return s
 
-                live_builds = [
-                    BuildPath(
-                        playstyle=str(b.get("playstyle", "国服热门")),
-                        core_items=[_map_item(x) for x in b.get("core_items", [])],
-                        situational_items=[_map_item(x) for x in b.get("situational_items", [])],
-                        boots=_map_item(str(b.get("boots", ""))),
-                        runes=str(b.get("runes", "")),
-                        win_rate=float(b.get("win_rate", guide.win_rate)),
-                        signature_items=[_map_item(x) for x in b.get("signature_items", [])],
-                        preferred_augment_tags=list(guide.preferred_augment_tags),
+                live_builds: list[BuildPath] = []
+                used_labels: dict[str, int] = {}
+                for b in detail_101["builds"]:
+                    c_items = [_map_item(x) for x in b.get("core_items", [])]
+                    _, arch_label, arch_tags = classify_build_archetype(c_items, guide.role_tags)
+                    raw_style = str(b.get("playstyle", "")).strip()
+                    skill_hint = ""
+                    if "(" in raw_style and ")" in raw_style:
+                        skill_hint = raw_style[raw_style.find("(") : raw_style.find(")") + 1]
+                    base_label = f"{arch_label} {skill_hint}".strip() if skill_hint else arch_label
+                    used_labels[base_label] = used_labels.get(base_label, 0) + 1
+                    final_label = (
+                        base_label
+                        if used_labels[base_label] == 1
+                        else f"{base_label} {used_labels[base_label]}"
                     )
-                    for b in detail_101["builds"]
-                ]
+                    live_builds.append(
+                        BuildPath(
+                            playstyle=final_label,
+                            core_items=c_items,
+                            situational_items=[_map_item(x) for x in b.get("situational_items", [])],
+                            boots=_map_item(str(b.get("boots", ""))),
+                            runes=str(b.get("runes", "")),
+                            win_rate=float(b.get("win_rate", guide.win_rate)),
+                            signature_items=[_map_item(x) for x in b.get("signature_items", [])],
+                            preferred_augment_tags=arch_tags or list(guide.preferred_augment_tags),
+                        )
+                    )
                 if guide.is_fallback:
                     guide.builds = live_builds
                     guide.is_fallback = False
